@@ -22,11 +22,18 @@ Soy **Alejandro Córdova Espinoza**. Creé Avoir para saber cuánto puedo gastar
 
 [Ver en vídeo cómo reparto una cena y reviso el cobro del banco](https://mysticc101.github.io/avoir-android/assets/compartir-y-vincular.mp4)
 
+## Tu día a día en Avoir
+
+| Registra una compra | Revisa tu mes | Sigue tus metas |
+|:---:|:---:|:---:|
+| [![Registro de gasto con calculadora y categorías](docs/assets/registro.webp)](docs/assets/registro.webp) | [![Calendario mensual de gastos en modo oscuro](docs/assets/oscuro/analisis.webp)](docs/assets/oscuro/analisis.webp) | [![Avance del fondo de emergencia y del viaje a Cusco](docs/assets/metas.webp)](docs/assets/metas.webp) |
+| Calcula el importe, elige la categoría y añade una nota sin salir del registro. | Mira qué días gastaste más y desliza para comparar con el mes anterior. | Elige una foto, registra tus aportes y consulta cuánto te falta para llegar. |
+
 ## Qué más puedes hacer
 
-- **Llevar tus cuentas.** Registra gastos, ingresos, transferencias y devoluciones. Usa distintas monedas, categorías, etiquetas y notas. Compara el saldo con el del banco para detectar diferencias.
-- **Organizar el mes.** Fija límites por categoría, consulta tu disponible diario y compara meses en el calendario. Programa pagos, recordatorios y avisos de aumentos en suscripciones.
-- **Ahorrar a tu ritmo.** Crea metas con fotos, registra aportes y [prueba los widgets de Inicio](https://mysticc101.github.io/avoir-android/#widgets).
+- **Llevar tus cuentas.** Registra ingresos, transferencias y devoluciones en distintas monedas. Usa etiquetas y compara tus saldos con los del banco.
+- **Organizar el mes.** Fija límites por categoría, consulta tu disponible diario y programa recordatorios de pago. Recibe avisos si sube una suscripción.
+- **Personalizar Inicio.** [Prueba los cuatro tamaños de los widgets](https://mysticc101.github.io/avoir-android/#widgets) y elige qué quieres ver al abrir la app.
 - **Trabajar con tus archivos.** Importa Excel, CSV o TXT, revisa los movimientos y descarga reportes en Excel, PDF o CSV. Con Mi Excel puedes mantener actualizado un mismo libro.
 
 <p align="center">
