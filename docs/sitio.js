@@ -12,7 +12,7 @@ let revision = 0;
 let currency = 'PEN';
 let dark = false;
 
-// Commit the image and its caption together even when swiping on a slow connection.
+// Cambio la captura y el texto al mismo tiempo para que coincidan incluso con una conexión lenta.
 async function show({step = slide(), code = currency, night = dark}) {
   const number = ++revision;
   const folder = code === 'USD' ? 'assets/usd/' : 'assets/';
@@ -162,7 +162,7 @@ for(const link of document.querySelectorAll('[data-video]')){
     video.setAttribute('aria-label',link.dataset.video === 'recorrido' ?
       'Recorrido por Inicio, Movimientos, Presupuesto, Análisis y Metas' : 'Galería, selección del tamaño y resultado en Inicio');
     film.showModal();
-    video.play().catch(()=>{ /* Allow manual playback if autoplay is blocked. */ });
+    video.play().catch(()=>{ /* Si el navegador bloquea el inicio automático, dejo los controles a mano. */ });
   };
 }
 film.onclick = e => {if(e.target === film || e.target.closest('button')) film.close()};

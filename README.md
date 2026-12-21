@@ -12,7 +12,7 @@
 
 Soy **Alejandro Córdova Espinoza**. Creé Avoir porque quería saber **cuánto me queda para hoy** al abrir el teléfono y poder anotar una compra en unos segundos.
 
-Por eso puse el saldo y el presupuesto en Inicio. El resto del inicio lo decides tú. Si estás ahorrando para un viaje, puedes tener la foto de tu destino junto a los últimos gastos. Si prefieres ver solo dos cosas, también puedes hacerlo.
+Puse el presupuesto diario junto al saldo para tener esa respuesta a mano. Dejé el resto del Inicio a tu gusto. Si estás ahorrando para un viaje, también puedes poner ahí una foto de tu destino y ver cuánto te falta.
 
 ## Un vistazo a la app
 
@@ -34,21 +34,23 @@ Por eso puse el saldo y el presupuesto en Inicio. El resto del inicio lo decides
 - **Al planificar**, reserva espacio para tus metas y consulta los próximos pagos.
 - **Al cerrar el mes**, descarga un informe en PDF, Excel o CSV.
 
-[Prueba los cuatro tamaños de los widgets en la web](https://mysticc101.github.io/avoir-android/#widgets). Todas las capturas y los vídeos usan datos de ejemplo.
+[Prueba los cuatro tamaños de los widgets en la web](https://mysticc101.github.io/avoir-android/#widgets). Para las capturas y los vídeos usé datos de ejemplo.
 
-El recorrido, su selector de moneda y la explicación inicial de permisos están disponibles en español, inglés, francés y portugués. El resto de la app está en español.
+Preparé la bienvenida, la elección inicial de moneda y la explicación de permisos en español, inglés, francés y portugués. Por ahora, el resto de la app está en español.
 
 ## Instalar en Android
 
 1. Desde tu teléfono con Android 8 o posterior, descarga [Avoir-1.6.4.apk](https://github.com/mysticc101/avoir-android/releases/download/v1.6.4/Avoir-1.6.4.apk). Puedes comprobar su [SHA-256](https://github.com/mysticc101/avoir-android/releases/download/v1.6.4/SHA256.txt).
 2. Abre el archivo. Si Android solicita permiso para instalar desde el navegador, concédelo solo a esa fuente y revócalo al terminar.
-3. Abre Avoir y elige tu moneda. Puedes empezar sin crear una cuenta. Repite el recorrido desde Ajustes → Cómo usar Avoir. La bienvenida está disponible en español, inglés, francés y portugués. La interfaz principal está en español.
+3. Abre Avoir y elige tu moneda. Puedes empezar sin crear una cuenta. Repite el recorrido desde Ajustes → Cómo usar Avoir.
 
 Si ya usas Avoir, guarda antes una copia cifrada desde Perfil. **Conserva tu instalación** si Android no ofrece actualizarla. Las ediciones de prueba pueden guardar sus datos por separado.
 
-## Tus datos
+## Cómo cuido tus datos
 
-Puedes llevar tus cuentas en el teléfono. La sincronización y la detección de avisos bancarios son opcionales. Avoir interpreta en el teléfono los avisos compatibles que Android le entrega. Puedes escoger qué aplicaciones analizar. Los bancos añadidos manualmente siempre requieren revisión. Si un aviso omite la moneda, se agrupa sin detalle o no tiene un formato compatible, puede que no aparezca. Avoir no accede a tu buzón de correo.
+Dejé la sincronización y los avisos bancarios como opciones independientes. Puedes llevar tus cuentas en el teléfono sin activar ninguna de las dos.
+
+Si activas la detección, Android concede acceso amplio a las notificaciones. Avoir analiza en el teléfono solo las de las apps que elijas. Cuando añades un banco manualmente, siempre puedes revisar el importe antes de registrarlo. Si el aviso llega agrupado, sin moneda o en un formato incompatible, puede que no se detecte. Avoir no entra a tu buzón de correo.
 
 [Privacidad](https://spendly-privacidad-fad0c.web.app/privacidad/) · [Eliminar mi cuenta](https://spendly-privacidad-fad0c.web.app/eliminar-cuenta/) · [Escríbeme](mailto:ce488710@gmail.com)
 

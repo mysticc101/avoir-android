@@ -201,7 +201,7 @@ footer small{font-weight:430;font-size:13px;color:var(--copy)}
   html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}
 }
 
-/* The scene uses the horizon and vanishing point of paisaje.cjs. */
+/* Alineo el barco con el horizonte y el punto de fuga del paisaje. */
 .intro{position:relative;isolation:isolate}
 .scene{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .scene svg{position:absolute;stroke:none;height:auto}
