@@ -16,7 +16,7 @@ let dark = false;
 async function show({step = slide(), code = currency, night = dark}) {
   const number = ++revision;
   const folder = code === 'USD' ? 'assets/usd/' : 'assets/';
-  const sources = [folder + (night ? 'noche' : 'inicio') + '.webp',folder + (night && code === 'PEN' ? 'oscuro/' : '') + step.dataset.screen + '.webp'];
+  const sources = [folder + (night ? 'noche' : 'inicio') + '.webp',folder + (night ? 'oscuro/' : '') + step.dataset.screen + '.webp'];
   $('#status').textContent = '';
   try {
     await Promise.all(sources.map(src => {
@@ -41,7 +41,7 @@ async function show({step = slide(), code = currency, night = dark}) {
   dark = night;
   updateWidget();
   document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  $('meta[name="theme-color"]').content = dark ? '#0b1c1b' : '#f8fbf6';
+  $('meta[name="theme-color"]').content = dark ? '#0c0e16' : '#f8fbf6';
   theme.title = dark ? 'Usar modo claro' : 'Usar modo oscuro';
   theme.setAttribute('aria-label',theme.title);
   stage.dataset.slide = step.dataset.screen;
@@ -100,10 +100,11 @@ theme.onclick = () => show({night:!dark});
 if (matchMedia('(prefers-color-scheme: dark)').matches) show({night:true});
 
 const preview = $('#preview');
-for(const device of document.querySelectorAll('.device')){
-  const opener = document.createElement('button');
-  opener.className='expand';
-  opener.setAttribute('aria-label',device.closest('.stage')?'Ampliar inicio':'Ampliar captura');
+for(const device of document.querySelectorAll('.device,.sample')){
+  const sample=device.classList.contains('sample');
+  const opener = sample ? device : document.createElement('button');
+  if(!sample) opener.className='expand';
+  if(!sample) opener.setAttribute('aria-label',device.closest('.stage')?'Ampliar inicio':'Ampliar captura');
   opener.setAttribute('aria-haspopup','dialog');
   opener.onclick=()=>{
     const image=device.querySelector('img');
@@ -113,7 +114,7 @@ for(const device of document.querySelectorAll('.device')){
     preview.showModal();
     preview.scrollTop=0;
   };
-  device.append(opener);
+  if(!sample) device.append(opener);
 }
 preview.onclick=e=>{if(e.target===preview || e.target.closest('button'))preview.close()};
 
@@ -160,7 +161,9 @@ for(const link of document.querySelectorAll('[data-video]')){
     e.preventDefault();
     video.src = link.href;
     video.setAttribute('aria-label',link.dataset.video === 'recorrido' ?
-      'Recorrido por Inicio, Movimientos, Presupuesto, Análisis y Metas' : 'Galería, selección del tamaño y resultado en Inicio');
+      'Recorrido por Avoir con ejemplos de boletas, avisos bancarios y presupuesto' :
+      link.dataset.video === 'compartir-y-vincular' ? 'Repartir el importe de una cena y revisar la coincidencia con un aviso bancario' :
+      'Galería, selección del tamaño y resultado en Inicio');
     film.showModal();
     video.play().catch(()=>{ /* Si el navegador bloquea el inicio automático, dejo los controles a mano. */ });
   };

@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f8fbf6">
-  <meta name="description" content="Organiza gastos, presupuestos y metas de ahorro en Avoir para Android. Puedes empezar sin crear una cuenta.">
+  <meta name="description" content="Escanea boletas, divide gastos y revisa avisos bancarios en Avoir. Organiza tus cuentas, planifica pagos y exporta tus reportes a Excel, PDF o CSV. Gratis en Android.">
   <title>Avoir · Finanzas personales para Android</title>
   <meta property="og:title" content="Avoir · Tu dinero, con calma.">
-  <meta property="og:description" content="Gastos, presupuestos y metas en tu Android. Descarga la aplicación y personaliza tu inicio.">
+  <meta property="og:description" content="Escanea tus compras, vincula avisos del banco sin duplicar gastos y organiza tu presupuesto. Gratis en Android.">
   <meta property="og:image" content="https://mysticc101.github.io/avoir-android/assets/avoir-portada.png">
   <link rel="icon" href="assets/marca.svg">
   <link rel="stylesheet" href="sitio.css">
@@ -21,7 +21,7 @@
   </svg>
   <header class="wrap">
     <a class="logo" href="#contenido"><img src="assets/marca.svg" width="42" height="42" alt="">Avoir<span>.</span></a>
-    <nav aria-label="Principal" id="links"><a href="#recorrido">Funciones</a><a href="#privacidad">Privacidad</a><a href="#ayuda">Preguntas</a></nav>
+    <nav aria-label="Principal" id="links"><a href="#compras">Funciones</a><a href="#privacidad">Privacidad</a><a href="#ayuda">Preguntas</a></nav>
     <div class="actions">
       <button id="theme" aria-label="Usar modo oscuro" title="Usar modo oscuro" hidden>
         <svg aria-hidden="true" viewBox="0 0 24 24" class="moon"><path d="M20.5 14a8.8 8.8 0 0 1-10.6-10.5A9 9 0 1 0 20.5 14Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg>
@@ -52,7 +52,7 @@
       <div class="wrap hero">
         <div class="pitch">
           <h1 id="title">Tu dinero, <br>con calma.</h1>
-          <p>Registra lo que gastas, descubre cuánto te queda para hoy y ahorra para tus planes.</p>
+          <p>Escanea tus compras, revisa los avisos del banco y descubre cuánto te queda para hoy.</p>
           <div class="buttons">
             <a href="#android" class="cta"><svg aria-hidden="true" viewBox="0 0 24 24" class="android"><path d="M1 18a11 11 0 0 1 22 0Z" fill="currentColor" stroke="none"/><path d="M7 9 4.7 5M17 9l2.3-4"/><path d="M7 14h.01M17 14h.01" class="eyes"/></svg>Descargar para Android</a>
             <a href="assets/recorrido.mp4" class="textlink film" data-video="recorrido"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>Ver la app</a>
@@ -65,9 +65,36 @@
         </div>
       </div>
     </section>
+    <section class="stories wrap" aria-labelledby="everyday" id="compras">
+      <h2 id="everyday">De la boleta <br>al reparto.</h2>
+      <div class="moments">
+        <article>
+          <button class="sample receipt" aria-haspopup="dialog" aria-label="Ampliar el escaneo de una boleta">
+            <img src="assets/boleta.webp" loading="lazy" width="780" height="1640" alt="Boleta de ejemplo con tres productos detectados y el total de S/ 18.40.">
+          </button>
+          <h3>De la foto al gasto</h3>
+          <p>Fotografía tu boleta o elígela de la galería. Revisa los productos, corrige el total y confirma.</p>
+        </article>
+        <article>
+          <button class="sample alert" aria-haspopup="dialog" aria-label="Ampliar un aviso bancario">
+            <img src="assets/aviso.webp" loading="lazy" width="780" height="1640" alt="Un aviso bancario que coincide con una compra registrada y permite vincularla sin duplicar el gasto.">
+          </button>
+          <h3>Sin contar dos veces</h3>
+          <p>Activa los avisos de tus bancos. Si el cobro coincide con una compra que ya anotaste, puedes vincularlos.</p>
+        </article>
+        <article>
+          <button class="sample split" aria-haspopup="dialog" aria-label="Ampliar el reparto por productos">
+            <img src="assets/reparto.webp" loading="lazy" width="780" height="1640" alt="Reparto de una cena de S/ 74 por productos, con S/ 36 de consumo propio y S/ 38 por recuperar.">
+          </button>
+          <h3>¿Quién pidió las papas?</h3>
+          <p>Divide la cuenta por persona o por producto. Si compartiste un plato, reparte también esa parte.</p>
+        </article>
+      </div>
+      <a class="textlink film" data-video="compartir-y-vincular" href="assets/compartir-y-vincular.mp4"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>Ver el reparto y el aviso bancario</a>
+    </section>
     <section id="recorrido" class="tour wrap" aria-labelledby="features">
       <div class="steps">
-        <h2 id="features">Así funciona Avoir.</h2>
+        <h2 id="features">Tu mes de un vistazo.</h2>
         <div id="items" role="group" aria-label="Explorar las pantallas">
           <button aria-pressed="true" data-screen="registro" data-alt="Registro de un gasto con calculadora y categorías." aria-controls="screen">
             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h8M3 9h12a2 2 0 0 1 2 2v7c0 1.1-.9 2-2 2H5a2 2 0 0 1-2-2ZM12 14.5h.1M19 3v6m-3-3h6"/></svg>
@@ -90,10 +117,10 @@
       <div class="demo" data-slide="registro">
         <div class="explain">
           <div id="descriptions" aria-live="polite" aria-atomic="true">
-            <div data-for="registro"><h3>¿Cuánto costó <br>el almuerzo?</h3><p>Escribe el importe, elige la categoría y guarda. Si tienes el recibo, escanéalo y revisa el total antes de confirmarlo.</p></div>
-            <div data-for="presupuesto" hidden><h3>¿Cuánto queda <br>para hoy?</h3><p>Elige un límite mensual. Avoir reparte el dinero que queda entre los días que faltan y actualiza la cifra con cada gasto.</p></div>
-            <div data-for="analisis" hidden><h3>¿Dónde se fue <br>el dinero?</h3><p>Compara tus gastos de un mes a otro. Toca una categoría en la app para ver qué compras explican el cambio.</p></div>
-            <div data-for="metas" hidden><h3>¿Y si hacemos <br>ese viaje?</h3><p>Elige una foto, ponle una cifra a tu meta y registra cada aporte. Verás cuánto llevas y cuánto falta para llegar.</p></div>
+            <div data-for="registro"><h3>¿Cuánto costó <br>el almuerzo?</h3><p>Anota gastos, ingresos y transferencias en distintas monedas. Añade notas o etiquetas y compara tus saldos con los del banco.</p></div>
+            <div data-for="presupuesto" hidden><h3>¿Cuánto queda <br>para hoy?</h3><p>Fija un límite mensual o por categoría. Consulta cuánto queda por día y recibe avisos si sube una suscripción.</p></div>
+            <div data-for="analisis" hidden><h3>¿Dónde se fue <br>el dinero?</h3><p>Compara meses y descubre qué categorías cambiaron. Descarga tu reporte en Excel, PDF o CSV.</p></div>
+            <div data-for="metas" hidden><h3>¿Y si hacemos <br>ese viaje?</h3><p>Sigue tus aportes con una foto de tu destino. Programa recordatorios para que los próximos pagos no te sorprendan.</p></div>
           </div>
           <div class="currencies" role="group" aria-label="Moneda de las capturas">
             <span>Ejemplo en</span>
@@ -141,8 +168,8 @@
           <h2 id="secure">Tus cuentas <br>son tuyas.</h2>
         </div>
         <div class="copy">
-          <div><h3>Empieza sin cuenta</h3><p>Registra tus movimientos en el teléfono. Para sincronizarlos entre dispositivos, vincula una cuenta verificada.</p></div>
-          <div><h3>Elige qué compartir</h3><p>Los avisos bancarios son opcionales. Avoir interpreta las notificaciones compatibles en tu teléfono sin entrar en tu correo.</p></div>
+          <div><h3>Empieza sin cuenta</h3><p>Protege tus movimientos con PIN o huella. Si quieres sincronizarlos entre dispositivos, vincula una cuenta verificada.</p></div>
+          <div><h3>Elige qué compartir</h3><p>Los avisos bancarios son opcionales. Android da acceso amplio a las notificaciones. Avoir analiza en el teléfono las de las apps que elijas, sin entrar en tu correo.</p></div>
           <a class="textlink" href="privacidad/index.html">Política de privacidad <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
       </div>
@@ -154,7 +181,7 @@
         <details id="actualizar"><summary>¿Cómo actualizo sin perder mis datos?</summary><p>Antes de actualizar, crea una copia cifrada desde Perfil y conserva tu instalación. Si usas la edición de prueba, necesitas su actualización compatible. La descarga de esta página instala la edición pública por separado.</p></details>
         <details><summary>¿Puedo recuperar mis movimientos?</summary><p>Desde Perfil puedes crear una copia cifrada. Guarda el archivo fuera del teléfono y la clave por separado. También puedes activar la sincronización con una cuenta verificada.</p></details>
         <details><summary>¿Detecta todos los pagos?</summary><p>Solo puede interpretar lo que Android muestre en notificaciones compatibles. Si el banco omite un aviso o agrupa varios sin detalle, puede faltar algún movimiento. Los avisos de correo requieren revisión.</p></details>
-        <details><summary>¿Puedo llevar mis cuentas a Excel?</summary><p>Sí. En Ajustes, abre Archivos y elige Reportes financieros. Ahí puedes exportar XLSX, CSV o PDF. Con Mi Excel puedes mantener un libro actualizado. Guarda tus archivos en un lugar privado.</p></details>
+        <details><summary>¿Puedo llevar mis cuentas a Excel?</summary><p>En Ajustes → Archivos puedes importar Excel, CSV o TXT y revisar los movimientos. En Reportes financieros puedes exportar XLSX, CSV o PDF. Con Mi Excel mantienes al día un mismo libro.</p></details>
         <details><summary>¿Puedo borrar mi cuenta?</summary><p>Sí. Puedes <a href="eliminar-cuenta/index.html">solicitar la eliminación</a> incluso si ya desinstalaste la aplicación.</p></details>
       </div>
     </section>

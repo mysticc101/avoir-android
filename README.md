@@ -3,54 +3,59 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://github.com/mysticc101/avoir-android/releases/download/v1.6.4/Avoir-1.6.4.apk">Descargar la APK</a></strong>  ·
-  <a href="https://mysticc101.github.io/avoir-android/">Ver la web</a>  ·
+  <strong><a href="https://github.com/mysticc101/avoir-android/releases/download/v1.6.4/Avoir-1.6.4.apk">Descargar para Android</a></strong> ·
+  <a href="https://mysticc101.github.io/avoir-android/">Explorar la web</a> ·
+  <a href="https://mysticc101.github.io/avoir-android/assets/recorrido.mp4">Ver el vídeo</a> ·
   <a href="https://github.com/mysticc101/avoir-android/releases/tag/v1.6.4">Versión 1.6.4</a>
 </p>
 
 # Avoir
 
-Soy **Alejandro Córdova Espinoza**. Creé Avoir porque quería saber **cuánto me queda para hoy** al abrir el teléfono y poder anotar una compra en unos segundos.
+Soy **Alejandro Córdova Espinoza**. Creé Avoir para saber cuánto puedo gastar hoy sin tener que anotar cada compra dos veces. Es gratis para Android y puedes empezar sin crear una cuenta.
 
-Puse el presupuesto diario junto al saldo para tener esa respuesta a mano. Dejé el resto del Inicio a tu gusto. Si estás ahorrando para un viaje, también puedes poner ahí una foto de tu destino y ver cuánto te falta.
+## De la compra al reparto
 
-## Un vistazo a la app
-
-<p align="center">
-  <a href="https://mysticc101.github.io/avoir-android/assets/recorrido.mp4"><img src="docs/assets/recorrido.gif" width="320" alt="Recorrido animado por el saldo, un gasto, el presupuesto, el análisis y las metas"></a>
-</p>
-
-<p align="center">
-  <a href="https://mysticc101.github.io/avoir-android/assets/recorrido.mp4">Ver recorrido en vídeo</a> ·
-  <a href="https://mysticc101.github.io/avoir-android/assets/inicio-avoir.mp4">Ver cómo cambio el tamaño de Mi meta</a>
-</p>
-
-| Registra una compra | Revisa tu mes | Sigue tus metas |
+| Escanea la boleta | Revisa el aviso del banco | Divide la cuenta |
 |:---:|:---:|:---:|
-| <img src="docs/assets/registro.webp" width="238" alt="Teclado de gasto con calculadora y categorías"> | <img src="docs/assets/oscuro/analisis.webp" width="238" alt="Gastos del mes distribuidos por día"> | <img src="docs/assets/metas.webp" width="238" alt="Dos metas de ahorro con su progreso"> |
+| [![Importes leídos de una boleta](docs/assets/boleta.webp)](docs/assets/boleta.webp) | [![Aviso de cobro y gasto coincidente](docs/assets/aviso.webp)](docs/assets/aviso.webp) | [![Reparto de productos entre amigos](docs/assets/reparto.webp)](docs/assets/reparto.webp) |
+| Toma una foto o elígela de la galería. Corrige los productos y el total antes de guardar. | Si el cobro coincide con un gasto que ya anotaste, vincúlalos sin duplicarlo. | Marca lo que pediste y lo que compartiste. Verás tu parte y cuánto te deben. |
 
-- **Al comprar**, calcula el total o escanea una boleta. Revisa los datos antes de guardar.
-- **A mitad de mes**, mira cuánto queda de tu presupuesto y en qué categorías gastaste más.
-- **Al planificar**, reserva espacio para tus metas y consulta los próximos pagos.
-- **Al cerrar el mes**, descarga un informe en PDF, Excel o CSV.
+[Ver en vídeo cómo reparto una cena y reviso el cobro del banco](https://mysticc101.github.io/avoir-android/assets/compartir-y-vincular.mp4)
 
-[Prueba los cuatro tamaños de los widgets en la web](https://mysticc101.github.io/avoir-android/#widgets). Para las capturas y los vídeos usé datos de ejemplo.
+## Qué más puedes hacer
 
-Preparé la bienvenida, la elección inicial de moneda y la explicación de permisos en español, inglés, francés y portugués. Por ahora, el resto de la app está en español.
+- **Llevar tus cuentas.** Registra gastos, ingresos, transferencias y devoluciones. Usa distintas monedas, categorías, etiquetas y notas. Compara el saldo con el del banco para detectar diferencias.
+- **Organizar el mes.** Fija límites por categoría, consulta tu disponible diario y compara meses en el calendario. Programa pagos, recordatorios y avisos de aumentos en suscripciones.
+- **Ahorrar a tu ritmo.** Crea metas con fotos, registra aportes y [prueba los widgets de Inicio](https://mysticc101.github.io/avoir-android/#widgets).
+- **Trabajar con tus archivos.** Importa Excel, CSV o TXT, revisa los movimientos y descarga reportes en Excel, PDF o CSV. Con Mi Excel puedes mantener actualizado un mismo libro.
 
-## Instalar en Android
+<p align="center">
+  <a href="https://mysticc101.github.io/avoir-android/assets/recorrido.mp4"><img src="docs/assets/recorrido.gif" width="280" alt="Recorrido por las funciones de Avoir con datos de ejemplo"></a>
+</p>
 
-1. Desde tu teléfono con Android 8 o posterior, descarga [Avoir-1.6.4.apk](https://github.com/mysticc101/avoir-android/releases/download/v1.6.4/Avoir-1.6.4.apk). Puedes comprobar su [SHA-256](https://github.com/mysticc101/avoir-android/releases/download/v1.6.4/SHA256.txt).
-2. Abre el archivo. Si Android solicita permiso para instalar desde el navegador, concédelo solo a esa fuente y revócalo al terminar.
-3. Abre Avoir y elige tu moneda. Puedes empezar sin crear una cuenta. Repite el recorrido desde Ajustes → Cómo usar Avoir.
+## Tus datos, tus decisiones
+
+Dejé la sincronización y los avisos bancarios como opciones independientes. Puedes usar el bloqueo con PIN o huella, ocultar importes y guardar una copia cifrada.
+
+<details>
+<summary>¿Cómo funcionan los avisos bancarios?</summary>
+
+Android concede acceso amplio a las notificaciones. Avoir analiza en el teléfono solo las de las apps que eliges. Los avisos de bancos añadidos manualmente siempre requieren revisión. Si Android agrupa los mensajes sin detalle o el formato es incompatible, puede que no aparezcan. Avoir no accede a tu buzón de correo ni realiza pagos.
+
+</details>
+
+<details>
+<summary>Cómo instalar o actualizar</summary>
+
+1. Descarga [Avoir para Android 8 o posterior](https://github.com/mysticc101/avoir-android/releases/download/v1.6.4/Avoir-1.6.4.apk). Puedes verificar el [SHA-256](https://github.com/mysticc101/avoir-android/releases/download/v1.6.4/SHA256.txt).
+2. Abre la APK. Si Android solicita permiso para instalar desde el navegador, concédelo solo a esa fuente y revócalo al terminar.
+3. Elige tu moneda. Puedes repetir el recorrido en Ajustes → Cómo usar Avoir.
 
 Si ya usas Avoir, guarda antes una copia cifrada desde Perfil. **Conserva tu instalación** si Android no ofrece actualizarla. Las ediciones de prueba pueden guardar sus datos por separado.
 
-## Cómo cuido tus datos
+</details>
 
-Dejé la sincronización y los avisos bancarios como opciones independientes. Puedes llevar tus cuentas en el teléfono sin activar ninguna de las dos.
-
-Si activas la detección, Android concede acceso amplio a las notificaciones. Avoir analiza en el teléfono solo las de las apps que elijas. Cuando añades un banco manualmente, siempre puedes revisar el importe antes de registrarlo. Si el aviso llega agrupado, sin moneda o en un formato incompatible, puede que no se detecte. Avoir no entra a tu buzón de correo.
+Preparé la [guía de bienvenida](https://mysticc101.github.io/avoir-android/assets/bienvenida.mp4) en español, inglés, francés y portugués. La interfaz principal está en español. Para las capturas y vídeos usé datos de ejemplo.
 
 [Privacidad](https://spendly-privacidad-fad0c.web.app/privacidad/) · [Eliminar mi cuenta](https://spendly-privacidad-fad0c.web.app/eliminar-cuenta/) · [Escríbeme](mailto:ce488710@gmail.com)
 
