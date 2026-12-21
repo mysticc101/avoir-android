@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8fbf6">
+  <meta name="description" content="Organiza gastos, presupuestos y metas de ahorro en Avoir para Android. Puedes empezar sin crear una cuenta.">
+  <title>Avoir · Finanzas personales para Android</title>
+  <meta property="og:title" content="Avoir · Tu dinero, con calma.">
+  <meta property="og:description" content="Gastos, presupuestos y metas en tu Android. Descarga la aplicación y personaliza tu inicio.">
+  <meta property="og:image" content="https://mysticc101.github.io/avoir-android/assets/avoir-portada.png">
+  <link rel="icon" href="assets/marca.svg">
+  <link rel="stylesheet" href="sitio.css">
+  <script src="sitio.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#contenido">Ir al contenido</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v2q0 2 2 2h12q2 0 2-2v-2"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  </svg>
+  <header class="wrap">
+    <a class="logo" href="#contenido"><img src="assets/marca.svg" width="42" height="42" alt="">Avoir<span>.</span></a>
+    <nav aria-label="Principal" id="links"><a href="#recorrido">Funciones</a><a href="#privacidad">Privacidad</a><a href="#ayuda">Preguntas</a></nav>
+    <div class="actions">
+      <button id="theme" aria-label="Usar modo oscuro" title="Usar modo oscuro" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="moon"><path d="M20.5 14a8.8 8.8 0 0 1-10.6-10.5A9 9 0 1 0 20.5 14Z"/><path d="M17 3v5m-2.5-2.5h5"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="day"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m10 8h-2m-8 10v-2M2 12h2m.93-7.07 1.41 1.41m12.73-1.41-1.41 1.41m1.41 12.73-1.41-1.41M4.93 19.07l1.41-1.41"/></svg>
+      </button>
+      <a class="start" href="#android">Descargar <svg aria-hidden="true"><use href="#down"/></svg></a>
+      <button id="menu" aria-expanded="false" aria-label="Menú de navegación" aria-controls="links" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+    </div>
+  </header>
+  <main id="contenido">
+    <section class="intro" aria-labelledby="title">
+      <div class="scene" aria-hidden="true">
+        <div class="sunlight"></div>
+        <svg class="flock" viewBox="0 0 150 70">
+          <path d="M9 41q10 -5 17 -1q6 -10 16 -11q-9 4 -15 16q-9 -6 -18 -4"/>
+          <path d="M57 17q12 -6 21 0q7 -13 22 -14q-13 5 -21 20q-9 -8 -22 -6"/>
+          <path d="M104 49q8 -4 14 -1q4 -8 13 -9q-7 3 -12 13q-7 -5 -15 -3"/>
+        </svg>
+        <div class="current"></div>
+        <svg class="boat" viewBox="0 0 66 80">
+          <g class="sail"><path d="M2 58h61l-7 7H10Z"/><path fill="#fffef2" d="M33 55V1L8 55ZM37 55V13Q57 34 57 55Z"/></g>
+          <path class="ripple" d="M5 68H59L41 70L29 70ZM21 75H55L30 77Z" fill="#fffef2"/>
+        </svg>
+      </div>
+      <button type="button" class="motion" aria-label="Pausar paisaje" title="Pausar paisaje" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12" stroke-width="3"/></svg>
+      </button>
+      <div class="wrap hero">
+        <div class="pitch">
+          <h1 id="title">Tu dinero, <br>con calma.</h1>
+          <p>Registra lo que gastas, descubre cuánto te queda para hoy y ahorra para tus planes.</p>
+          <div class="buttons">
+            <a href="#android" class="cta"><svg aria-hidden="true" viewBox="0 0 24 24" class="android"><path d="M1 18a11 11 0 0 1 22 0Z" fill="currentColor" stroke="none"/><path d="M7 9 4.7 5M17 9l2.3-4"/><path d="M7 14h.01M17 14h.01" class="eyes"/></svg>Descargar para Android</a>
+            <a href="assets/recorrido.mp4" class="textlink film" data-video="recorrido"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>Ver la app</a>
+          </div>
+        </div>
+        <div class="stage">
+          <div class="device">
+            <img class="phone" src="assets/inicio.webp" width="780" height="1640" fetchpriority="high" alt="Inicio de Avoir con saldo, gráfico, presupuesto diario y últimos movimientos de ejemplo.">
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="recorrido" class="tour wrap" aria-labelledby="features">
+      <div class="steps">
+        <h2 id="features">Así funciona Avoir.</h2>
+        <div id="items" role="group" aria-label="Explorar las pantallas">
+          <button aria-pressed="true" data-screen="registro" data-alt="Registro de un gasto con calculadora y categorías." aria-controls="screen">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 18V6a2 2 0 0 1 2-2h8M3 9h12a2 2 0 0 1 2 2v7c0 1.1-.9 2-2 2H5a2 2 0 0 1-2-2ZM12 14.5h.1M19 3v6m-3-3h6"/></svg>
+            <strong>Movimientos</strong>
+          </button>
+          <button aria-pressed="false" data-screen="presupuesto" data-alt="Presupuesto mensual disponible y límites por categoría." aria-controls="screen">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v9h9A9 9 0 1 1 12 3Zm4 0v5h5a7 7 0 0 0-5-5Z"/></svg>
+            <strong>Presupuesto</strong>
+          </button>
+          <button aria-pressed="false" data-screen="analisis" data-alt="Análisis del mes y desglose por categoría." aria-controls="screen">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20v-6M12 20V4M20 20V9" stroke-width="2.8"/></svg>
+            <strong>Análisis</strong>
+          </button>
+          <button aria-pressed="false" data-screen="metas" data-alt="Metas de ahorro y progreso de los aportes." aria-controls="screen">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11v1a9 9 0 1 1-8.5-9M17 12a5 5 0 1 1-5-5m0 5 5-5V4l3-2v3h3l-3 3h-3"/></svg>
+            <strong>Metas</strong>
+          </button>
+        </div>
+      </div>
+      <div class="demo" data-slide="registro">
+        <div class="explain">
+          <div id="descriptions" aria-live="polite" aria-atomic="true">
+            <div data-for="registro"><h3>¿Cuánto costó <br>el almuerzo?</h3><p>Escribe el importe, elige la categoría y guarda. Si tienes el recibo, escanéalo y revisa el total antes de confirmarlo.</p></div>
+            <div data-for="presupuesto" hidden><h3>¿Cuánto queda <br>para hoy?</h3><p>Elige un límite mensual. Avoir reparte el dinero que queda entre los días que faltan y actualiza la cifra con cada gasto.</p></div>
+            <div data-for="analisis" hidden><h3>¿Dónde se fue <br>el dinero?</h3><p>Compara tus gastos de un mes a otro. Toca una categoría en la app para ver qué compras explican el cambio.</p></div>
+            <div data-for="metas" hidden><h3>¿Y si hacemos <br>ese viaje?</h3><p>Elige una foto, ponle una cifra a tu meta y registra cada aporte. Verás cuánto llevas y cuánto falta para llegar.</p></div>
+          </div>
+          <div class="currencies" role="group" aria-label="Moneda de las capturas">
+            <span>Ejemplo en</span>
+            <button aria-pressed="true" data-currency="PEN">Soles</button>
+            <button aria-pressed="false" data-currency="USD">Dólares</button>
+          </div>
+        </div>
+        <div class="visual">
+          <div class="device"><img id="screen" src="assets/registro.webp" width="780" height="1640" alt="Registro de un gasto con calculadora y categorías."></div>
+        </div>
+        <div class="pager">
+          <button id="prev" aria-label="Función anterior"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button id="next" aria-label="Función siguiente"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <p id="status" role="status"></p>
+    </section>
+    <section class="studio wrap" id="widgets" aria-labelledby="custom">
+      <div class="studio-text">
+        <h2 id="custom">Un inicio<br>a tu medida.</h2>
+        <p>Reserva media fila para tu próximo viaje o dale todo el ancho. Prueba los cuatro tamaños antes de elegir.</p>
+        <div role="group" aria-label="Widget de ejemplo" class="choice">
+          <button data-widget="meta" aria-pressed="true">Mi meta</button>
+          <button data-widget="mov" aria-pressed="false">Movimientos</button>
+        </div>
+        <div role="group" aria-label="Tamaño en columnas y filas" class="sizes">
+          <button data-size="0" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="3"/></svg>1 × 1</button>
+          <button data-size="1" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="3"/></svg>2 × 1</button>
+          <button data-size="2" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="3"/></svg>1 × 2</button>
+          <button data-size="3" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="3"/></svg>2 × 2</button>
+        </div>
+        <a href="assets/inicio-avoir.mp4" class="film textlink" data-video="inicio-avoir"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor"/></svg>Ver cómo se personaliza</a>
+      </div>
+      <figure class="studio-art">
+        <img src="assets/meta-2.webp" width="780" height="1640" loading="lazy" alt="Mi meta en el editor de Inicio, una columna por dos filas.">
+      </figure>
+    </section>
+    <section class="privacy" id="privacidad" aria-labelledby="secure">
+      <div class="wrap">
+        <div>
+          <svg class="lock" viewBox="0 0 120 86" aria-hidden="true">
+            <g transform="rotate(-12 54 44)"><rect stroke="none" x="11" y="13" width="82" height="53" rx="11" fill="#85d6ac"/><path d="M12 27h79" stroke="#146457" stroke-width="8"/></g>
+            <rect x="24" y="22" width="86" height="57" rx="12" fill="#e0ffeb" stroke="none"/><path d="M37 63h16m6 0h6" stroke="#005444" stroke-width="3"/>
+            <path d="M77 48v-4a8 8 0 1 1 16 0v4" stroke="#005444" stroke-width="3"/><rect x="73" y="47" width="24" height="18" rx="5" fill="#005444" stroke="none"/><path d="M85 54v4" stroke="#b8f0d0" stroke-width="2.5"/></svg>
+          <h2 id="secure">Tus cuentas <br>son tuyas.</h2>
+        </div>
+        <div class="copy">
+          <div><h3>Empieza sin cuenta</h3><p>Registra tus movimientos en el teléfono. Para sincronizarlos entre dispositivos, vincula una cuenta verificada.</p></div>
+          <div><h3>Elige qué compartir</h3><p>Los avisos bancarios son opcionales. Avoir interpreta las notificaciones compatibles en tu teléfono sin entrar en tu correo.</p></div>
+          <a class="textlink" href="privacidad/index.html">Política de privacidad <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section class="help wrap" id="ayuda" aria-labelledby="questions">
+      <div class="help-lead"><h2 id="questions">Preguntas <br>frecuentes.</h2><a href="mailto:ce488710@gmail.com" class="textlink">Contactar con soporte <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      <div>
+        <details><summary>¿Cómo empiezo?</summary><p>Descarga la aplicación en Android 8 o posterior. Elige tu moneda y pulsa + para registrar tu primer gasto. Puedes usar Avoir sin conectar tu banco.</p></details>
+        <details id="actualizar"><summary>¿Cómo actualizo sin perder mis datos?</summary><p>Antes de actualizar, crea una copia cifrada desde Perfil y conserva tu instalación. Si usas la edición de prueba, necesitas su actualización compatible. La descarga de esta página instala la edición pública por separado.</p></details>
+        <details><summary>¿Puedo recuperar mis movimientos?</summary><p>Desde Perfil puedes crear una copia cifrada. Guarda el archivo fuera del teléfono y la clave por separado. También puedes activar la sincronización con una cuenta verificada.</p></details>
+        <details><summary>¿Detecta todos los pagos?</summary><p>Solo puede interpretar lo que Android muestre en notificaciones compatibles. Si el banco omite un aviso o agrupa varios sin detalle, puede faltar algún movimiento. Los avisos de correo requieren revisión.</p></details>
+        <details><summary>¿Puedo llevar mis cuentas a Excel?</summary><p>Sí. En Ajustes, abre Archivos y elige Reportes financieros. Ahí puedes exportar XLSX, CSV o PDF. Con Mi Excel puedes mantener un libro actualizado. Guarda tus archivos en un lugar privado.</p></details>
+        <details><summary>¿Puedo borrar mi cuenta?</summary><p>Sí. Puedes <a href="eliminar-cuenta/index.html">solicitar la eliminación</a> incluso si ya desinstalaste la aplicación.</p></details>
+      </div>
+    </section>
+    <section class="download" id="android" aria-labelledby="get">
+      <div class="wrap">
+        <img alt="" width="74" height="74" src="assets/marca.svg">
+        <h2 id="get">Avoir para Android.</h2>
+        <p>Versión 1.6.4 · Android 8 o posterior</p>
+        <a class="cta" href="https://github.com/mysticc101/avoir-android/releases/download/v1.6.4/Avoir-1.6.4.apk" download><svg aria-hidden="true"><use href="#down"/></svg>Descargar APK</a>
+        <p class="fine">Instalación nueva · <a href="SHA256.txt">Verificar archivo</a></p>
+        <a class="migration" href="#actualizar">Cómo actualizar</a>
+      </div>
+    </section>
+  </main>
+  <dialog id="film" aria-label="Demostración de Avoir">
+    <button aria-label="Cerrar vídeo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    <video playsinline muted controls preload="none" aria-label="Recorrido visual sin sonido por las pantallas de ejemplo de Avoir"></video>
+  </dialog>
+  <dialog id="preview" aria-label="Captura ampliada"><img src="assets/inicio.webp" width="780" height="1640" alt=""><button aria-label="Cerrar captura"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></dialog>
+  <footer class="wrap">
+    <a class="logo" href="#contenido"><img src="assets/marca.svg" width="32" height="32" alt="">Avoir<span>.</span></a>
+    <div><a href="privacidad/index.html">Privacidad</a><a href="eliminar-cuenta/index.html">Eliminar cuenta</a><a href="mailto:ce488710@gmail.com">Soporte</a><a href="https://github.com/mysticc101/avoir-android">GitHub</a></div>
+    <small>Las pantallas muestran datos de ejemplo.</small>
+  </footer>
+</body>
+</html>
