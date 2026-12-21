@@ -11,7 +11,18 @@
 
 # Avoir
 
-Soy **Alejandro Córdova Espinoza**. Creé Avoir para saber cuánto puedo gastar hoy sin tener que anotar cada compra dos veces. Es gratis para Android y puedes empezar sin crear una cuenta.
+Soy **Alejandro Córdova Espinoza** y creé Avoir para organizarme mejor con mis pagos, entender en qué se me iba el dinero y ver dónde podía ahorrar.
+
+Si todavía me falta pagar el internet y el celular, ¿cuánto de lo que veo en mi cuenta puedo gastar hoy? Quería poder responder esa pregunta con solo abrir la app. También quería ver cuánto sumaban esas compras pequeñas que pasan desapercibidas y decidir qué gastos podía recortar para acercarme a mis metas.
+
+**Avoir es gratis para Android** y puedes empezar sin crear una cuenta.
+
+## Tu día a día en Avoir
+
+| Registra una compra | Revisa tu mes | Sigue tus metas |
+|:---:|:---:|:---:|
+| [![Registro de gasto con calculadora y categorías](docs/assets/registro.webp)](docs/assets/registro.webp) | [![Calendario mensual de gastos en modo oscuro](docs/assets/oscuro/analisis.webp)](docs/assets/oscuro/analisis.webp) | [![Avance del fondo de emergencia y del viaje a Cusco](docs/assets/metas.webp)](docs/assets/metas.webp) |
+| Calcula el importe, elige la categoría y añade una nota sin salir del registro. | Mira qué días gastaste más y desliza para comparar con el mes anterior. | Elige una foto, registra tus aportes y consulta cuánto te falta para llegar. |
 
 ## De la compra al reparto
 
@@ -21,13 +32,6 @@ Soy **Alejandro Córdova Espinoza**. Creé Avoir para saber cuánto puedo gastar
 | Toma una foto o elígela de la galería. Corrige los productos y el total antes de guardar. | Si el cobro coincide con un gasto que ya anotaste, vincúlalos sin duplicarlo. | Marca lo que pediste y lo que compartiste. Verás tu parte y cuánto te deben. |
 
 [Ver en vídeo cómo reparto una cena y reviso el cobro del banco](https://mysticc101.github.io/avoir-android/assets/compartir-y-vincular.mp4)
-
-## Tu día a día en Avoir
-
-| Registra una compra | Revisa tu mes | Sigue tus metas |
-|:---:|:---:|:---:|
-| [![Registro de gasto con calculadora y categorías](docs/assets/registro.webp)](docs/assets/registro.webp) | [![Calendario mensual de gastos en modo oscuro](docs/assets/oscuro/analisis.webp)](docs/assets/oscuro/analisis.webp) | [![Avance del fondo de emergencia y del viaje a Cusco](docs/assets/metas.webp)](docs/assets/metas.webp) |
-| Calcula el importe, elige la categoría y añade una nota sin salir del registro. | Mira qué días gastaste más y desliza para comparar con el mes anterior. | Elige una foto, registra tus aportes y consulta cuánto te falta para llegar. |
 
 ## Qué más puedes hacer
 
