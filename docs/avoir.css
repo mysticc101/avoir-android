@@ -111,4 +111,4 @@ aside nav{position:static;display:flex;gap:7px;overflow-x:auto;scrollbar-width:t
 aside nav b,aside span{display:none}
 aside a{white-space:nowrap;min-height:44px;padding:10px 16px;margin:0;background:var(--wash);border-radius:40px;font-size:14px}
 }
-@media(prefers-color-scheme:dark){:root{--land:url(assets/luna.webp);--sky:#0b1c1b;--paper:#0c1918;--ink:#f5faf6;--muted:#c2d5d1;--tone:#8eddba;--wash:#192c28;--hover:#183e35}}
+@media(prefers-color-scheme:dark){:root{--land:url(assets/luna.webp);--sky:#0c0e16;--paper:#101115;--ink:#f7f7fb;--muted:#c9cbd7;--line:#363740;--tone:#91dabb;--wash:#1e1f26;--hover:#25332f}}
