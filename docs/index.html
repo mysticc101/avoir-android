@@ -4,11 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f8fbf6">
-  <meta name="description" content="Escanea boletas, divide gastos y revisa avisos bancarios en Avoir. Organiza tus cuentas, planifica pagos y exporta tus reportes a Excel, PDF o CSV. Gratis en Android.">
-  <title>Avoir · Finanzas personales para Android</title>
-  <meta property="og:title" content="Avoir · Tu dinero, con calma.">
-  <meta property="og:description" content="Escanea tus compras, vincula avisos del banco sin duplicar gastos y organiza tu presupuesto. Gratis en Android.">
-  <meta property="og:image" content="https://mysticc101.github.io/avoir-android/assets/avoir-portada.png">
+  <title>Avoir · Tus finanzas en Android</title>
+  <link rel="canonical" href="https://mysticc101.github.io/avoir-android/">
+  <meta name="description" content="Organiza tus pagos, escanea boletas y descubre cuánto puedes ahorrar. Gratis para Android, sin suscripción y con cuenta opcional.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mysticc101.github.io/avoir-android/">
+  <meta property="og:site_name" content="Avoir">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:title" content="Avoir · Tu dinero, con calma">
+  <meta property="og:description" content="Escanea boletas, divide gastos y organiza tus pagos. Gratis para Android. Puedes empezar sin crear una cuenta.">
+  <meta property="og:image" content="https://mysticc101.github.io/avoir-android/assets/avoir-social-165.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Inicio de Avoir con el saldo, los últimos movimientos y una meta de ahorro.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Avoir · Tu dinero, con calma">
+  <meta name="twitter:description" content="Escanea boletas, divide gastos y organiza tus pagos. Gratis para Android.">
+  <meta name="twitter:image" content="https://mysticc101.github.io/avoir-android/assets/avoir-social-165.jpg">
   <link rel="icon" href="assets/marca.svg">
   <link rel="stylesheet" href="sitio.css">
   <script src="sitio.js" defer></script>
@@ -119,7 +132,7 @@
           <div id="descriptions" aria-live="polite" aria-atomic="true">
             <div data-for="registro"><h3>¿Cuánto costó <br>el almuerzo?</h3><p>Anota gastos, ingresos y transferencias en distintas monedas. Añade notas o etiquetas y compara tus saldos con los del banco.</p></div>
             <div data-for="presupuesto" hidden><h3>¿Cuánto queda <br>para hoy?</h3><p>Fija un límite mensual o por categoría. Consulta cuánto queda por día y recibe avisos si sube una suscripción.</p></div>
-            <div data-for="analisis" hidden><h3>¿Dónde se fue <br>el dinero?</h3><p>Compara meses y descubre qué categorías cambiaron. Descarga tu reporte en Excel, PDF o CSV.</p></div>
+            <div data-for="analisis" hidden><h3>¿Dónde se fue <br>el dinero?</h3><p>Compara meses y descubre qué categorías cambiaron. Consulta todos tus meses en Mi Excel o descarga el mes en PDF o CSV.</p></div>
             <div data-for="metas" hidden><h3>¿Y si hacemos <br>ese viaje?</h3><p>Sigue tus aportes con una foto de tu destino. Programa recordatorios para que los próximos pagos no te sorprendan.</p></div>
           </div>
           <div class="currencies" role="group" aria-label="Moneda de las capturas">
@@ -179,9 +192,10 @@
       <div>
         <details><summary>¿Cómo empiezo?</summary><p>Descarga la aplicación en Android 8 o posterior. Elige tu moneda y pulsa + para registrar tu primer gasto. Puedes usar Avoir sin conectar tu banco.</p></details>
         <details id="actualizar"><summary>¿Cómo actualizo sin perder mis datos?</summary><p>Antes de actualizar, crea una copia cifrada desde Perfil y conserva tu instalación. Si usas la edición de prueba, necesitas su actualización compatible. La descarga de esta página instala la edición pública por separado.</p></details>
+        <details><summary>¿Cómo consulto mi saldo en otra fecha?</summary><p>En Inicio, elige «Todo» y desliza el dedo por la gráfica. La fecha que elijas se queda visible hasta que vuelvas a tocar «Todo» o cambies de período. En «Mis cuentas» puedes elegir qué cuentas se suman al total.</p></details>
         <details><summary>¿Puedo recuperar mis movimientos?</summary><p>Desde Perfil puedes crear una copia cifrada. Guarda el archivo fuera del teléfono y la clave por separado. También puedes activar la sincronización con una cuenta verificada.</p></details>
         <details><summary>¿Detecta todos los pagos?</summary><p>Solo puede interpretar lo que Android muestre en notificaciones compatibles. Si el banco omite un aviso o agrupa varios sin detalle, puede faltar algún movimiento. Los avisos de correo requieren revisión.</p></details>
-        <details><summary>¿Puedo llevar mis cuentas a Excel?</summary><p>En Ajustes → Archivos puedes importar Excel, CSV o TXT y revisar los movimientos. En Reportes financieros puedes exportar XLSX, CSV o PDF. Con Mi Excel mantienes al día un mismo libro.</p></details>
+        <details><summary>¿Puedo llevar mis cuentas a Excel?</summary><p>En Ajustes → Archivos → Reportes financieros, abre Mi Excel. Elige dónde guardar tu libro. Puedes comparar meses y consultar gráficos, presupuesto y metas desde tu laptop. Para añadir apuntes usa la columna N de Movimientos.</p></details>
         <details><summary>¿Puedo borrar mi cuenta?</summary><p>Sí. Puedes <a href="eliminar-cuenta/index.html">solicitar la eliminación</a> incluso si ya desinstalaste la aplicación.</p></details>
       </div>
     </section>
@@ -189,9 +203,9 @@
       <div class="wrap">
         <img alt="" width="74" height="74" src="assets/marca.svg">
         <h2 id="get">Avoir para Android.</h2>
-        <p>Versión 1.6.4 · Android 8 o posterior</p>
-        <a class="cta" href="https://github.com/mysticc101/avoir-android/releases/download/v1.6.4/Avoir-1.6.4.apk" download><svg aria-hidden="true"><use href="#down"/></svg>Descargar APK</a>
-        <p class="fine">Instalación nueva · <a href="SHA256.txt">Verificar archivo</a></p>
+        <p>Versión 1.6.5 · Android 8 o posterior</p>
+        <a class="cta" href="https://github.com/mysticc101/avoir-android/releases/download/v1.6.5/Avoir-1.6.5.apk" download><svg aria-hidden="true"><use href="#down"/></svg>Descargar APK</a>
+        <p class="fine">Versión pública · <a href="SHA256.txt">Verificar archivo</a></p>
         <a class="migration" href="#actualizar">Cómo actualizar</a>
       </div>
     </section>

@@ -6,14 +6,14 @@ Creé **Avoir** para organizar mis pagos, entender en qué se me va el dinero y 
 
 <p align="center">
   <strong>Gratis para Android 8 o posterior · Sin suscripción · Cuenta opcional</strong><br>
-  <a href="https://github.com/mysticc101/avoir-android/releases/download/v1.6.4/Avoir-1.6.4.apk"><strong>Descargar APK</strong></a> ·
+  <a href="https://github.com/mysticc101/avoir-android/releases/download/v1.6.5/Avoir-1.6.5.apk"><strong>Descargar APK</strong></a> ·
   <a href="https://mysticc101.github.io/avoir-android/assets/recorrido.mp4">Ver Avoir en 24 segundos</a> ·
   <a href="https://mysticc101.github.io/avoir-android/">Visitar la web</a>
 </p>
 
 ## Tu día a día en Avoir
 
-Consulta cuánto te queda para hoy y programa recordatorios para tus próximos pagos.
+Consulta cuánto te queda para hoy. En Inicio, desliza el dedo por la gráfica para ver tu saldo en una fecha. Al soltarlo, esa fecha se queda seleccionada. En Planes → Pagos → Organizar puedes programar recordatorios y movimientos recurrentes.
 
 | Registra una compra | Revisa tu mes | Sigue tus metas |
 |:---:|:---:|:---:|
@@ -33,7 +33,7 @@ Consulta cuánto te queda para hoy y programa recordatorios para tus próximos p
 
 - **Presupuesto.** Fija límites por categoría y recibe avisos si sube una suscripción.
 - **Cuentas.** Registra ingresos, transferencias y devoluciones en distintas monedas. Compara tus saldos con los del banco.
-- **Reportes.** Importa Excel, CSV o TXT. Actualiza tu libro con Mi Excel o descarga un informe en PDF, Excel o CSV.
+- **Reportes.** Importa Excel, CSV o TXT. Consulta tus meses en un solo libro con Mi Excel o descarga el reporte mensual en PDF o CSV.
 
 [Personaliza Inicio con widgets](https://mysticc101.github.io/avoir-android/#widgets) · [Ver la guía de bienvenida](https://mysticc101.github.io/avoir-android/assets/bienvenida.mp4)
 
@@ -53,10 +53,10 @@ Android concede acceso amplio a las notificaciones. Avoir analiza en el teléfon
 
 Si ya usas Avoir, guarda una copia cifrada desde Perfil antes de actualizar. **Conserva tu instalación** si Android no ofrece actualizarla. Las ediciones de prueba pueden guardar sus datos por separado.
 
-1. Descarga la APK de la [versión 1.6.4](https://github.com/mysticc101/avoir-android/releases/tag/v1.6.4). Puedes verificar su [SHA-256](https://github.com/mysticc101/avoir-android/releases/download/v1.6.4/SHA256.txt).
+1. Descarga la APK de la [versión 1.6.5](https://github.com/mysticc101/avoir-android/releases/tag/v1.6.5). Puedes verificar su [SHA-256](https://github.com/mysticc101/avoir-android/releases/download/v1.6.5/SHA256.txt).
 2. Abre el archivo. Si Android solicita permiso para instalar desde el navegador, concédelo solo a esa fuente y revócalo al terminar.
 
-La app está en español. La guía, disponible en Ajustes → Cómo usar Avoir, también se ofrece en inglés, francés y portugués.
+En Ajustes → Idioma puedes elegir español, inglés, francés o portugués. Algunas pantallas siguen en español.
 
 </details>
 
