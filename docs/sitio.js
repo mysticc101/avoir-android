@@ -97,7 +97,7 @@ document.addEventListener('focusin',e => {if(!e.target.closest('header'))toggleM
 $('.migration').onclick = () => {$('#actualizar').open = true};
 theme.hidden = false;
 theme.onclick = () => show({night:!dark});
-if (matchMedia('(prefers-color-scheme: dark)').matches) show({night:true});
+
 
 const preview = $('#preview');
 for(const device of document.querySelectorAll('.device,.sample')){
