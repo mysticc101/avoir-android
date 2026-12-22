@@ -9,6 +9,10 @@ Creé **Avoir** para organizar mis pagos, entender en qué se me va el dinero y 
   <a href="https://github.com/mysticc101/avoir-android/releases/download/v1.6.6/Avoir-1.6.6.apk"><strong>Descargar APK · Beta 1.6.6</strong></a> ·
   <a href="https://mysticc101.github.io/avoir-android/assets/recorrido.mp4">Ver Avoir en 24 segundos</a> ·
   <a href="https://mysticc101.github.io/avoir-android/">Visitar la web</a>
+  <br><br>
+  <a href='https://avoir.uptodown.com/android' title='Descargar Avoir' >
+                <img src='https://stc.utdstc.com/img/mediakit/download-gio-big.png' alt='Descargar Avoir'>
+                </a>
 </p>
 
 ## Tu día a día en Avoir
