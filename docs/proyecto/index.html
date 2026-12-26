@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Avoir para Android · Alejandro Córdova Espinoza</title>
-  <meta name="description" content="Cómo diseñé y desarrollé Avoir para Android. Prueba el reparto de una cena y mira cómo vinculo la boleta con el aviso del banco.">
+  <meta name="description" content="Cómo diseñé y desarrollé Avoir para Android. Prueba el reparto de una cena y descubre cómo evito duplicar un pago.">
   <meta name="theme-color" content="#f8fbf6">
   <link rel="canonical" href="https://mysticc101.github.io/avoir-android/proyecto/">
   <meta property="og:type" content="website">
@@ -19,7 +19,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://mysticc101.github.io/avoir-android/proyecto/portada.jpg">
   <link rel="icon" href="../assets/marca.svg">
-  <link rel="stylesheet" href="proyecto.css">
+  <link rel="stylesheet" href="proyecto.css?v=170">
   <script defer src="reparto.js"></script>
 </head>
 <body>
@@ -39,7 +39,7 @@
           <h1 id="title">Pagué la cena.<br>¿Cuánto gasté?</h1>
           <p>Creé Avoir para organizar mis pagos y entender en qué gasto. Cuando pago por todos, el banco muestra el total. Para mi presupuesto, me interesa solo mi parte.</p>
           <div class="actions">
-            <a class="play" href="../assets/compartir-y-vincular.mp4" id="watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 4q0-2 2-1l13 8q2 1 0 2L8 21q-2 1-2-1Z"/></svg>Ver video <span>13 s</span></a>
+            <a class="play" href="../assets/beta17/recorrido.mp4" id="watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M6 4q0-2 2-1l13 8q2 1 0 2L8 21q-2 1-2-1Z"/></svg>Ver video <span>16 s</span></a>
             <a class="more" href="#desarrollo">Cómo lo resolví <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
           </div>
         </div>
@@ -83,20 +83,20 @@
       </div>
     </section>
     <section class="wrap proof" id="desarrollo" aria-labelledby="decision">
-      <h2 id="decision">Del papel al movimiento</h2>
-      <p>La cámara puede leer mal un precio. El aviso del banco puede llegar después de guardar la compra. Así diseñé la revisión en cada paso.</p>
+      <h2 id="decision">Una compra, un solo registro</h2>
+      <p>Usé CameraX y ML Kit para leer las boletas en el teléfono. Si el banco avisa después de registrar la compra, el importe por sí solo no basta para decidir si es un duplicado.</p>
       <div class="screens" aria-label="Capturas con datos de ejemplo" role="group">
         <figure>
-          <img src="../assets/boleta.webp" alt="La boleta del supermercado muestra tres productos y un total de 18,40 soles." width="780" height="1640" loading="lazy">
-          <figcaption><h3>Lectura de boletas</h3><p>Usé CameraX y ML Kit para leer la foto en el teléfono. Antes de guardar, puedes corregir el comercio, los productos y el total.</p></figcaption>
+          <img src="../assets/beta17/aviso.webp" alt="Revisión de un aviso de Yape antes de registrar el ingreso." width="880" height="1858" loading="lazy">
+          <figcaption><h3>Revisión del aviso</h3><p>Un aviso trae un importe, pero a veces le falta contexto. Dejé la cuenta y la categoría a mano para revisarlas antes de guardar.</p></figcaption>
         </figure>
         <figure>
-          <img src="../assets/reparto.webp" alt="De los 74 soles de la cena, 36 corresponden a mi parte y quedan 38 por recuperar." width="780" height="1640" loading="lazy">
+          <img src="../assets/beta17/reparto.webp" alt="Reparto de una cena, con 36 soles de gasto propio y 38 por recuperar." width="880" height="1858" loading="lazy">
           <figcaption><h3>Reparto por producto</h3><p>Separé lo que salió de la cuenta de lo que consumí. En el reparto inicial, la hamburguesa, la limonada y la mitad de las papas suman S/ 36.</p></figcaption>
         </figure>
         <figure>
-          <img src="../assets/aviso.webp" alt="Avoir propone vincular el cargo de 74 soles con la cena o registrarlo como otro gasto." width="780" height="1640" loading="lazy">
-          <figcaption><h3>Un solo cobro</h3><p>Dos compras pueden costar lo mismo. Si el aviso del banco coincide con una boleta, puedes vincularlo o indicar que es otro gasto.</p></figcaption>
+          <img src="../assets/beta17/nota.webp" alt="Nota editable en la revisión de un movimiento bancario." width="880" height="1858" loading="lazy">
+          <figcaption><h3>Una nota a tiempo</h3><p>Añadí un editor de notas a la revisión. Si ya guardaste la compra, puedes vincular un aviso compatible al movimiento existente.</p></figcaption>
         </figure>
       </div>
     </section>
@@ -123,8 +123,8 @@
     <nav aria-label="Enlaces de Avoir"><a href="../privacidad/">Privacidad</a><a href="https://github.com/mysticc101/avoir-android">GitHub</a></nav>
   </footer>
   <dialog aria-labelledby="demo-title">
-    <div class="dialog-top"><h2 id="demo-title">La cena en Avoir</h2><button aria-label="Cerrar video" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
-    <video controls muted playsinline preload="none" poster="../assets/reparto.webp" aria-label="Grabación sin audio. Divido las papas entre dos, aplico el reparto y reviso el aviso del banco para vincularlo a la cena."></video>
+    <div class="dialog-top"><h2 id="demo-title">Recorrido por Avoir</h2><button aria-label="Cerrar video" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <video controls muted playsinline preload="none" poster="../assets/beta17/portada.jpg" aria-label="Recorrido sin audio por avisos, reparto, cuotas y análisis."></video>
   </dialog>
 </body>
 </html>

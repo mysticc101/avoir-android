@@ -1,174 +1,144 @@
+'use strict';
 const $ = s => document.querySelector(s);
-const steps = Array.from(document.querySelectorAll('#items button'));
-const units = Array.from(document.querySelectorAll('[data-currency]'));
-const menu = $('#menu');
-const theme = $('#theme');
-const stage = $('.demo');
-const screenImage = $('#screen');
-const home = $('.phone');
-const slide = () => steps.find(s => s.getAttribute('aria-pressed') === 'true');
-const narrow = matchMedia('(max-width: 760px)');
-let revision = 0;
-let currency = 'PEN';
-let dark = false;
-
-// Cambio la captura y el texto al mismo tiempo para que coincidan incluso con una conexión lenta.
-async function show({step = slide(), code = currency, night = dark}) {
-  const number = ++revision;
-  const folder = code === 'USD' ? 'assets/usd/' : 'assets/';
-  const sources = [folder + (night ? 'noche' : 'inicio') + '.webp',folder + (night ? 'oscuro/' : '') + step.dataset.screen + '.webp'];
-  $('#status').textContent = '';
-  try {
-    await Promise.all(sources.map(src => {
-      const img = new Image();
-      img.src = src;
-      return img.decode();
-    }));
-  } catch {
-    if (number === revision) $('#status').textContent = 'No se pudo cargar la captura. Vuelve a intentarlo.';
-    return;
-  }
-  if (number !== revision) return;
-  if (code !== currency || night !== dark) home.src = sources[0];
-  if (step !== slide() || code !== currency || night !== dark) {
-    screenImage.src = sources[1];
-    screenImage.alt = step.dataset.alt;
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      screenImage.animate([{opacity:.52,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:235,easing:'ease-out'});
-    }
-  }
-  currency = code;
-  dark = night;
-  updateWidget();
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-  $('meta[name="theme-color"]').content = dark ? '#0c0e16' : '#f8fbf6';
-  theme.title = dark ? 'Usar modo claro' : 'Usar modo oscuro';
-  theme.setAttribute('aria-label',theme.title);
-  stage.dataset.slide = step.dataset.screen;
-  for (const text of document.querySelectorAll('[data-for]')) text.hidden = text.dataset.for !== step.dataset.screen;
-  for (const s of steps) s.setAttribute('aria-pressed',String(s === step));
-  for (const choice of units) choice.setAttribute('aria-pressed',String(choice.dataset.currency === code));
-}
-for (const choice of units) choice.onclick = () => show({code:choice.dataset.currency});
-for (const step of steps) step.onclick = () => show({step});
-function move(delta, focus = false) {
-  const step = steps[(steps.indexOf(slide()) + delta + steps.length) % steps.length];
-  if (focus) step.focus({preventScroll:true});
-  show({step});
-}
-$('#next').onclick = () => move(1);
-$('#prev').onclick = () => move(-1);
-$('#items').onkeydown = e => {
-  if (!['ArrowRight','ArrowLeft'].includes(e.key)) return;
-  e.preventDefault();
-  move(e.key === 'ArrowRight' ? 1 : -1,true);
+const $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const animate = (el, frames, time, delay = 0) => {
+  if (!reduce.matches && el.animate)
+    el.animate(frames, {duration:time, delay, fill:'backwards', easing:'cubic-bezier(.21,.77,.35,1)'});
 };
-let touch;
-$('.visual').addEventListener('touchstart', e => {
-  touch = e.touches.length === 1 ? e.touches[0] : null;
-},{passive:true});
-$('.visual').addEventListener('touchend', e => {
-  if (!touch) return;
-  const dx = e.changedTouches[0].clientX - touch.clientX;
-  const dy = e.changedTouches[0].clientY - touch.clientY;
-  if (Math.abs(dx) > Math.max(50,Math.abs(dy)*1.6)) move(dx < 0 ? 1 : -1);
-  touch = null;
-},{passive:true});
 
-function toggleMenu(open){
-  $('#links').classList.toggle('open',open);
-  menu.setAttribute('aria-expanded',String(open));
+function theme(dark) {
+  document.documentElement.classList.toggle('dark',dark);
+  $('#theme use').setAttribute('href', dark ? '#sun' : '#moon');
+  $('#theme').setAttribute('aria-label',dark ? 'Activar modo claro' : 'Activar modo oscuro');
+  $('meta[name="theme-color"]').content = dark ? '#101314' : '#fafaf7';
 }
-menu.hidden = !narrow.matches;
-menu.onclick = () => {
-  const open = menu.getAttribute('aria-expanded') !== 'true';
-  toggleMenu(open);
-  if(open) $('#links a').focus({preventScroll:true});
+try { theme(localStorage.getItem('avoir-mode') === 'dark'); } catch { theme(false); }
+$('#theme').hidden = false;
+$('#theme').onclick = () => {
+  const dark = !document.documentElement.classList.contains('dark');
+  theme(dark);
+  try {localStorage.setItem('avoir-mode',dark?'dark':'light');} catch {}
 };
-narrow.onchange = () => {menu.hidden = !narrow.matches; toggleMenu(false)};
-document.addEventListener('click',e => {if(!e.target.closest('#menu'))toggleMenu(false)});
-document.addEventListener('keydown',e => {
-  if(e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-    toggleMenu(false);
-    menu.focus();
-  }
+
+// Cada escena combina la captura de Android con dos ampliaciones.
+const stage=$('.stage'), play=$('#rotation'), scenes=$$('.scene'), choices=$$('.switch button');
+let playing=!reduce.matches,index=0,timer,visible=true;
+const sticky=()=>$('header').classList.toggle('stuck',window.scrollY>8);
+sticky();window.addEventListener('scroll',sticky,{passive:true});
+function schedule(){
+  clearTimeout(timer);
+  if(playing && visible && !document.hidden && !$('#viewer').open)timer=setTimeout(()=>pick(index+1),7700);
+}
+function pick(n){
+  index=(n+choices.length)%choices.length;
+  stage.dataset.scene=String(index);
+  choices.forEach((c,i)=>{
+    c.setAttribute('aria-pressed',String(i===index));
+    scenes[i].setAttribute('aria-hidden',String(i!==index));
+    scenes[i].inert=i!==index;
+  });
+  schedule();
+}
+function rotate(value){
+  playing=value;
+  $('.intro').toggleAttribute('data-paused',!playing);
+  play.setAttribute('aria-label',playing?'Pausar recorrido':'Reproducir recorrido');
+  play.innerHTML=playing?'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>':'<svg><use href="#play"/></svg>';
+  schedule();
+}
+play.hidden=false;
+play.onclick=()=>rotate(!playing);
+choices.forEach((c,i)=>c.onclick=()=>{rotate(false);pick(i)});
+stage.addEventListener('focusin',()=>rotate(false));
+let start;
+stage.addEventListener('touchstart',e=>{start=e.touches[0]}, {passive:true});
+stage.addEventListener('touchend',e=>{
+  if(!start)return;
+  const x=e.changedTouches[0].clientX-start.clientX, y=e.changedTouches[0].clientY-start.clientY;
+  if(Math.abs(x)>48&&Math.abs(x)>Math.abs(y)*1.3){rotate(false);pick(index+(x<0?1:-1))}
+  start=null;
+},{passive:true});
+document.addEventListener('visibilitychange',schedule);
+if('IntersectionObserver' in window){
+  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting&&entry.intersectionRatio>=.32;schedule()},{threshold:.32}).observe(stage);
+}
+reduce.addEventListener('change',()=>rotate(!reduce.matches));
+rotate(playing);
+animate($('.device'),[{opacity:0,translate:'0 20px',scale:'.965'},{opacity:1,translate:'0 0',scale:'1'}],760);
+$$('.today .enlarge').forEach((el,i)=>animate(el,[{opacity:0,translate:(i?'-':'')+'30px 12px',scale:'.92'},{opacity:1,translate:'0 0',scale:'1'}],760,240+i*80));
+
+const stories = {
+  banco:['¿Ya lo apunté?', $('#story-copy').textContent,'Bandeja con tres avisos de ejemplo para revisar','nota','Ver el editor de notas','Nota editable antes de registrar el aviso'],
+  reparto:['Solo tu parte.','Tomas una foto de la boleta y corriges lo que haga falta. Si pagaste por todos, reparte cada producto para saber cuánto te deben.','Reparto de una cena de 74 soles según lo que pidió cada persona','proyecto/','Repartir una cena aquí'],
+  credito:['¿Cuánto toca pagar?','Mira la deuda de cada tarjeta y recorre las próximas cuotas. Al registrar el pago desde otra cuenta, el gasto de la compra se cuenta una sola vez.','Deuda de Visa Azul y cuotas de los próximos meses','movimiento','Ver el plan de cuotas','Plan de una compra en cuotas'],
+  dia:['Del mes al día.','Elige una fecha para ver qué compras explican el gasto de ese día. Puedes consultar los movimientos sin perder el mes que estabas revisando.','Detalle del 26 de diciembre en Análisis','gasto','Comparar cuentas','Gasto por cuenta y periodo'],
+  meta:['Ahorra con una fecha.','Elige una meta y una imagen. Lleva la cuenta de tus aportes y revisa cuánto falta para llegar.','Metas de ahorro y sus avances','presupuesto','Ver el presupuesto','Presupuesto del mes por categoría'],
+  inicio:['Tu saldo, a tu manera.','Elige qué cuentas sumar, agrúpalas y decide qué ves primero. Puedes mantener el crédito separado del dinero que tienes disponible.','Pantalla de inicio personalizada de Avoir','grupo','Ver cómo agrupar cuentas','Selección de cuentas para un grupo']
+};
+const mobile=$('#mobile'),extra=$('#extra'),folder='assets/beta17/';
+const arrow=extra.querySelector('svg');
+$$('.chapters button').forEach((button,i)=>button.onclick=()=>{
+  if(button.getAttribute('aria-pressed')==='true') return;
+  const name=button.dataset.shot;
+  const [title,copy,alt,ref,label,caption]=stories[name];
+  $$('.chapters button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+  const strip=$('.chapters');
+  if(strip.scrollWidth>strip.clientWidth) strip.scrollTo({left:button.offsetLeft-strip.offsetLeft-(strip.clientWidth-button.offsetWidth)/2,behavior:reduce.matches?'instant':'smooth'});
+  $('.display').dataset.step=i;
+  mobile.src=folder+name+'.webp';
+  mobile.alt=alt;
+  $('#story-title').textContent=title;
+  $('#story-copy').textContent=copy;
+  extra.href=caption?folder+ref+'.webp':ref;
+  extra.dataset.caption=caption||'';
+  extra.replaceChildren(label,arrow);
+  for(const el of [mobile,$('.story')]) animate(el,[{opacity:.12,translate:'0 9px'},{opacity:1,translate:'0 0'}],380);
 });
-document.addEventListener('focusin',e => {if(!e.target.closest('header'))toggleMenu(false)});
-$('.migration').onclick = () => {$('#actualizar').open = true};
-theme.hidden = false;
-theme.onclick = () => show({night:!dark});
-
-
-const preview = $('#preview');
-for(const device of document.querySelectorAll('.device,.sample')){
-  const sample=device.classList.contains('sample');
-  const opener = sample ? device : document.createElement('button');
-  if(!sample) opener.className='expand';
-  if(!sample) opener.setAttribute('aria-label',device.closest('.stage')?'Ampliar inicio':'Ampliar captura');
-  opener.setAttribute('aria-haspopup','dialog');
-  opener.onclick=()=>{
-    const image=device.querySelector('img');
-    const large=preview.querySelector('img');
-    large.src=image.src;
-    large.alt=image.alt;
-    preview.showModal();
-    preview.scrollTop=0;
-  };
-  if(!sample) device.append(opener);
+extra.dataset.caption=stories.banco[5];
+const viewer=$('#viewer');
+function openMedia(url,alt,kind) {
+  const media=document.createElement(kind==='film'?'video':'img');
+  if(kind==='film'){
+    media.controls=media.playsInline=media.muted=true;
+    media.setAttribute('aria-label',alt);
+  }else media.alt=alt;
+  media.src=url;
+  viewer.querySelector('div').replaceChildren(media);
+  viewer.classList.toggle('sheet-view',kind==='sheet');
+  viewer.setAttribute('aria-label',alt);
+  clearTimeout(timer);
+  viewer.showModal();
+  if(kind==='film') media.play().catch(()=>{});
 }
-preview.onclick=e=>{if(e.target===preview || e.target.closest('button'))preview.close()};
-
-const motion = $('.motion');
-motion.hidden = false;
-motion.onclick = () => {
-  const paused = $('.scene').classList.toggle('still');
-  motion.title = paused ? 'Reanudar paisaje' : 'Pausar paisaje';
-  motion.setAttribute('aria-label', motion.title);
-  motion.querySelector('path').setAttribute('d', paused ? 'M7 5l11 7-11 7Z' : 'M9 6v12M15 6v12');
-};
-
-const picker = $('.studio-art img');
-let selection = 0;
-async function updateWidget(){
-  const which = $('[data-widget][aria-pressed=true]');
-  const size = $('[data-size][aria-pressed=true]');
-  const label = which.textContent + ', tamaño ' + size.textContent + ' en el editor de Inicio.';
-  const path = 'assets/' + which.dataset.widget + '-' + size.dataset.size + (dark ? '-oscuro' : '') + '.webp';
-  const token = ++selection;
-  const next = new Image();
-  next.src = path;
-  try { await next.decode() } catch {
-    if (token === selection) $('#status').textContent = 'No se pudo cargar la vista previa.';
-    return;
-  }
-  if(token !== selection) return;
-  picker.src = path;
-  picker.alt = label;
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-    picker.animate([{opacity:.65,transform:'translateY(6px)'},{opacity:1,transform:'none'}],{duration:270,easing:'ease-out'});
-}
-for(const control of document.querySelectorAll('.studio button')){
-  control.onclick = () => {
-    for(const b of control.parentElement.children) b.setAttribute('aria-pressed',String(b === control));
-    updateWidget();
-  };
-}
-const film = $('#film');
-const video = film.querySelector('video');
-for(const link of document.querySelectorAll('[data-video]')){
-  link.onclick = e => {
-    if(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || !film.showModal) return;
+if(viewer.showModal){
+  $('.watch').onclick=e=>{
     e.preventDefault();
-    video.src = link.href;
-    video.setAttribute('aria-label',link.dataset.video === 'recorrido' ?
-      'Recorrido por Avoir con ejemplos de boletas, avisos bancarios y presupuesto' :
-      link.dataset.video === 'compartir-y-vincular' ? 'Repartir el importe de una cena y revisar la coincidencia con un aviso bancario' :
-      'Galería, selección del tamaño y resultado en Inicio');
-    film.showModal();
-    video.play().catch(()=>{ /* Si el navegador bloquea el inicio automático, dejo los controles a mano. */ });
+    openMedia(e.currentTarget.href,'Recorrido sin sonido por avisos bancarios, reparto de gastos, tarjetas y análisis','film');
+  };
+  extra.onclick=e=>{
+    if(!extra.dataset.caption) return;
+    e.preventDefault();
+    openMedia(extra.href,extra.dataset.caption);
+  };
+  viewer.onclick=e=>{if(e.target===viewer||e.target.closest('button'))viewer.close();};
+  viewer.onclose=()=>{
+    schedule();
+    viewer.querySelector('video')?.pause();
+    viewer.querySelector('div').replaceChildren();
   };
 }
-film.onclick = e => {if(e.target === film || e.target.closest('button')) film.close()};
-film.onclose = () => { video.pause(); video.removeAttribute('src'); video.load() };
-
-
+$('.sheet').onclick=()=>{
+  const img=$('.sheet img');
+  if(viewer.showModal)openMedia(img.src,img.alt,'sheet');
+  else location.href=img.src;
+};
+$$('details').forEach(q=>q.ontoggle=()=>{
+  if(q.open) for (const item of $$('details')) if(item!==q) item.open=false;
+});
+if('IntersectionObserver' in window && !reduce.matches){
+  const obs=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+    if(isIntersecting){animate(target,[{opacity:.3,translate:'0 18px'},{opacity:1,translate:'0 0'}],620);obs.unobserve(target);}
+  }));
+  $$('.show-up').forEach(s=>obs.observe(s));
+}

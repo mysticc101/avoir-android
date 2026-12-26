@@ -78,12 +78,12 @@ figcaption p,.build p,footer{color:var(--copy);text-wrap:pretty}
 .notes p+h3{margin-top:30px}
 footer{padding-block:32px;gap:14px;flex-wrap:wrap;font-size:16px}
 footer p{font-weight:620}
-dialog{color:var(--ink);width:min(414px,94vw,calc((95dvh - 70px)*.476 + 20px));background:white;border-radius:24px;border:0;padding:0 10px 10px;max-height:96dvh;max-width:96vw}
+dialog{color:var(--ink);width:min(1060px,94vw);background:white;border-radius:24px;border:0;padding:0 10px 10px;max-height:96dvh;max-width:96vw}
 dialog::backdrop{background:#041c18ba}
 .dialog-top{padding:6px 0 6px 9px;gap:8px}
 .dialog-top h2{font-size:18px;letter-spacing:-.035em}
 .dialog-top button{flex:none}
-video{display:block;width:100%;aspect-ratio:780/1640;max-height:calc(96dvh - 66px);border-radius:16px;background:#111}
+video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(96dvh - 66px);border-radius:16px;background:#111}
 body:has(dialog[open]){overflow:hidden}
 @media(min-width:1900px){.cover:before{background-size:cover}}
 @media(min-width:851px) and (max-width:1199px){.cover:before{background-size:112% 100%;background-position:right bottom}}
