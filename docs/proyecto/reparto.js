@@ -1,61 +1,57 @@
-const items = Array.from(document.querySelectorAll('.items button'));
-const original = items.map(button => Number(button.dataset.share));
-const reset = document.querySelector('#reset');
-const soles = cents => 'S/ ' + (cents / 100).toFixed(2);
+import { splitBill, reviewNotice } from './calculo.js';
 
-function update() {
-  let total = 0;
-  let mine = 0;
+const items = [...document.querySelectorAll('.items button')];
+const decisions = [...document.querySelectorAll('.decisions button')];
+const reset = document.querySelector('#reset');
+const original = items.map(button => button.dataset.share);
+const money = cents => 'S/ ' + (cents / 100).toFixed(2);
+const labels = ['nada', 'la mitad', 'todo'];
+let action = 'link';
+
+function render() {
+  const bill = splitBill(items.map(({ dataset }) => ({
+    cents: Number(dataset.cents), share: Number(dataset.share),
+  })));
+  const notice = reviewNotice(bill, action);
   for (const button of items) {
-    const price = Number(button.dataset.cents);
-    const share = Number(button.dataset.share);
-    total += price;
-    mine += Math.round(price * share / 2);
-    const choice = button.querySelector('.choice');
-    choice.textContent = ['', '½', '✓'][share];
-    choice.setAttribute('aria-hidden', 'true');
-    const name = button.querySelector('span').textContent;
-    const label = ['nada', 'la mitad', 'todo'][share];
-    button.setAttribute('aria-label', name + ', ' + soles(price) + '. Mi parte, ' + label + '. Cambiar reparto');
+    const { share, cents } = button.dataset;
+    const name = button.querySelector('.name').textContent;
+    button.querySelector('.choice').textContent = ['Nada', 'Mitad', 'Todo'][share];
+    button.setAttribute('aria-label', name + ', ' + money(Number(cents)) + '. Mi parte, ' + labels[share] + '. Cambiar');
   }
-  document.querySelector('#mine').textContent = soles(mine);
-  document.querySelector('#others').textContent = soles(total - mine);
-  reset.hidden = items.every((button, index) => Number(button.dataset.share) === original[index]);
+  reset.disabled = items.every((item, index) => item.dataset.share === original[index]);
+  document.querySelector('#mine').textContent = money(bill.mine);
+  document.querySelector('#others').textContent = money(bill.others);
+  document.querySelector('#portion').setAttribute('stroke-dasharray', bill.mine + ' ' + bill.total);
+  document.querySelector('#count').textContent = notice.count === 1 ? '1 movimiento' : '2 movimientos';
+  document.querySelector('#debited').textContent = money(notice.debited);
+  document.querySelector('#spent').textContent = money(notice.spent);
+  decisions.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.action === action)));
 }
 
-document.querySelector('#hint').textContent = 'Toca cada producto para elegir todo, mitad o nada.';
-for (const item of items) {
-  item.disabled = false;
-  item.addEventListener('click', () => {
-    item.dataset.share = (Number(item.dataset.share) + 2) % 3;
-    update();
+for (const button of items) {
+  button.disabled = false;
+  button.addEventListener('click', () => {
+    button.dataset.share = String((Number(button.dataset.share) + 2) % 3);
+    render();
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && button.animate) {
+      button.querySelector('.food').animate(
+        [{ transform:'scale(.94)' }, { transform:'scale(1)' }],
+        { duration:200, easing:'cubic-bezier(0.23,1,0.32,1)' }
+      );
+    }
   });
 }
 reset.addEventListener('click', () => {
   items.forEach((item, index) => { item.dataset.share = original[index]; });
-  update();
+  render();
   items[0].focus({ preventScroll: true });
 });
-update();
-
-const dialog = document.querySelector('dialog');
-const video = dialog.querySelector('video');
-const watch = document.querySelector('#watch');
-if (typeof dialog.showModal === 'function') {
-  watch.addEventListener('click', event => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    dialog.showModal();
-    video.src = watch.href;
-    video.play().catch(() => { /* El navegador puede pedir un toque en el control de reproducción. */ });
-  });
-  dialog.querySelector('button').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target === dialog) dialog.close();
-  });
-  dialog.addEventListener('close', () => {
-    video.pause();
-    video.removeAttribute('src');
-    video.load();
+for (const button of decisions) {
+  button.disabled = false;
+  button.addEventListener('click', () => {
+    action = button.dataset.action;
+    render();
   });
 }
+render();

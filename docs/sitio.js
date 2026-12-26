@@ -1,31 +1,7 @@
 'use strict';
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
-const reduce = matchMedia('(prefers-reduced-motion: reduce)');
-const animate = (el, frames, time, delay = 0) => {
-  if (!reduce.matches && el.animate)
-    el.animate(frames, {duration:time, delay, fill:'backwards', easing:'cubic-bezier(.21,.77,.35,1)'});
-};
-
-function theme(dark) {
-  document.documentElement.classList.toggle('dark',dark);
-  $('#theme use').setAttribute('href', dark ? '#sun' : '#moon');
-  $('#theme').setAttribute('aria-label',dark ? 'Activar modo claro' : 'Activar modo oscuro');
-  $('meta[name="theme-color"]').content = dark ? '#101314' : '#fafaf7';
-}
-try { theme(localStorage.getItem('avoir-mode') === 'dark'); } catch { theme(false); }
-$('#theme').hidden = false;
-$('#theme').onclick = () => {
-  const dark = !document.documentElement.classList.contains('dark');
-  theme(dark);
-  try {localStorage.setItem('avoir-mode',dark?'dark':'light');} catch {}
-};
-
 // Cada escena combina la captura de Android con dos ampliaciones.
 const stage=$('.stage'), play=$('#rotation'), scenes=$$('.scene'), choices=$$('.switch button');
 let playing=!reduce.matches,index=0,timer,visible=true;
-const sticky=()=>$('header').classList.toggle('stuck',window.scrollY>8);
-sticky();window.addEventListener('scroll',sticky,{passive:true});
 function schedule(){
   clearTimeout(timer);
   if(playing && visible && !document.hidden && !$('#viewer').open)timer=setTimeout(()=>pick(index+1),7700);
@@ -69,7 +45,7 @@ animate($('.device'),[{opacity:0,translate:'0 20px',scale:'.965'},{opacity:1,tra
 $$('.today .enlarge').forEach((el,i)=>animate(el,[{opacity:0,translate:(i?'-':'')+'30px 12px',scale:'.92'},{opacity:1,translate:'0 0',scale:'1'}],760,240+i*80));
 
 const stories = {
-  banco:['¿Ya lo apunté?', $('#story-copy').textContent,'Bandeja con tres avisos de ejemplo para revisar','nota','Ver el editor de notas','Nota editable antes de registrar el aviso'],
+  banco:['¿Ya lo apunté?', $('#story-copy').textContent,'Bandeja con tres avisos de ejemplo para revisar','aviso','Revisar un aviso','Revisión de un aviso antes de registrar el movimiento'],
   reparto:['Solo tu parte.','Tomas una foto de la boleta y corriges lo que haga falta. Si pagaste por todos, reparte cada producto para saber cuánto te deben.','Reparto de una cena de 74 soles según lo que pidió cada persona','proyecto/','Repartir una cena aquí'],
   credito:['¿Cuánto toca pagar?','Mira la deuda de cada tarjeta y recorre las próximas cuotas. Al registrar el pago desde otra cuenta, el gasto de la compra se cuenta una sola vez.','Deuda de Visa Azul y cuotas de los próximos meses','movimiento','Ver el plan de cuotas','Plan de una compra en cuotas'],
   dia:['Del mes al día.','Elige una fecha para ver qué compras explican el gasto de ese día. Puedes consultar los movimientos sin perder el mes que estabas revisando.','Detalle del 26 de diciembre en Análisis','gasto','Comparar cuentas','Gasto por cuenta y periodo'],
@@ -96,36 +72,12 @@ $$('.chapters button').forEach((button,i)=>button.onclick=()=>{
   for(const el of [mobile,$('.story')]) animate(el,[{opacity:.12,translate:'0 9px'},{opacity:1,translate:'0 0'}],380);
 });
 extra.dataset.caption=stories.banco[5];
-const viewer=$('#viewer');
-function openMedia(url,alt,kind) {
-  const media=document.createElement(kind==='film'?'video':'img');
-  if(kind==='film'){
-    media.controls=media.playsInline=media.muted=true;
-    media.setAttribute('aria-label',alt);
-  }else media.alt=alt;
-  media.src=url;
-  viewer.querySelector('div').replaceChildren(media);
-  viewer.classList.toggle('sheet-view',kind==='sheet');
-  viewer.setAttribute('aria-label',alt);
-  clearTimeout(timer);
-  viewer.showModal();
-  if(kind==='film') media.play().catch(()=>{});
-}
 if(viewer.showModal){
-  $('.watch').onclick=e=>{
-    e.preventDefault();
-    openMedia(e.currentTarget.href,'Recorrido sin sonido por avisos bancarios, reparto de gastos, tarjetas y análisis','film');
-  };
+  viewer.addEventListener('close',schedule);
   extra.onclick=e=>{
     if(!extra.dataset.caption) return;
     e.preventDefault();
     openMedia(extra.href,extra.dataset.caption);
-  };
-  viewer.onclick=e=>{if(e.target===viewer||e.target.closest('button'))viewer.close();};
-  viewer.onclose=()=>{
-    schedule();
-    viewer.querySelector('video')?.pause();
-    viewer.querySelector('div').replaceChildren();
   };
 }
 $('.sheet').onclick=()=>{

@@ -1,51 +1,65 @@
 # Avoir para Android
 
-Creé Avoir para organizar mis pagos, saber en qué gasto y encontrar dónde puedo ahorrar. Quería poder anotar una compra en el momento, aunque estuviera sin conexión, y revisar las cuentas con más calma en Excel.
+Creé Avoir para organizar mis pagos y saber cuánto puedo gastar hasta fin de mes. La app funciona sin conexión y permite sincronizar los movimientos con una cuenta opcional.
 
-**[Ver la aplicación](https://mysticc101.github.io/avoir-android/)** · [Probar el reparto de una cena](https://mysticc101.github.io/avoir-android/proyecto/) · [Vídeo de 16 segundos](https://mysticc101.github.io/avoir-android/assets/beta17/recorrido.mp4)
+**[Probar una compra compartida](https://mysticc101.github.io/avoir-android/proyecto/)** · [Ver la aplicación](https://mysticc101.github.io/avoir-android/) · [Vídeo de 16 segundos](https://mysticc101.github.io/avoir-android/assets/beta17/recorrido.mp4)
 
-[![Avoir para Android. Cuentas y presupuesto del día en la pantalla de inicio.](docs/assets/beta17/portada.jpg)](https://mysticc101.github.io/avoir-android/)
+[![Avoir. Cuentas, gastos y presupuesto diario en Android.](docs/assets/beta17/portada.jpg)](https://mysticc101.github.io/avoir-android/)
 
-**[Descargar Avoir 1.7.0 beta](https://github.com/mysticc101/avoir-android/releases/download/v1.7.0/Avoir-1.7.0.apk)** · [Notas de versión](https://github.com/mysticc101/avoir-android/releases/tag/v1.7.0) · [Uptodown](https://avoir.uptodown.com/android)
+**[Descargar la APK 1.7.0 beta](https://github.com/mysticc101/avoir-android/releases/download/v1.7.0/Avoir-1.7.0.apk)** · [Notas de versión](https://github.com/mysticc101/avoir-android/releases/tag/v1.7.0) · [Uptodown](https://avoir.uptodown.com/android)
 
-Android 8 o posterior. Gratis y con cuenta opcional.
-
-## Tu día a día
-
-| Registra una compra | Revisa una fecha | Sigue tus metas |
-|:---:|:---:|:---:|
-| [![Gasto con tarjeta y calculadora](docs/assets/beta17/compra.webp)](docs/assets/beta17/compra.webp) | [![Compras de un día en Análisis](docs/assets/beta17/dia.webp)](docs/assets/beta17/dia.webp) | [![Metas de ahorro y aportes](docs/assets/beta17/meta.webp)](docs/assets/beta17/meta.webp) |
+Gratis desde Android 8. Este repositorio contiene la web, una demostración interactiva y sus pruebas. El código de la app Android se mantiene en privado.
 
 ## Una cena de S/ 74, un gasto de S/ 36
 
-Si pago por todos, de mi cuenta salen S/ 74. Mi parte son S/ 36 y quedan S/ 38 por recuperar. Esa diferencia fue el punto de partida del reparto por producto.
+Cuando pago la cuenta de dos personas, el banco me muestra el total. Para saber cuánto me queda de presupuesto necesito distinguir lo que consumí de lo que me deben.
 
-[Prueba el ejemplo en el navegador](https://mysticc101.github.io/avoir-android/proyecto/). Cambia quién comparte las papas y verás cómo se ajustan los dos importes.
+En la [demostración](https://mysticc101.github.io/avoir-android/proyecto/) puedes cambiar quién paga cada producto y decidir qué hacer con el aviso del banco. Con el reparto inicial, estos son los resultados.
 
-| Reparto por producto | Avisos del banco | Próximas cuotas |
+| Decisión | Salió de la cuenta | Gasto propio | Por recuperar |
+| --- | ---: | ---: | ---: |
+| Vincular el aviso a la cena | S/ 74 | S/ 36 | S/ 38 |
+| Registrar otra compra personal de S/ 74 | S/ 148 | S/ 110 | S/ 38 |
+
+[![Prueba el reparto de una cena en Avoir](docs/proyecto/cena.jpg)](https://mysticc101.github.io/avoir-android/proyecto/)
+
+## Cómo probar la demostración
+
+Usé JavaScript sin dependencias para que se pueda revisar el cálculo sin instalar Android Studio. Con Node.js 20 o posterior, desde la raíz del repositorio, ejecuta `node --test`.
+
+- [Cálculo del reparto](docs/proyecto/calculo.js). Trabajo en céntimos enteros y calculo el importe por recuperar a partir del total.
+- [Interacción](docs/proyecto/reparto.js). Al cambiar un producto o la decisión sobre el aviso, recalculo los importes desde el reparto actual.
+- [Pruebas](test/reparto.test.js). Cubren las 81 combinaciones de porciones, los cambios de decisión, los precios impares y los valores fuera de rango.
+
+Para abrir la web localmente, ejecuta `python -m http.server 8000 --bind 127.0.0.1 --directory docs` con Python 3 y visita [la demostración local](http://127.0.0.1:8000/proyecto/).
+
+## Cómo construí la app
+
+Desarrollé Avoir en **Kotlin y Java** con vistas nativas y Jetpack Compose. Guardo los movimientos en Room y uso Firebase para la sincronización opcional.
+
+| Boletas y reparto | Avisos bancarios | Tarjetas y cuotas |
 |:---:|:---:|:---:|
-| [![Dividir una cena](docs/assets/beta17/reparto.webp)](docs/assets/beta17/reparto.webp) | [![Avisos por revisar](docs/assets/beta17/banco.webp)](docs/assets/beta17/banco.webp) | [![Calendario de cuotas](docs/assets/beta17/credito.webp)](docs/assets/beta17/credito.webp) |
+| [![Cena dividida por producto](docs/assets/beta17/reparto.webp)](docs/assets/beta17/reparto.webp) | [![Pagos por revisar](docs/assets/beta17/banco.webp)](docs/assets/beta17/banco.webp) | [![Próximas cuotas de una tarjeta](docs/assets/beta17/credito.webp)](docs/assets/beta17/credito.webp) |
 
-## Cómo lo construí
+- **Boletas.** Integré CameraX y ML Kit para leer los productos en el teléfono. Antes de guardar se pueden corregir los importes y repartir la compra.
+- **Avisos.** La detección depende del texto que entrega Android y de las fuentes elegidas. Probé que un aviso repetido contara una sola vez y que cinco pagos distintos del mismo importe se conservaran por separado.
+- **Crédito.** Separé el cupo disponible del dinero propio. Al pagar la tarjeta desde otra cuenta, la compra original se cuenta una sola vez.
 
-Desarrollé Avoir en **Kotlin y Java** con vistas nativas de Android y Jetpack Compose. Aquí mantengo la web, el ejemplo interactivo y las versiones instalables. El código de la aplicación se mantiene en un repositorio privado.
+## El cierre del mes
 
-- **Sin conexión.** Guardo los movimientos en Room. La sincronización con Firebase es opcional.
-- **Boletas y avisos.** Integré CameraX y ML Kit para leer boletas en el teléfono. Si llega un aviso compatible, puedes revisar la cuenta, editar la nota y vincularlo a la compra que ya registraste. La detección depende de lo que Android entregue.
-- **Crédito.** Separé el cupo disponible del dinero propio. Registrar el pago de la tarjeta desde otra cuenta evita volver a sumar la compra como gasto.
-- **Exportación.** Genero un libro XLSX con nueve hojas visibles y catorce gráficos. Probé la exportación con 10 500 movimientos de ejemplo y verifiqué que la actualización respeta las hojas personales y la columna de apuntes.
+Generé un libro de Excel con nueve hojas visibles y catorce gráficos. Contrasté los totales con un cálculo independiente sobre 10 500 movimientos de prueba. También verifiqué que la actualización conservara una hoja y una anotación añadidas al archivo.
 
-[![Panel de Excel de Avoir con ingresos, gastos, presupuesto y patrimonio](docs/assets/beta17/libro.webp)](https://mysticc101.github.io/avoir-android/#excel)
+[![Panel de Excel de Avoir, con presupuesto, gastos y patrimonio](docs/assets/beta17/libro.webp)](https://mysticc101.github.io/avoir-android/#excel)
 
-Las capturas, el vídeo y las pruebas usan datos de ejemplo.
+Las pruebas de Android y Excel corresponden a la beta 1.7.0 y se ejecutaron por separado. Las capturas, el vídeo y el ejemplo web usan datos ficticios.
 
 <details>
-<summary>Instalación y actualización</summary>
+<summary>Instalar o actualizar</summary>
 
-1. Si ya usas Avoir, guarda una copia desde tu perfil. Si Android no ofrece actualizar la app, conserva la instalación anterior y comprueba la edición.
-2. Descarga la [APK firmada](https://github.com/mysticc101/avoir-android/releases/download/v1.7.0/Avoir-1.7.0.apk). Puedes verificar el archivo con su [SHA-256](https://github.com/mysticc101/avoir-android/releases/download/v1.7.0/SHA256.txt).
-3. Abre el archivo en Android. Si te pide permiso de instalación, concédelo solo a esa fuente y retíralo al terminar.
+1. Si ya usas Avoir, guarda una copia desde tu perfil. Si Android no ofrece actualizar, conserva la instalación anterior y comprueba que sea la misma edición.
+2. Descarga la [APK firmada](https://github.com/mysticc101/avoir-android/releases/download/v1.7.0/Avoir-1.7.0.apk). Puedes comprobarla con su [SHA-256](https://github.com/mysticc101/avoir-android/releases/download/v1.7.0/SHA256.txt).
+3. Abre el archivo en Android. Si el sistema pide permiso para instalar, concédelo solo a esa fuente y retíralo al terminar.
 
 </details>
 
-[Privacidad](https://mysticc101.github.io/avoir-android/privacidad/) · [Eliminar cuenta](https://mysticc101.github.io/avoir-android/eliminar-cuenta/) · [Escríbeme](mailto:ce488710@gmail.com)
+[Privacidad](https://mysticc101.github.io/avoir-android/privacidad/) · [Eliminar cuenta](https://mysticc101.github.io/avoir-android/eliminar-cuenta/) · [Contacto](mailto:ce488710@gmail.com)
