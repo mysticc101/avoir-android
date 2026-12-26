@@ -39,7 +39,7 @@ function openMedia(url,alt,kind) {
   viewer.showModal();
   if(kind==='film') media.play().catch(()=>{});
 }
-if(viewer.showModal){
+if(viewer?.showModal){
   for(const link of $$('a.watch')) link.onclick=e=>{
     if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
@@ -54,6 +54,6 @@ if(viewer.showModal){
 
 for(const button of $$('.sheet')) button.addEventListener('click',()=>{
   const img=button.querySelector('img');
-  if(viewer.showModal)openMedia(img.src,img.alt,'sheet');
+  if(viewer?.showModal)openMedia(img.src,img.alt,'sheet');
   else location.href=img.src;
 });
