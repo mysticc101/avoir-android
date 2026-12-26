@@ -6,13 +6,18 @@
 <meta name="description" content="Organiza tus gastos, reparte una boleta, revisa los avisos de tu banco y planifica tus cuotas. Gratis para Android, sin cuenta obligatoria.">
 <link rel="canonical" href="https://mysticc101.github.io/avoir-android/">
 <meta property="og:title" content="Avoir · Finanzas personales para Android">
-<meta property="og:description" content="De la boleta al cierre de mes. Explora la aplicación y descarga la beta gratuita para Android.">
+<meta property="og:description" content="Prueba un movimiento y descubre cómo cambia tu presupuesto. Gratis para Android.">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_PE"><meta property="og:site_name" content="Avoir">
 <meta property="og:url" content="https://mysticc101.github.io/avoir-android/">
 <meta property="og:image" content="https://mysticc101.github.io/avoir-android/assets/beta17/portada.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Avoir, finanzas personales para Android. Cuentas y presupuesto diario.">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fafaf7">
 <link rel="icon" href="assets/marca.svg" type="image/svg+xml"><link rel="preload" href="assets/beta17/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="sitio.css?v=170d"><script defer src="interfaz.js?v=171"></script><script defer src="sitio.js?v=171"></script>
+<link rel="stylesheet" href="sitio.css?v=180"><link rel="stylesheet" href="demo.css?v=180">
+<link rel="stylesheet" href="proyecto/proyecto.css?v=180">
+<script defer src="interfaz.js?v=180"></script>
+<script type="module" src="demo.js?v=180"></script>
+<script type="module" src="proyecto/reparto.js?v=180"></script>
+<script type="module" src="sitio.js?v=180"></script>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -32,7 +37,8 @@
 <a class="download" href="https://github.com/mysticc101/avoir-android/releases/download/v1.7.0/Avoir-1.7.0.apk"><svg><use href="#down"/></svg>Descargar<span> APK</span></a></div>
 </div></header>
 <main id="contenido">
-<section class="intro" aria-labelledby="title" aria-roledescription="carrusel">
+
+<section class="intro" aria-labelledby="title">
 <div class="masthead">
 <h1 id="title">¿Cuánto puedes gastar hoy?</h1>
 <p>Avoir reúne tus cuentas, gastos y cuotas en un solo lugar. Con tu presupuesto mensual, calcula cuánto te queda por día.</p>
@@ -43,77 +49,38 @@
 </ul>
 <a class="watch" href="assets/beta17/recorrido.mp4"><svg><use href="#play"/></svg>Ver Avoir en acción <span>0:16</span></a>
 </div>
-<div class="stage" data-scene="0">
-<div class="light" aria-hidden="true"></div>
-<div class="device" aria-hidden="true"><div>
-<img src="assets/beta17/inicio.webp" width="880" height="1858" alt="" fetchpriority="high">
-<img src="assets/beta17/reparto.webp" width="880" height="1858" alt="">
-<img src="assets/beta17/credito.webp" width="880" height="1858" alt="">
-</div></div>
-<article class="scene today" aria-label="Inicio" aria-hidden="false">
-<div class="focus left"><div class="enlarge">
-<div class="wallet"><div class="bankcard travel"></div><div class="bankcard savings"></div><div class="bankcard payroll" role="img" aria-label="Mi sueldo, 6543 soles"></div></div>
-<p>Elige qué cuentas sumar</p>
-</div></div>
-<div class="focus right"><div class="enlarge">
-<div class="slab budget">
-<div class="ring"><svg aria-hidden="true" viewBox="0 0 80 80"><circle r="35" cx="40" cy="40"/><circle r="35" cx="40" cy="40" pathLength="100" stroke-dasharray="57 100"/></svg>57%</div>
-<div><small>Para hoy</small><strong>S/ 149.00</strong></div>
-</div>
-<p>Tu presupuesto por día</p></div></div>
-</article>
-<article class="scene split" aria-label="Dividir la cuenta" aria-hidden="true" inert>
-<div class="focus left"><div class="enlarge"><div class="ticket">
-<div><b>Cena</b><svg><path d="M3 8V4h4m10 0h4v4M3 16v4h4m10 0h4v-4M4 12h16"/></svg></div>
-<div>Hamburguesa<span>24.00</span></div>
-<div>Pizza artesanal<span>32.00</span></div>
-<div>Limonada<span>6.00</span></div>
-<div>Papas nativas<span>12.00</span></div>
-<div><b>Total</b><b>S/ 74.00</b></div>
-</div><p>Escanea la boleta</p></div></div>
-<div class="focus right"><div class="enlarge"><div class="slab shares">
-<div><small>Tu parte</small><strong>S/ 36</strong></div>
-<div><small>Por recuperar</small><strong>S/ 38</strong></div>
-</div><a href="proyecto/">Prueba el reparto <svg><use href="#right"/></svg></a></div></div>
-</article>
-<article class="scene credit" aria-label="Tarjetas y cuotas" aria-hidden="true" inert>
-<div class="focus left"><div class="enlarge"><div class="bankcard visa" role="img" aria-label="Visa Azul. Cupo libre de 2710 soles"></div><p>Consulta tu cupo libre</p></div></div>
-<div class="focus right"><div class="enlarge"><div class="slab schedule">
-<div><small>Febrero</small><b>S/ 200.00</b></div>
-<div class="months"><i>Ene</i><i>Feb</i><i>Mar</i><i>Abr</i><i>May</i><i>Jun</i><i>Jul</i></div></div>
-<p>Anticipa tus cuotas</p></div></div>
-</article>
-</div>
-<div class="switcher">
-<button id="rotation" aria-label="Pausar recorrido" hidden><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
-<div class="switch" role="group" aria-label="Vista de Avoir">
-<button aria-pressed="true">Día a día</button><button aria-pressed="false">Reparto</button><button aria-pressed="false">Crédito</button>
-</div>
-</div>
+<div data-demo role="region" aria-label="Probar Avoir con datos de ejemplo"><img class="demo-fallback" src="assets/beta17/inicio.webp" alt="Inicio de Avoir con el saldo y el presupuesto diario"></div>
 </section>
-<section id="recorrido" class="bound feature show-up" aria-labelledby="stories">
-<div class="feature-head"><h2 id="stories">Dentro de Avoir</h2><a class="sample" href="proyecto/">Prueba el reparto de una cena <svg><use href="#right"/></svg></a></div>
+<section class="bill-zone" id="boleta" aria-labelledby="dinner">
+  <div class="bound"><h2 id="dinner">¿Cuánto te costó la cena?</h2>
+  <p class="lead" id="hint">Pagaste por dos. Toca cada producto para repartir la boleta.</p></div>
+  <div data-bill><noscript><img class="demo-fallback" alt="Cuenta repartida por productos" src="assets/beta17/reparto.webp"></noscript></div>
+</section>
+<section id="recorrido" class="bound feature" aria-labelledby="stories">
+<div class="feature-head"><h2 id="stories">Avoir en Android</h2><a class="sample" href="proyecto/">Cómo construí Avoir <svg><use href="#right"/></svg></a></div>
 <div class="studio">
-<div class="chapters" aria-label="Funciones de Avoir">
-<button data-shot="banco" aria-pressed="true"><span>01</span>Avisos bancarios</button>
-<button data-shot="reparto" aria-pressed="false"><span>02</span>Boletas y reparto</button>
-<button data-shot="credito" aria-pressed="false"><span>03</span>Tarjetas y cuotas</button>
-<button data-shot="dia" aria-pressed="false"><span>04</span>Análisis diario</button>
-<button data-shot="meta" aria-pressed="false"><span>05</span>Metas de ahorro</button>
-<button data-shot="inicio" aria-pressed="false"><span>06</span>Inicio a tu medida</button>
+<div class="chapters" role="group" aria-label="Pantallas de Avoir">
+<button data-shot="compra" data-icon="Ingreso" aria-pressed="true">Nuevo movimiento</button>
+<button data-shot="historial" data-icon="Movimientos" aria-pressed="false">Movimientos</button>
+<button data-shot="inicio" data-icon="Inicio" aria-pressed="false">Inicio</button>
+<button data-shot="banco" data-icon="Avisos" aria-pressed="false">Avisos bancarios</button>
+<button data-shot="reparto" data-icon="Reparto" aria-pressed="false">Boletas y reparto</button>
+<button data-shot="credito" data-icon="Cuenta" aria-pressed="false">Tarjetas y cuotas</button>
+<button data-shot="dia" data-icon="Análisis" aria-pressed="false">Análisis diario</button>
+<button data-shot="meta" data-icon="Planes" aria-pressed="false">Metas de ahorro</button>
 </div>
-<div class="display" data-step="0"><div class="screen"><img id="mobile" src="assets/beta17/banco.webp" alt="Bandeja con tres avisos de ejemplo para revisar" width="880" height="1858" loading="lazy"></div></div>
-<div class="story" aria-live="polite" aria-atomic="true"><h3 id="story-title">¿Ya lo apunté?</h3><p id="story-copy">Revisa el importe y la cuenta. Si ya registraste la compra, vincula el aviso para que el gasto se cuente una sola vez.</p>
-<a href="assets/beta17/aviso.webp" id="extra">Revisar un aviso <svg><use href="#right"/></svg></a></div></div>
+<div class="display"><button class="screen" aria-label="Ampliar captura de Android"><img id="mobile" src="assets/beta17/compra.webp" alt="Nuevo movimiento en Android con el teclado, las categorías y el selector de cuotas" width="880" height="1858" loading="lazy"></button></div>
+<div class="story" aria-live="polite" aria-atomic="true"><h3 id="story-title">Un gasto en cuotas</h3><p id="story-copy">Elige la tarjeta y decide en cuántos meses pagar la compra.</p>
+<a href="assets/beta17/movimiento.webp" id="extra">Ver las cuotas <svg><use href="#right"/></svg></a></div></div>
 </section>
 <section id="excel" class="show-up"><div class="bound"><h2>Tu mes en Excel</h2>
-<p class="lead">Cambia de mes, compara el gasto con tu presupuesto y revisa lo que debes. Conserva tus propias hojas y anotaciones cuando Avoir actualice los datos.</p>
+<p class="lead">Compara gastos y presupuesto sin perder tus hojas ni tus apuntes.</p>
 <button class="sheet" aria-label="Ampliar el panel de Excel"><img src="assets/beta17/libro.webp" loading="lazy" alt="Excel de Avoir. Balance, presupuesto, patrimonio y gráficos de gastos de diciembre." width="2020" height="940"><span><svg><use href="#ext"/></svg></span></button>
 <div class="book-foot"><b>9 hojas · 14 gráficos</b><span>Vista con datos de ejemplo</span></div>
 </div></section>
-<section class="bound end show-up" id="descargar"><div>
+<section class="bound end" id="descargar"><div>
 <h2>Instala la beta</h2>
-<p class="lead">La versión 1.7.0 se descarga desde GitHub. Si ya tienes Avoir, guarda una copia antes de actualizar.</p>
+<p class="lead">Avoir 1.7.0 para Android. Descarga gratuita desde GitHub.</p>
 <div class="other"><a href="https://avoir.uptodown.com/android">Ver en Uptodown <svg><use href="#ext"/></svg></a><a href="https://github.com/mysticc101/avoir-android/releases/tag/v1.7.0">Notas de versión</a></div>
 </div><div class="faq">
 <h3>Antes de instalar</h3>

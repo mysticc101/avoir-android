@@ -1,66 +1,24 @@
-'use strict';
-// Cada escena combina la captura de Android con dos ampliaciones.
-const stage=$('.stage'), play=$('#rotation'), scenes=$$('.scene'), choices=$$('.switch button');
-let playing=!reduce.matches,index=0,timer,visible=true;
-function schedule(){
-  clearTimeout(timer);
-  if(playing && visible && !document.hidden && !$('#viewer').open)timer=setTimeout(()=>pick(index+1),7700);
-}
-function pick(n){
-  index=(n+choices.length)%choices.length;
-  stage.dataset.scene=String(index);
-  choices.forEach((c,i)=>{
-    c.setAttribute('aria-pressed',String(i===index));
-    scenes[i].setAttribute('aria-hidden',String(i!==index));
-    scenes[i].inert=i!==index;
-  });
-  schedule();
-}
-function rotate(value){
-  playing=value;
-  $('.intro').toggleAttribute('data-paused',!playing);
-  play.setAttribute('aria-label',playing?'Pausar recorrido':'Reproducir recorrido');
-  play.innerHTML=playing?'<svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>':'<svg><use href="#play"/></svg>';
-  schedule();
-}
-play.hidden=false;
-play.onclick=()=>rotate(!playing);
-choices.forEach((c,i)=>c.onclick=()=>{rotate(false);pick(i)});
-stage.addEventListener('focusin',()=>rotate(false));
-let start;
-stage.addEventListener('touchstart',e=>{start=e.touches[0]}, {passive:true});
-stage.addEventListener('touchend',e=>{
-  if(!start)return;
-  const x=e.changedTouches[0].clientX-start.clientX, y=e.changedTouches[0].clientY-start.clientY;
-  if(Math.abs(x)>48&&Math.abs(x)>Math.abs(y)*1.3){rotate(false);pick(index+(x<0?1:-1))}
-  start=null;
-},{passive:true});
-document.addEventListener('visibilitychange',schedule);
-if('IntersectionObserver' in window){
-  new IntersectionObserver(([entry])=>{visible=entry.isIntersecting&&entry.intersectionRatio>=.32;schedule()},{threshold:.32}).observe(stage);
-}
-reduce.addEventListener('change',()=>rotate(!reduce.matches));
-rotate(playing);
-animate($('.device'),[{opacity:0,translate:'0 20px',scale:'.965'},{opacity:1,translate:'0 0',scale:'1'}],760);
-$$('.today .enlarge').forEach((el,i)=>animate(el,[{opacity:0,translate:(i?'-':'')+'30px 12px',scale:'.92'},{opacity:1,translate:'0 0',scale:'1'}],760,240+i*80));
-
+import { icon } from './simbolos.js';
 const stories = {
-  banco:['¿Ya lo apunté?', $('#story-copy').textContent,'Bandeja con tres avisos de ejemplo para revisar','aviso','Revisar un aviso','Revisión de un aviso antes de registrar el movimiento'],
-  reparto:['Solo tu parte.','Tomas una foto de la boleta y corriges lo que haga falta. Si pagaste por todos, reparte cada producto para saber cuánto te deben.','Reparto de una cena de 74 soles según lo que pidió cada persona','proyecto/','Repartir una cena aquí'],
-  credito:['¿Cuánto toca pagar?','Mira la deuda de cada tarjeta y recorre las próximas cuotas. Al registrar el pago desde otra cuenta, el gasto de la compra se cuenta una sola vez.','Deuda de Visa Azul y cuotas de los próximos meses','movimiento','Ver el plan de cuotas','Plan de una compra en cuotas'],
-  dia:['Del mes al día.','Elige una fecha para ver qué compras explican el gasto de ese día. Puedes consultar los movimientos sin perder el mes que estabas revisando.','Detalle del 26 de diciembre en Análisis','gasto','Comparar cuentas','Gasto por cuenta y periodo'],
-  meta:['Ahorra con una fecha.','Elige una meta y una imagen. Lleva la cuenta de tus aportes y revisa cuánto falta para llegar.','Metas de ahorro y sus avances','presupuesto','Ver el presupuesto','Presupuesto del mes por categoría'],
-  inicio:['Tu saldo, a tu manera.','Elige qué cuentas sumar, agrúpalas y decide qué ves primero. Puedes mantener el crédito separado del dinero que tienes disponible.','Pantalla de inicio personalizada de Avoir','grupo','Ver cómo agrupar cuentas','Selección de cuentas para un grupo']
+  compra: ['Un gasto en cuotas','Elige la tarjeta y decide en cuántos meses pagar la compra.','Nuevo movimiento con el teclado y la opción de cuotas','movimiento','Ver las cuotas','Plan de cuotas en Android'],
+  historial: ['Encuentra un pago','Busca por nombre o filtra tus gastos, ingresos y transferencias.','Movimientos y filtros en Android','dia','Ver un día','Detalle del día en Análisis'],
+  inicio: ['Tu saldo a la vista','Elige las cuentas que quieres sumar y separa el crédito.','Pantalla de inicio con el presupuesto diario','grupo','Agrupar cuentas','Selección de cuentas para un grupo'],
+  banco: ['¿Ya lo apunté?','Vincula el aviso del banco al gasto para contarlo una sola vez.','Bandeja de avisos bancarios','aviso','Revisar un aviso','Confirmar un aviso bancario'],
+  reparto: ['Una foto de la boleta','Corrige los productos y reparte lo que pidió cada persona.','Boleta de una cena compartida','#boleta','Probar el reparto'],
+  credito: ['El próximo pago','Consulta la deuda y las cuotas que vienen.','Deuda de Visa Azul y próximas cuotas','tarjetas','Ver las tarjetas','Mis cuentas y el cupo disponible'],
+  dia: ['Del mes al día','Toca una fecha para ver en qué gastaste.','Detalle de un día en Análisis','gasto','Comparar cuentas','Gasto por cuenta'],
+  meta: ['Tu próxima meta','Prueba con otro aporte para saber cuándo llegarás.','Ahorro para un fondo de emergencia','presupuesto','Ver presupuesto','Presupuesto por categoría']
 };
 const mobile=$('#mobile'),extra=$('#extra'),folder='assets/beta17/';
 const arrow=extra.querySelector('svg');
+for (const b of $$('.chapters button')) b.insertAdjacentHTML('afterbegin',icon(b.dataset.icon));
 $$('.chapters button').forEach((button,i)=>button.onclick=()=>{
   if(button.getAttribute('aria-pressed')==='true') return;
   const name=button.dataset.shot;
   const [title,copy,alt,ref,label,caption]=stories[name];
   $$('.chapters button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
   const strip=$('.chapters');
-  if(strip.scrollWidth>strip.clientWidth) strip.scrollTo({left:button.offsetLeft-strip.offsetLeft-(strip.clientWidth-button.offsetWidth)/2,behavior:reduce.matches?'instant':'smooth'});
+  if(strip.scrollWidth>strip.clientWidth) strip.scrollTo({left:button.offsetLeft-(strip.clientWidth-button.offsetWidth)/2,behavior:reduce.matches?'instant':'smooth'});
   $('.display').dataset.step=i;
   mobile.src=folder+name+'.webp';
   mobile.alt=alt;
@@ -71,26 +29,15 @@ $$('.chapters button').forEach((button,i)=>button.onclick=()=>{
   extra.replaceChildren(label,arrow);
   for(const el of [mobile,$('.story')]) animate(el,[{opacity:.12,translate:'0 9px'},{opacity:1,translate:'0 0'}],380);
 });
-extra.dataset.caption=stories.banco[5];
+extra.dataset.caption=stories.compra[5];
 if(viewer.showModal){
-  viewer.addEventListener('close',schedule);
+  $('.screen').onclick=()=>openMedia(mobile.src,mobile.alt);
   extra.onclick=e=>{
     if(!extra.dataset.caption) return;
     e.preventDefault();
     openMedia(extra.href,extra.dataset.caption);
   };
 }
-$('.sheet').onclick=()=>{
-  const img=$('.sheet img');
-  if(viewer.showModal)openMedia(img.src,img.alt,'sheet');
-  else location.href=img.src;
-};
 $$('details').forEach(q=>q.ontoggle=()=>{
   if(q.open) for (const item of $$('details')) if(item!==q) item.open=false;
 });
-if('IntersectionObserver' in window && !reduce.matches){
-  const obs=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
-    if(isIntersecting){animate(target,[{opacity:.3,translate:'0 18px'},{opacity:1,translate:'0 0'}],620);obs.unobserve(target);}
-  }));
-  $$('.show-up').forEach(s=>obs.observe(s));
-}

@@ -40,7 +40,7 @@ function openMedia(url,alt,kind) {
   if(kind==='film') media.play().catch(()=>{});
 }
 if(viewer.showModal){
-  $('.watch').onclick=e=>{
+  for(const link of $$('a.watch')) link.onclick=e=>{
     if(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     openMedia(e.currentTarget.href,'Recorrido sin sonido por avisos bancarios, reparto de gastos, tarjetas y análisis','film');
@@ -52,10 +52,8 @@ if(viewer.showModal){
   };
 }
 
-  for (const anchor of $$('[data-photo]')) {
-    anchor.addEventListener('click', event => {
-      if(!viewer.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return;
-      event.preventDefault();
-      openMedia(anchor.href, anchor.dataset.photo);
-    });
-  }
+for(const button of $$('.sheet')) button.addEventListener('click',()=>{
+  const img=button.querySelector('img');
+  if(viewer.showModal)openMedia(img.src,img.alt,'sheet');
+  else location.href=img.src;
+});

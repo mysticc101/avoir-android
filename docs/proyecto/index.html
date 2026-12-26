@@ -2,19 +2,22 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avoir · Una cena compartida, paso a paso</title>
-<meta name="description" content="Prueba cómo Avoir divide una cuenta y distingue un aviso bancario de una compra nueva. Caso interactivo de Alejandro C.E.">
+<title>Cómo construí Avoir · Alejandro C.E.</title>
+<meta name="description" content="Explora Avoir con ejemplos interactivos. Registra un movimiento, divide una boleta y prueba cómo calculo las cuotas.">
 <link rel="canonical" href="https://mysticc101.github.io/avoir-android/proyecto/">
-<meta property="og:title" content="Avoir · ¿Cuánto te costó la cena?">
-<meta property="og:description" content="Divide una boleta de S/ 74 y revisa qué llega a tu presupuesto. Prueba el ejemplo sin instalar la app.">
+<meta property="og:title" content="Cómo construí Avoir para Android">
+<meta property="og:description" content="Prueba el registro de movimientos, el reparto de una cena y los pagos en cuotas.">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_PE"><meta property="og:site_name" content="Avoir">
 <meta property="og:url" content="https://mysticc101.github.io/avoir-android/proyecto/">
-<meta property="og:image" content="https://mysticc101.github.io/avoir-android/proyecto/cena.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Avoir, finanzas personales para Android. Una boleta compartida y su efecto en el presupuesto.">
+<meta property="og:image" content="https://mysticc101.github.io/avoir-android/assets/beta17/portada.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Avoir, finanzas personales para Android. Cuentas y presupuesto diario.">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fafaf7">
 <link rel="icon" href="../assets/marca.svg" type="image/svg+xml"><link rel="preload" href="../assets/beta17/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../sitio.css?v=170d"><link rel="stylesheet" href="proyecto.css?v=171">
-<script defer src="../interfaz.js?v=171"></script>
-<script type="module" src="reparto.js?v=171"></script>
+<link rel="stylesheet" href="../sitio.css?v=180"><link rel="stylesheet" href="../demo.css?v=180">
+<link rel="stylesheet" href="../proyecto/proyecto.css?v=180">
+<script defer src="../interfaz.js?v=180"></script>
+<script type="module" src="../demo.js?v=180"></script>
+<script type="module" src="../proyecto/reparto.js?v=180"></script>
+<script type="module" src="taller.js?v=180"></script>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -29,61 +32,41 @@
 <a class="skip" href="#contenido">Ir al contenido</a>
 <header><div class="bound bar">
 <a class="brand" href="../" aria-label="Avoir, inicio"><img src="../assets/marca.svg" alt="" width="38" height="38">Avoir</a>
-<nav aria-label="Principal"><a href="../#recorrido">La app</a><a href="../#excel">Mi Excel</a><a href="#desarrollo" aria-current="page">El proyecto</a></nav>
+<nav aria-label="Principal"><a href="../">La app</a><a href="#pantallas">Pantallas</a><a href="#desarrollo" aria-current="page">El proyecto</a></nav>
 <div class="tools"><button id="theme" aria-label="Activar modo oscuro" hidden><svg><use href="#moon"/></svg></button>
 <a class="download" href="https://github.com/mysticc101/avoir-android/releases/download/v1.7.0/Avoir-1.7.0.apk"><svg><use href="#down"/></svg>Descargar<span> APK</span></a></div>
 </div></header>
 <main id="contenido">
-<section class="intro" aria-labelledby="title">
- <div class="masthead">
-  <h1 id="title">¿Cuánto te costó la cena?</h1>
-  <p id="hint">Pagaste S/ 74 por dos personas. Toca cada producto para elegir si te corresponde todo, la mitad o nada.</p>
- </div>
- <div class="experiment bound">
-  <div class="account">
-    <div class="plastic">
-     <div class="card-top"><span>Avoir</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10q2 2 0 4m4-7q4 5 0 10m4-13q6 8 0 16m4-19q8 11 0 22"/></svg></div>
-     <span>Salió de tu cuenta</span><b>−S/ 74.00</b>
-    </div>
+<section class="intro workshop" id="desarrollo" aria-labelledby="title">
+  <div class="masthead">
+    <h1 id="title">Cómo construí Avoir</h1>
+    <p>Alejandro C.E. · Diseño y desarrollo Android</p>
   </div>
-  <div class="paper">
-   <div class="bill">
-    <div class="bill-title"><h2>La boleta</h2>
-    <button type="button" id="reset" title="Volver al reparto inicial" aria-label="Volver al reparto inicial" disabled><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button></div>
-    <div class="items" role="group" aria-label="Repartir los productos" aria-describedby="hint">
-<button type="button" data-cents="2400" data-share="2" disabled>
-<span class="food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10C3 2 21 2 21 10Z" fill="#ffc467"/><path d="M3 14l4-1.5 5 2 5-2 4 1.5M3 17h18a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3ZM9 7h.15M14 7h.15"/></svg></span><span class="name">Hamburguesa</span><span class="price">24.00</span><span class="choice">Todo</span>
-</button>
-<button type="button" data-cents="3200" data-share="0" disabled>
-<span class="food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3 6q9-6 18 0Z" fill="#ffbd76"/><path d="M5 9q7-5 14 0"/><circle cx="11.5" cy="11.5" r="1.3"/><path d="m14 14 .2-.2"/></svg></span><span class="name">Pizza artesanal</span><span class="price">32.00</span><span class="choice">Nada</span>
-</button>
-<button type="button" data-cents="600" data-share="2" disabled>
-<span class="food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1.5 13h-9Z" fill="#ade4b4"/><path d="M5 8h14M6.8 13c4 2 5-2 10.4 0M13 10l2-7 5-1"/></svg></span><span class="name">Limonada</span><span class="price">6.00</span><span class="choice">Todo</span>
-</button>
-<button type="button" data-cents="1200" data-share="1" disabled>
-<span class="food"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 10 2 11h10l2-11q-7 4-14 0Z" fill="#d1b5fc"/><path d="M7 10 6 4l3-.5 1 6m1 1V2h3v8m1 1 2-7 3 1-2 5"/></svg></span><span class="name">Papas nativas</span><span class="price">12.00</span><span class="choice">Mitad</span>
-</button>
-    </div>
-    <div class="paid">Total pagado <strong>S/ 74.00</strong></div>
-   </div>
+  <div class="demos" role="group" aria-label="Pruebas interactivas">
+    <button data-panel="registro" data-icon="Ingreso" aria-controls="registro" aria-pressed="true">Registro</button>
+    <button data-panel="reparto" data-icon="Reparto" aria-controls="reparto" aria-pressed="false">Boleta</button>
+    <button data-panel="aviso" data-icon="Avisos" aria-controls="aviso" aria-pressed="false">Aviso</button>
+    <button data-panel="cuotas" data-icon="Cuenta" aria-controls="cuotas" aria-pressed="false">Cuotas</button>
+    <button data-panel="excel" data-icon="Excel" aria-controls="excel" aria-pressed="false">Excel</button>
   </div>
-  <div class="breakdown" aria-live="polite" aria-atomic="true">
-   <div class="share-ring">
-    <svg viewBox="0 0 120 120" aria-hidden="true"><circle r="54" cx="60" cy="60"/><circle id="portion" r="54" cx="60" cy="60" pathLength="7400" stroke-dasharray="3600 7400"/></svg>
-    <span>Tu gasto</span><strong id="mine">S/ 36.00</strong>
-   </div>
-   <div class="recover"><span>Por recuperar</span><b id="others">S/ 38.00</b></div>
+  <div class="example" id="registro">
+    <p class="insight">Guardo los movimientos en el teléfono con Room. Prueba a registrar uno.</p>
+    <div data-demo data-project role="region" aria-label="Prueba de registro"><img class="demo-fallback" alt="Nuevo movimiento en Avoir" src="../assets/beta17/compra.webp"></div>
   </div>
- </div>
- <a class="next-step" href="#aviso">Llega un aviso del banco <svg><use href="#right"/></svg></a>
-</section>
-<section class="bank-step bound" id="aviso" aria-labelledby="match-title">
- <div class="explain">
-  <h2 id="match-title">¿Es el mismo pago?</h2>
-  <p>Ya guardaste la cena. Tu banco acaba de avisarte de un cargo de S/ 74. Si coincide con la boleta, puedes vincularlo para evitar contarlo dos veces.</p>
-  <p class="scenario">Prueba las dos opciones. Si eliges otro pago, el ejemplo suma una segunda compra personal de S/ 74.</p>
- </div>
- <div class="simulator">
+  <div class="example" id="reparto" hidden>
+    <p class="insight" id="hint">Con CameraX y ML Kit leo la boleta en el teléfono. Toca los productos para repartirlos.</p>
+    <div data-bill></div>
+    <button class="next-step" data-next="aviso">Llega el aviso del banco <svg><use href="#right"/></svg></button>
+  </div>
+  <div class="example" id="aviso" hidden>
+    <p class="insight">Un aviso del banco puede corresponder a una compra que ya guardaste.</p>
+    <div class="bank-step bound">
+      <div class="explain">
+        <h2>¿Es la misma cena?</h2>
+        <p>Salieron S/ 74 de tu cuenta. Si vinculas el aviso, solo tu parte cuenta como gasto.</p>
+        <button class="next-step" data-next="reparto">Cambiar el reparto <svg><use href="#right"/></svg></button>
+      </div>
+      <div class="simulator">
   <div class="notice">
    <div class="signal"><svg viewBox="0 0 24 24"><path d="m3 9 9-6 9 6H3Zm2 3v5m5-5v5m4-5v5m5-5v5M3 20h18"/></svg></div>
    <div>Restaurante<small>Pago con tarjeta</small></div><b>S/ 74.00</b>
@@ -98,28 +81,45 @@
    <div><span>En tu presupuesto</span><b id="spent">S/ 36.00</b></div>
   </div>
  </div>
+
+    </div>
+  </div>
+  <div class="example" id="cuotas" hidden>
+    <p class="insight">Separé el cupo de la tarjeta del dinero propio. Cambia el número de cuotas.</p>
+    <div class="credit-lab bound">
+      <div class="plastic"><div class="card-top">Avoir <svg viewBox="0 0 24 24"><path d="M5 10q2 2 0 4m4-7q4 5 0 10m4-13q6 8 0 16m4-19q8 11 0 22"/></svg></div>
+        <span>Compra sin intereses</span><b>S/ 900.00</b>
+      </div>
+      <div class="pay-plan">
+        <div class="decisions" role="group" aria-label="Cantidad de cuotas">
+          <button data-quota="1" aria-pressed="false">1 pago</button><button data-quota="3" aria-pressed="true">3 cuotas</button><button data-quota="6" aria-pressed="false">6 cuotas</button><button data-quota="12" aria-pressed="false">12 cuotas</button>
+        </div>
+        <div class="payment" aria-live="polite"><span>Pago mensual</span><b>S/ 300.00</b></div>
+        <div class="bars" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+  <div class="example" id="excel" hidden>
+    <p class="insight">Verifiqué los totales con 10 500 movimientos de prueba. Al actualizar, tus hojas y notas se conservan.</p>
+    <div class="bound workbook"><button class="sheet" aria-label="Ampliar el panel de Excel"><img src="../assets/beta17/libro.webp" loading="lazy" alt="Excel de Avoir. Balance, presupuesto, patrimonio y gráficos de gastos de diciembre." width="2020" height="940"><span><svg><use href="#ext"/></svg></span></button>
+<div class="book-foot"><b>9 hojas · 14 gráficos</b><span>Vista con datos de ejemplo</span></div>
+</div>
+  </div>
 </section>
-<section id="desarrollo" aria-labelledby="tech"><div class="bound work">
- <div class="author"><img src="../assets/marca.svg" alt="" width="46" height="46"><div>Alejandro C.E.<small>Diseño y desarrollo Android</small></div></div>
- <h2 id="tech">Cómo construí Avoir</h2>
- <p class="lead">Desarrollé Avoir en Kotlin y Java. Esta demostración reproduce el reparto en el navegador con datos de ejemplo.</p>
- <div class="evidence">
- <article>
-  <h3>El registro</h3><p>Con CameraX y ML Kit leo los productos de la boleta en el teléfono. El importe completo sale de la cuenta y solo la parte propia entra en el presupuesto.</p>
-  <a href="../assets/beta17/reparto.webp" data-photo="Reparto por producto en Android">Ver el reparto <svg><use href="#ext"/></svg></a>
- </article>
- <article>
-  <h3>Los avisos</h3><p>Probé dos casos que suelen confundirse. Un aviso repetido debe contar una vez. Cinco pagos distintos del mismo importe deben seguir siendo cinco.</p>
-  <a href="../assets/beta17/banco.webp" data-photo="Avisos de ejemplo pendientes de revisión">Ver la bandeja <svg><use href="#ext"/></svg></a>
- </article>
- <article>
-  <h3>El cierre del mes</h3><p>Contrasté los totales de Excel con un cálculo independiente sobre 10 500 movimientos de prueba. También comprobé que se conservaran una hoja y una nota añadidas al libro.</p>
-  <a href="../#excel">Explorar Mi Excel <svg><use href="#right"/></svg></a>
- </article>
- </div>
- <div class="links"><a href="https://github.com/mysticc101/avoir-android#cómo-probar-la-demostración">Código y pruebas del ejemplo <svg><use href="#ext"/></svg></a>
- <a class="watch" id="watch" href="../assets/beta17/recorrido.mp4"><svg><use href="#play"/></svg>Ver Avoir en acción <span>0:16</span></a></div>
-</div></section>
+<section class="filmstrip bound" id="pantallas" aria-labelledby="real">
+  <div class="feature-head"><h2 id="real">Así se ve en Android</h2>
+  <a class="watch" href="../assets/beta17/recorrido.mp4"><svg><use href="#play"/></svg>Ver Avoir en acción <span>0:16</span></a></div>
+  <div class="stills" tabindex="0" role="group" aria-label="Capturas de Android">
+    <button data-photo="Inicio"><img loading="lazy" src="../assets/beta17/inicio.webp" width="880" height="1858" alt=""><span>Inicio</span></button>
+    <button data-photo="Nuevo movimiento"><img loading="lazy" src="../assets/beta17/compra.webp" width="880" height="1858" alt=""><span>Nuevo movimiento</span></button>
+    <button data-photo="Movimientos"><img loading="lazy" src="../assets/beta17/historial.webp" width="880" height="1858" alt=""><span>Movimientos</span></button>
+    <button data-photo="Dividir gasto"><img loading="lazy" src="../assets/beta17/reparto.webp" width="880" height="1858" alt=""><span>Dividir gasto</span></button>
+    <button data-photo="Aviso del banco"><img loading="lazy" src="../assets/beta17/aviso.webp" width="880" height="1858" alt=""><span>Aviso del banco</span></button>
+    <button data-photo="Crédito"><img loading="lazy" src="../assets/beta17/credito.webp" width="880" height="1858" alt=""><span>Crédito</span></button>
+  </div>
+  <div class="links"><span>Kotlin y Java · Room · Firebase</span>
+  <a href="https://github.com/mysticc101/avoir-android#cómo-probar-la-demostración">Código y pruebas de la demo <svg><use href="#ext"/></svg></a></div>
+</section>
 </main>
 <footer class="bound"><a href="../" class="brand"><img src="../assets/marca.svg" width="30" height="30" alt="">Avoir</a><nav aria-label="Enlaces de Avoir"><a href="../">Inicio</a><a href="https://github.com/mysticc101/avoir-android">GitHub</a><a href="../privacidad/">Privacidad</a><a href="../eliminar-cuenta/">Eliminar cuenta</a><a href="mailto:ce488710@gmail.com">Contacto</a></nav></footer>
 <dialog id="viewer" aria-label="Vista ampliada"><button aria-label="Cerrar"><svg><use href="#close"/></svg></button><div></div></dialog>

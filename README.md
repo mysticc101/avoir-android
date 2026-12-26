@@ -2,7 +2,7 @@
 
 Creé Avoir para organizar mis pagos y saber cuánto puedo gastar hasta fin de mes. La app funciona sin conexión y permite sincronizar los movimientos con una cuenta opcional.
 
-**[Probar una compra compartida](https://mysticc101.github.io/avoir-android/proyecto/)** · [Ver la aplicación](https://mysticc101.github.io/avoir-android/) · [Vídeo de 16 segundos](https://mysticc101.github.io/avoir-android/assets/beta17/recorrido.mp4)
+**[Probar un movimiento](https://mysticc101.github.io/avoir-android/proyecto/)** · [Ver la aplicación](https://mysticc101.github.io/avoir-android/) · [Vídeo de 16 segundos](https://mysticc101.github.io/avoir-android/assets/beta17/recorrido.mp4)
 
 [![Avoir. Cuentas, gastos y presupuesto diario en Android.](docs/assets/beta17/portada.jpg)](https://mysticc101.github.io/avoir-android/)
 
@@ -10,18 +10,26 @@ Creé Avoir para organizar mis pagos y saber cuánto puedo gastar hasta fin de m
 
 Gratis desde Android 8. Este repositorio contiene la web, una demostración interactiva y sus pruebas. El código de la app Android se mantiene en privado.
 
+## Del registro al presupuesto
+
+Elige una cuenta, registra un gasto y mira cuánto te queda por día. Una transferencia cambia los saldos de las dos cuentas y mantiene el total. Puedes probar los tres tipos de movimiento con [datos de ejemplo](https://mysticc101.github.io/avoir-android/proyecto/#registro).
+
+| Inicio | Nuevo movimiento | Movimientos |
+|:---:|:---:|:---:|
+| ![Saldo y presupuesto](docs/assets/beta17/inicio.webp) | ![Registrar un gasto](docs/assets/beta17/compra.webp) | ![Historial con filtros](docs/assets/beta17/historial.webp) |
+
 ## Una cena de S/ 74, un gasto de S/ 36
 
 Cuando pago la cuenta de dos personas, el banco me muestra el total. Para saber cuánto me queda de presupuesto necesito distinguir lo que consumí de lo que me deben.
 
-En la [demostración](https://mysticc101.github.io/avoir-android/proyecto/) puedes cambiar quién paga cada producto y decidir qué hacer con el aviso del banco. Con el reparto inicial, estos son los resultados.
+En la [demostración](https://mysticc101.github.io/avoir-android/proyecto/#reparto) puedes cambiar quién paga cada producto y decidir qué hacer con el aviso del banco. Con el reparto inicial, estos son los resultados.
 
 | Decisión | Salió de la cuenta | Gasto propio | Por recuperar |
 | --- | ---: | ---: | ---: |
 | Vincular el aviso a la cena | S/ 74 | S/ 36 | S/ 38 |
 | Registrar otra compra personal de S/ 74 | S/ 148 | S/ 110 | S/ 38 |
 
-[![Prueba el reparto de una cena en Avoir](docs/proyecto/cena.jpg)](https://mysticc101.github.io/avoir-android/proyecto/)
+[![Prueba el reparto de una cena en Avoir](docs/proyecto/cena.jpg)](https://mysticc101.github.io/avoir-android/proyecto/#reparto)
 
 ## Cómo probar la demostración
 

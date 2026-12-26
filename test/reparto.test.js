@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { splitBill, reviewNotice } from '../docs/proyecto/calculo.js';
 
-const page = readFileSync(new URL('../docs/proyecto/index.html', import.meta.url), 'utf8');
+const page = readFileSync(new URL('../docs/proyecto/reparto.js', import.meta.url), 'utf8');
 const items = [...page.matchAll(/data-cents="(\d+)" data-share="(\d+)"/g)]
   .map(([, price, share]) => ({ cents: Number(price), share: Number(share) }));
 
