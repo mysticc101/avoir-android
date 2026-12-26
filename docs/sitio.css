@@ -192,10 +192,16 @@ header .brand img{margin-right:10px}
 /* La primera interacción se abre en el teléfono. */
 .feature-head .watch span,.footer-video span{margin-left:.8em;font-size:.88em;color:var(--muted)}
 .chapters{position:relative}
-.chapters button{padding-block:16px}
-.chapters button svg{flex:none;width:22px;height:22px}
-.display{cursor:zoom-in}
-.display .screen{display:block}
+.chapters button{padding-block:16px;touch-action:manipulation;transition:none;scroll-margin-top:92px}
+.chapters button svg{flex:none;width:22px;height:22px;pointer-events:none}
+.display::before{pointer-events:none;transition-duration:.16s}
+.display .screen{display:block;position:relative;color:#fff;cursor:zoom-in}
+.screen img{animation:reveal-shot .12s ease-out}
+@keyframes reveal-shot{from{opacity:.84}}
+.screen[aria-busy=true] img{visibility:hidden}
+.screen[aria-busy=true]::after{content:"";position:absolute;inset:0;margin:auto;width:28px;height:28px;border-radius:50%;border:3px solid #294239;border-top-color:#68c7a2;animation:shot-loading .7s linear infinite}
+@keyframes shot-loading{to{transform:rotate(1turn)}}
+.screen:not(:has(img)){cursor:pointer}
 #recorrido,.bill-zone{scroll-margin-top:74px}
 #recorrido .feature-head{justify-content:space-between}
 .demo-fallback{width:285px;margin:auto;border-radius:32px}
