@@ -13,6 +13,9 @@ const screenButton=$('.screen'),extra=$('#extra'),folder='assets/beta17/';
 const strip=$('.chapters'),buttons=$$('.chapters button');
 const arrow=extra.querySelector('svg');
 const images=new Map();
+const story=$('.story');
+let storyMotion;
+let selectedIndex=0;
 
 // Cada pestaña conserva su imagen. Una descarga tardía nunca sustituye a la elegida.
 function prepare(name,first) {
@@ -38,17 +41,30 @@ function prepare(name,first) {
   return image;
 }
 
-function showImage(name) {
+function showImage(name, direction=1) {
   const image=prepare(name);
+  const previous=screenButton.querySelector('#mobile');
   image.fetchPriority='high';
   image.loading='eager';
   const ready=image.complete && image.naturalWidth>0;
   if(ready) screenButton.removeAttribute('aria-busy');
   else screenButton.setAttribute('aria-busy','true');
   screenButton.setAttribute('aria-label','Ampliar captura de Android');
+  screenButton.dataset.direction=direction>0?'forward':'back';
+  image.removeAttribute('aria-hidden');
   image.id='mobile';
   screenButton.replaceChildren(image);
+  // Conserva solo el fotograma de salida y solo si la nueva captura ya está lista.
+  if(ready && !reduce.matches && previous?.naturalWidth && previous!==image) {
+    previous.removeAttribute('id');
+    previous.setAttribute('aria-hidden','true');
+    screenButton.append(previous);
+  }
 }
+
+screenButton.addEventListener('animationend',event=>{
+  if(event.animationName==='shot-out' && event.target.hasAttribute('aria-hidden')) event.target.remove();
+});
 
 const firstImage=prepare('compra',$('#mobile'));
 if(firstImage.complete && !firstImage.naturalWidth) firstImage.onerror();
@@ -80,13 +96,22 @@ buttons.forEach((button,i)=>button.onclick=()=>{
     const right=left+button.offsetWidth-strip.clientWidth;
     if(left<0 || right>0) strip.scrollLeft+=left<0?left-8:right+8;
   }
+  const direction=i>selectedIndex?1:-1;
+  selectedIndex=i;
   $('.display').dataset.step=i;
-  showImage(name);
+  showImage(name,direction);
   $('#story-title').textContent=title;
   $('#story-copy').textContent=copy;
   extra.href=caption?folder+ref+'.webp':ref;
   extra.dataset.caption=caption||'';
   extra.replaceChildren(label,arrow);
+  storyMotion?.cancel();
+  if(!reduce.matches && story.animate) {
+    storyMotion=story.animate([
+      {opacity:.54,transform:'translateY('+(direction*9)+'px)'},
+      {opacity:1,transform:'translateY(0)'}
+    ],{duration:210,easing:'cubic-bezier(.2,.75,.25,1)'});
+  }
 });
 extra.dataset.caption=stories.compra[5];
 screenButton.onclick=()=>{

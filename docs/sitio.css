@@ -194,10 +194,17 @@ header .brand img{margin-right:10px}
 .chapters{position:relative}
 .chapters button{padding-block:16px;touch-action:manipulation;transition:none;scroll-margin-top:92px}
 .chapters button svg{flex:none;width:22px;height:22px;pointer-events:none}
-.display::before{pointer-events:none;transition-duration:.16s}
+.display::before{pointer-events:none;transition-duration:.25s}
 .display .screen{display:block;position:relative;color:#fff;cursor:zoom-in}
-.screen img{animation:reveal-shot .12s ease-out}
-@keyframes reveal-shot{from{opacity:.84}}
+.screen[data-direction]{--dir:1;--slide:.26s cubic-bezier(.22,.8,.24,1)}
+.screen[data-direction=back]{--dir:-1}
+.screen #mobile{position:relative;z-index:1}
+.screen[data-direction]:not([aria-busy]) #mobile{animation:shot-in var(--slide)}
+.screen img[aria-hidden]{position:absolute;inset:0;pointer-events:none;animation:shot-out var(--slide) forwards}
+@keyframes shot-in{from{opacity:.32;transform:translateX(calc(13% * var(--dir)))}}
+@keyframes shot-out{to{opacity:0;transform:translateX(calc(-8% * var(--dir)))}}
+.chapters button[aria-pressed=true] svg{animation:activate-icon .25s ease-out}
+@keyframes activate-icon{0%{transform:scale(.88)}50%{transform:scale(1.1)}}
 .screen[aria-busy=true] img{visibility:hidden}
 .screen[aria-busy=true]::after{content:"";position:absolute;inset:0;margin:auto;width:28px;height:28px;border-radius:50%;border:3px solid #294239;border-top-color:#68c7a2;animation:shot-loading .7s linear infinite}
 @keyframes shot-loading{to{transform:rotate(1turn)}}
