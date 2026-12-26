@@ -219,3 +219,9 @@ dialog button{z-index:1}
  .chapters button{gap:7px}
  .studio{gap:18px}
 }
+#prueba [role=group]{display:flex;max-width:345px;gap:3px;padding:4px;border-radius:28px;background:var(--soft);margin-bottom:14px}
+#prueba button{font-size:clamp(14px,1.05vw,16px);flex:1;min-height:44px;line-height:1.15;border-radius:23px;padding:5px 3px}
+#prueba button:hover{color:var(--accent)}
+#prueba button[aria-pressed=true]{background:var(--btn);color:var(--on)}
+#prueba output{display:block;font-size:clamp(20px,1.6vw,26px);letter-spacing:-.04em;font-weight:630;font-variant-numeric:tabular-nums;margin:10px 0 12px}
+@media(max-width:780px){#prueba [role=group]{margin-inline:auto}}

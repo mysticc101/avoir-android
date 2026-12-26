@@ -1,3 +1,5 @@
+import { animate, openMedia } from '../interfaz.js?v=184';
+import { planDePago } from '../proyecciones.js';
 import {icon} from '../simbolos.js';
 
 const panels = [...document.querySelectorAll('[data-panel]')];
@@ -29,11 +31,12 @@ for(const button of document.querySelectorAll('[data-next]')) {
 const sheets = document.querySelectorAll('[data-quota]');
 function plan(count) {
   const months = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sept','Oct','Nov','Dic'];
-  const payment = 900/count;
+  const payments = planDePago(90000,count);
+  const payment = payments[0]/100;
   document.querySelector('.payment b').textContent='S/ '+payment.toFixed(2);
   sheets.forEach(button=>button.setAttribute('aria-pressed',String(+button.dataset.quota===count)));
   document.querySelector('.bars').innerHTML=months.map((month,i)=>
-    '<div style="--bar:'+ (i<count?payment/9:0)+'%;--order:'+i+'"><i></i><span>'+month+'</span></div>'
+    '<div style="--bar:'+ ((payments[i]||0)/900)+'%;--order:'+i+'"><i></i><span>'+month+'</span></div>'
   ).join('');
 }
 sheets.forEach(button=>button.addEventListener('click',()=>plan(+button.dataset.quota)));

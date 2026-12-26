@@ -1,14 +1,56 @@
+import { $, $$, animate, reduce, viewer, openMedia } from './interfaz.js?v=184';
+import { planDePago, mesesDeAhorro } from './proyecciones.js';
 import { icon } from './simbolos.js';
 const stories = {
-  compra: ['Un gasto en cuotas','Elige la tarjeta y decide en cuántos meses pagar la compra.','Nuevo movimiento con el teclado y la opción de cuotas','movimiento','Ver las cuotas','Plan de cuotas en Android'],
+  compra: ['Un gasto en cuotas','Prueba con S/ 900 sin intereses.','Nuevo movimiento con el teclado y la opción de cuotas','movimiento','Ver otra compra en Android','Plan de cuotas en Android'],
   historial: ['Encuentra un pago','Busca por nombre o filtra tus gastos, ingresos y transferencias.','Movimientos y filtros en Android','dia','Ver un día','Detalle del día en Análisis'],
   inicio: ['Tu saldo a la vista','Elige las cuentas que quieres sumar y separa el crédito.','Pantalla de inicio con el presupuesto diario','grupo','Agrupar cuentas','Selección de cuentas para un grupo'],
-  banco: ['¿Ya lo apunté?','Vincula el aviso del banco al gasto para contarlo una sola vez.','Bandeja de avisos bancarios','aviso','Revisar un aviso','Confirmar un aviso bancario'],
+  banco: ['Evita gastos duplicados','Vincula el aviso del banco al gasto para contarlo una sola vez.','Bandeja de avisos bancarios','aviso','Revisar un aviso','Confirmar un aviso bancario'],
   reparto: ['Una foto de la boleta','Corrige los productos y reparte lo que pidió cada persona.','Boleta de una cena compartida','#boleta','Probar el reparto'],
   credito: ['El próximo pago','Consulta la deuda y las cuotas que vienen.','Deuda de Visa Azul y próximas cuotas','tarjetas','Ver las tarjetas','Mis cuentas y el cupo disponible'],
-  dia: ['Del mes al día','Toca una fecha para ver en qué gastaste.','Detalle de un día en Análisis','gasto','Comparar cuentas','Gasto por cuenta'],
-  meta: ['Tu próxima meta','Prueba con otro aporte para saber cuándo llegarás.','Ahorro para un fondo de emergencia','presupuesto','Ver presupuesto','Presupuesto por categoría']
+  dia: ['Del mes al día','Revisa los pagos de una fecha o compara cuánto salió de cada cuenta.','Detalle de un día en Análisis','gasto','Comparar cuentas','Gasto por cuenta'],
+  meta: ['Tu próxima meta','Te faltan S/ 5,100. Elige un aporte mensual.','Ahorro para un fondo de emergencia','presupuesto','Ver límite por categoría','Presupuesto por categoría']
 };
+// Las capturas son de Android. Los controles calculan ejemplos en la web.
+const examples = {
+  compra: {
+    label:'Número de cuotas sin intereses', options:[3,6,12], unit:n=>n+' cuotas',
+    result:n=>'S/ '+(planDePago(90000,n)[0]/100).toFixed(2)+' al mes',
+  },
+  meta: {
+    label:'Aporte mensual', options:[300,425,600], unit:n=>'S/ '+n,
+    result:n=>'Llegarías en '+mesesDeAhorro(510000,n*100)+' meses', current:425,
+  }
+};
+function showExample(name) {
+  const host = $('#prueba');
+  const example = examples[name];
+  host.replaceChildren();
+  host.hidden = !example;
+  if (!example) return;
+  const group = document.createElement('div');
+  group.setAttribute('role','group');
+  group.setAttribute('aria-label',example.label);
+  const output = document.createElement('output');
+  const choose = value => {
+    example.current = value;
+    for(const [i,button] of [...group.children].entries()) {
+      button.setAttribute('aria-pressed',String(example.options[i]===value));
+    }
+    output.textContent = example.result(value);
+    animate(output,[{opacity:.6,transform:'translateY(3px)'},{opacity:1,transform:'none'}],180);
+  };
+  for(const value of example.options) {
+    const button=document.createElement('button');
+    button.type='button';
+    button.textContent=example.unit(value);
+    button.onclick=()=>choose(value);
+    group.append(button);
+  }
+  host.append(group,output);
+  choose(example.current ?? example.options[0]);
+}
+showExample('compra');
 const screenButton=$('.screen'),extra=$('#extra'),folder='assets/beta17/';
 const strip=$('.chapters'),buttons=$$('.chapters button');
 const arrow=extra.querySelector('svg');
@@ -100,6 +142,7 @@ buttons.forEach((button,i)=>button.onclick=()=>{
   selectedIndex=i;
   $('.display').dataset.step=i;
   showImage(name,direction);
+  showExample(name);
   $('#story-title').textContent=title;
   $('#story-copy').textContent=copy;
   extra.href=caption?folder+ref+'.webp':ref;

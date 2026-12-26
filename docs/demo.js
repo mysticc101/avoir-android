@@ -1,3 +1,4 @@
+import { mesesDeAhorro } from './proyecciones.js';
 import { accounts, types, categories, initialEntries, balances, parseAmount, monthBudget } from './saldo.js';
 import { icon } from './simbolos.js';
 
@@ -115,7 +116,7 @@ function start(root) {
       </label><div class="months-left"><span>Llegarías en</span><b></b></div>`;
   }
   function adjustPlan() {
-    const months = Math.ceil(5100/contribution);
+    const months = mesesDeAhorro(510000,contribution*100);
     find('#monthly').textContent=show(100*contribution);
     find('.months-left b').textContent=months+' meses';
     find('input').setAttribute('aria-valuetext',contribution+' soles al mes');

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cómo construí Avoir · Alejandro C.E.</title>
-<meta name="description" content="Explora Avoir con ejemplos interactivos. Registra un movimiento, divide una boleta y prueba cómo calculo las cuotas.">
+<meta name="description" content="Explora Avoir con ejemplos interactivos. Registra un movimiento, compara cuotas y revisa un aviso del banco.">
 <link rel="canonical" href="https://mysticc101.github.io/avoir-android/proyecto/">
 <meta property="og:title" content="Cómo construí Avoir para Android">
-<meta property="og:description" content="Prueba el registro de movimientos, el reparto de una cena y los pagos en cuotas.">
+<meta property="og:description" content="Prueba cómo calculo las cuotas, evito duplicar gastos y actualizo el panel de Excel.">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_PE"><meta property="og:site_name" content="Avoir">
 <meta property="og:url" content="https://mysticc101.github.io/avoir-android/proyecto/">
 <meta property="og:image" content="https://mysticc101.github.io/avoir-android/assets/beta17/portada.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Avoir, finanzas personales para Android. Cuentas y presupuesto diario.">
@@ -14,10 +14,10 @@
 <link rel="icon" href="../assets/marca.svg" type="image/svg+xml"><link rel="preload" href="../assets/beta17/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../sitio.css?v=180"><link rel="stylesheet" href="../demo.css?v=180">
 <link rel="stylesheet" href="../proyecto/proyecto.css?v=180">
-<script defer src="../interfaz.js?v=180"></script>
-<script type="module" src="../demo.js?v=180"></script>
+<script type="module" src="../interfaz.js?v=184"></script>
+<script type="module" src="../demo.js?v=184"></script>
 <script type="module" src="../proyecto/reparto.js?v=180"></script>
-<script type="module" src="taller.js?v=180"></script>
+<script type="module" src="taller.js?v=184"></script>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -44,10 +44,10 @@
   </div>
   <div class="demos" role="group" aria-label="Pruebas interactivas">
     <button data-panel="registro" data-icon="Ingreso" aria-controls="registro" aria-pressed="true">Registro</button>
-    <button data-panel="reparto" data-icon="Reparto" aria-controls="reparto" aria-pressed="false">Boleta</button>
-    <button data-panel="aviso" data-icon="Avisos" aria-controls="aviso" aria-pressed="false">Aviso</button>
     <button data-panel="cuotas" data-icon="Cuenta" aria-controls="cuotas" aria-pressed="false">Cuotas</button>
+    <button data-panel="aviso" data-icon="Avisos" aria-controls="aviso" aria-pressed="false">Aviso</button>
     <button data-panel="excel" data-icon="Excel" aria-controls="excel" aria-pressed="false">Excel</button>
+    <button data-panel="reparto" data-icon="Reparto" aria-controls="reparto" aria-pressed="false">Boleta</button>
   </div>
   <div class="example" id="registro">
     <p class="insight">Guardo los movimientos en el teléfono con Room. Prueba a registrar uno.</p>
@@ -59,12 +59,12 @@
     <button class="next-step" data-next="aviso">Llega el aviso del banco <svg><use href="#right"/></svg></button>
   </div>
   <div class="example" id="aviso" hidden>
-    <p class="insight">Un aviso del banco puede corresponder a una compra que ya guardaste.</p>
+    <p class="insight">Prueba las dos opciones y compara el cargo y el gasto.</p>
     <div class="bank-step bound">
       <div class="explain">
-        <h2>¿Es la misma cena?</h2>
-        <p>Salieron S/ 74 de tu cuenta. Si vinculas el aviso, solo tu parte cuenta como gasto.</p>
-        <button class="next-step" data-next="reparto">Cambiar el reparto <svg><use href="#right"/></svg></button>
+        <h2>¿Ya registraste el pago?</h2>
+        <p>Ya anotaste una cena compartida de S/ 74. Si el aviso es de esa cena, vincúlalo para evitar duplicar el gasto.</p>
+        <button class="next-step" data-next="reparto">Revisar la boleta <svg><use href="#right"/></svg></button>
       </div>
       <div class="simulator">
   <div class="notice">
@@ -112,10 +112,13 @@
   <div class="stills" tabindex="0" role="group" aria-label="Capturas de Android">
     <button data-photo="Inicio"><img loading="lazy" src="../assets/beta17/inicio.webp" width="880" height="1858" alt=""><span>Inicio</span></button>
     <button data-photo="Nuevo movimiento"><img loading="lazy" src="../assets/beta17/compra.webp" width="880" height="1858" alt=""><span>Nuevo movimiento</span></button>
+    <button data-photo="Crédito"><img loading="lazy" src="../assets/beta17/credito.webp" width="880" height="1858" alt=""><span>Crédito</span></button>
+    <button data-photo="Aviso del banco"><img loading="lazy" src="../assets/beta17/aviso.webp" width="880" height="1858" alt=""><span>Aviso del banco</span></button>
+    <button data-photo="Cuentas"><img loading="lazy" src="../assets/beta17/tarjetas.webp" width="880" height="1858" alt=""><span>Cuentas</span></button>
+    <button data-photo="Gasto por cuenta"><img loading="lazy" src="../assets/beta17/gasto.webp" width="880" height="1858" alt=""><span>Gasto por cuenta</span></button>
+    <button data-photo="Metas"><img loading="lazy" src="../assets/beta17/meta.webp" width="880" height="1858" alt=""><span>Metas</span></button>
     <button data-photo="Movimientos"><img loading="lazy" src="../assets/beta17/historial.webp" width="880" height="1858" alt=""><span>Movimientos</span></button>
     <button data-photo="Dividir gasto"><img loading="lazy" src="../assets/beta17/reparto.webp" width="880" height="1858" alt=""><span>Dividir gasto</span></button>
-    <button data-photo="Aviso del banco"><img loading="lazy" src="../assets/beta17/aviso.webp" width="880" height="1858" alt=""><span>Aviso del banco</span></button>
-    <button data-photo="Crédito"><img loading="lazy" src="../assets/beta17/credito.webp" width="880" height="1858" alt=""><span>Crédito</span></button>
   </div>
   <div class="links"><span>Kotlin y Java · Room · Firebase</span>
   <a href="https://github.com/mysticc101/avoir-android#cómo-probar-la-demostración">Código y pruebas de la demo <svg><use href="#ext"/></svg></a></div>

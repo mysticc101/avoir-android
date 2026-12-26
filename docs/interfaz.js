@@ -1,4 +1,4 @@
-'use strict';
+export { $, $$, animate, reduce, viewer, openMedia };
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
