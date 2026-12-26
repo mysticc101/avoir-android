@@ -238,7 +238,7 @@ h2{font-size:clamp(37px,4.2vw,65px);letter-spacing:-.061em;font-weight:640}
  .focus.right,.split .focus.right,.credit .focus.right{top:80%;left:auto;right:4%}
  .enlarge{font-size:clamp(3.5px,.95vw,4.9px);filter:drop-shadow(0 3px 10px #081c2730)}
  .split .focus.left{top:37%}
- .credit .focus.left{top:35%}
+ .credit .focus.left{top:18%}
  .split .focus.right{top:83%}
  .today .focus.right{top:75%}
  .focus a{font-size:14px;background:var(--panel);padding:10px 12px;border-radius:28px}
@@ -298,16 +298,16 @@ header nav{position:static;transform:none;margin-right:auto;margin-left:22px;gap
  .focus.left,.split .focus.left,.credit .focus.left{left:calc(50% - min(33em,47%))}
  .focus.right,.split .focus.right,.credit .focus.right{right:calc(50% - min(33em,47%))}
  .split .focus.right{top:73%}
- .split .focus.left{top:36%}
+ .split .focus.left{top:39%}
  .split .ticket{width:42em}
  .split .ticket>div{font-size:3.07em}
- .credit .focus.right{top:74%}
+ .credit .focus.right{top:82%}
 }
 @media(max-width:390px){.focus a{font-size:13px}}
 
 
-@media(max-width:760px){.ticket{background:var(--panel)}.split .focus.right{top:72%}.stage[data-scene="1"] .device>div:after{background:#090b0c}}
-@media(max-width:365px){.split .focus.right{top:69%}.ticket>div:first-child svg{height:15px}}
+@media(max-width:760px){.ticket{background:var(--panel)}.split .focus.right{top:65%}.stage[data-scene="1"] .device>div:after{background:#090b0c}}
+@media(max-width:365px){.split .focus.right{top:65%}.ticket>div:first-child svg{height:15px}}
 @media(max-width:320px){.focus a{font-size:12px}.credit .focus.right{right:1%}.switch button{padding:0 10px}}
 .bar{height:84px}
 header{position:sticky;top:0;z-index:6;transition:background .2s ease}
