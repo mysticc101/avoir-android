@@ -58,4 +58,4 @@ En la web reproduje los cálculos en JavaScript sin dependencias. Con Node.js 20
 
 Para abrir la web localmente, ejecuta `python -m http.server 8000 --bind 127.0.0.1 --directory docs` con Python 3 y visita [la demostración local](http://127.0.0.1:8000/proyecto/).
 
-[Privacidad](https://mysticc101.github.io/avoir-android/privacidad/) · [Eliminar cuenta](https://mysticc101.github.io/avoir-android/eliminar-cuenta/) · [Contacto](mailto:ce488710@gmail.com)
+[Privacidad](https://mysticc101.github.io/avoir-android/privacidad/) · [Eliminar cuenta](https://mysticc101.github.io/avoir-android/eliminar-cuenta/) · [Contacto](mailto:avoir.support@gmail.com)
