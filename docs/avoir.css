@@ -126,7 +126,7 @@ aside { position: sticky; top: 112px; max-height: calc(100dvh - 128px); overflow
 @media (max-width: 370px) {
   header .brand { font-size: 22px; }
   header .brand img { width: 30px; margin-right: 6px; }
-  header .download { padding-inline: 12px; }
+  header .demo-link { padding-inline: 12px; }
 }
 @media print {
   :root, :root.dark { --paper: white; --ink: black; --muted: #222; --accent: #005c48; }

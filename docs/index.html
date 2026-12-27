@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Avoir · Finanzas personales para Android</title>
-<meta name="description" content="Calcula cuánto puedes gastar hoy, planifica tus cuotas y revisa los avisos del banco. Gratis para Android, sin cuenta obligatoria.">
+<meta name="description" content="Calcula cuánto puedes gastar hoy, planifica tus cuotas y revisa los avisos del banco. Prueba la demo de Avoir en tu navegador.">
 <link rel="canonical" href="https://mysticc101.github.io/avoir-android/">
 <meta property="og:title" content="Avoir · Finanzas personales para Android">
-<meta property="og:description" content="Prueba un movimiento y descubre cómo cambia tu presupuesto. Gratis para Android.">
+<meta property="og:description" content="Prueba un movimiento y descubre cómo cambia tu presupuesto. Demo interactiva de Avoir para Android.">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_PE"><meta property="og:site_name" content="Avoir">
 <meta property="og:url" content="https://mysticc101.github.io/avoir-android/">
 <meta property="og:image" content="https://mysticc101.github.io/avoir-android/assets/beta17/portada.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Avoir, finanzas personales para Android. Cuentas y presupuesto diario.">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fafaf7">
 <link rel="icon" href="assets/marca.svg" type="image/svg+xml"><link rel="preload" href="assets/beta17/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="sitio.css?v=184"><link rel="stylesheet" href="demo.css?v=180">
+<link rel="stylesheet" href="sitio.css?v=203"><link rel="stylesheet" href="demo.css?v=180">
 <link rel="stylesheet" href="proyecto/proyecto.css?v=180">
 <script type="module" src="interfaz.js?v=184"></script>
 <script type="module" src="demo.js?v=184"></script>
@@ -21,7 +21,6 @@
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
-<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
 <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
 <symbol id="ext" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
 <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
@@ -34,7 +33,7 @@
 <a class="brand" href="./" aria-label="Avoir, inicio"><img src="assets/marca.svg" alt="" width="38" height="38">Avoir</a>
 <nav aria-label="Principal"><a href="#recorrido">La app</a><a href="#excel">Mi Excel</a><a href="proyecto/">El proyecto <svg><use href="#ext"/></svg></a></nav>
 <div class="tools"><button id="theme" aria-label="Activar modo oscuro" hidden><svg><use href="#moon"/></svg></button>
-<a class="download" href="https://github.com/mysticc101/avoir-android/releases/download/v2.0.2/Avoir-2.0.2.apk"><svg><use href="#down"/></svg>Descargar<span> APK</span></a></div>
+<a class="demo-link" href="#demo"><svg aria-hidden="true"><use href="#right"/></svg>Probar<span> Avoir</span></a></div>
 </div></header>
 <main id="contenido">
 
@@ -44,12 +43,12 @@
 <p>Avoir reúne tus cuentas, gastos y cuotas en un solo lugar. Con tu presupuesto mensual, calcula cuánto te queda por día.</p>
 <ul class="facts">
 <li><svg viewBox="0 0 24 24"><path d="M3 17a9 9 0 0 1 18 0H3ZM7 9 5 5m12 4 2-4"/><circle cx="8" cy="13" r=".6"/><circle cx="16" cy="13" r=".6"/></svg>Android 8+</li>
-<li><svg viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1"/></svg>Gratis</li>
+<li><svg viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1"/></svg>Demo gratis</li>
 <li><svg viewBox="0 0 24 24"><path d="M4 6l8-3 8 3v6c0 4-3 7-8 9-5-2-8-5-8-9V6Zm5 6 2 2 4-4"/></svg>Cuenta opcional</li>
 </ul>
 <a class="watch" href="assets/beta17/recorrido.mp4"><svg><use href="#play"/></svg>Ver Avoir en acción <span>0:16</span></a>
 </div>
-<div data-demo role="region" aria-label="Probar Avoir con datos de ejemplo"><img class="demo-fallback" src="assets/beta17/inicio.webp" alt="Inicio de Avoir con el saldo y el presupuesto diario"></div>
+<div id="demo" data-demo role="region" aria-label="Probar Avoir con datos de ejemplo"><img class="demo-fallback" src="assets/beta17/inicio.webp" alt="Inicio de Avoir con el saldo y el presupuesto diario"></div>
 </section>
 <section id="recorrido" class="bound feature" aria-labelledby="stories">
 <div class="feature-head"><h2 id="stories">Avoir en Android</h2><a class="sample" href="proyecto/">Cómo construí Avoir <svg><use href="#right"/></svg></a></div>
@@ -79,17 +78,16 @@
   <p class="lead" id="hint">Pagaste por dos. Toca cada producto para repartir la boleta.</p></div>
   <div data-bill><noscript><img class="demo-fallback" alt="Cuenta repartida por productos" src="assets/beta17/reparto.webp"></noscript></div>
 </section>
-<section class="bound end" id="descargar"><div>
-<h2>Instala la beta</h2>
-<p class="lead">Avoir 2.0.2 beta para Android. Descarga gratuita desde GitHub.</p>
-<div class="other"><a href="https://github.com/mysticc101/avoir-android/releases/tag/v2.0.2">Notas de versión <svg aria-hidden="true"><use href="#ext"/></svg></a></div>
+<section class="bound end" id="android"><div>
+<h2>Avoir en Android</h2>
+<p class="lead">Estoy preparando Avoir para Google Play. Mientras tanto, puedes explorar la app con datos de ejemplo.</p>
+<div class="other"><a href="#demo">Probar la demo <svg aria-hidden="true"><use href="#right"/></svg></a></div>
 </div><div class="faq">
-<h3>Antes de instalar</h3>
-<details name="ayuda"><summary>¿Qué cambia en Avoir 2.0?</summary><p>Compara tus gastos con el mes anterior y revisa cuánto podrías ahorrar después de tus pagos. También puedes separar encargos, seguir préstamos y guardar garantías. Al leer una boleta, Avoir compara los productos con el total y te deja revisar las diferencias. También renové el cierre mensual y los informes en PDF y CSV.</p></details>
-<details name="ayuda"><summary>¿Qué hago si ya tengo Avoir?</summary><p>Guarda una copia desde tu perfil. Abre la APK y elige «Actualizar». Si solo aparece «Instalar», conserva la app que usas y comprueba la edición antes de cambiarla.</p></details>
+<h3>Sobre Avoir</h3>
+<details name="ayuda"><summary>¿Qué puedo probar aquí?</summary><p>Registra una compra, cambia de cuenta o reparte una boleta. Puedes reiniciar la demo cuando quieras.</p></details>
+<details name="ayuda"><summary>¿Qué hago si ya tengo Avoir?</summary><p>Conserva tu instalación y guarda una copia de tus datos desde tu perfil antes de cambiar de teléfono o desinstalar la app.</p></details>
 <details name="ayuda"><summary>¿Qué permisos necesita?</summary><p>Registrar gastos a mano funciona sin permisos especiales. Puedes usar la cámara para leer boletas o dar acceso a notificaciones para detectar avisos compatibles. Avoir no entra en tu buzón de correo.</p></details>
 <details name="ayuda"><summary>¿Funciona con mi banco?</summary><p>Depende del formato del aviso y de lo que Android entregue. Puedes elegir las fuentes en Avisos bancarios, revisar coincidencias y corregir los datos antes de guardar.</p></details>
-<details name="ayuda"><summary>¿Cómo instalo la APK?</summary><p>Descarga el archivo desde este sitio y ábrelo en Android. Si el sistema lo pide, permite la instalación desde tu navegador y retira el permiso al terminar. Puedes contrastar el archivo con la <a href="SHA256.txt">suma SHA-256</a>.</p></details>
 </div></section>
 </main>
 <footer class="bound"><a href="./" class="brand"><img src="assets/marca.svg" width="30" height="30" alt="">Avoir</a><nav aria-label="Enlaces de Avoir"><a href="proyecto/">Proyecto</a><a href="https://github.com/mysticc101/avoir-android">GitHub</a><a href="privacidad/">Privacidad</a><a href="eliminar-cuenta/">Eliminar cuenta</a><a href="mailto:ce488710@gmail.com">Contacto</a></nav></footer>

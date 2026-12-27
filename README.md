@@ -6,9 +6,7 @@ Creé Avoir para organizar mis pagos, entender en qué gasto y saber cuánto pue
 
 [![Avoir. Cuentas, gastos y presupuesto diario en Android.](docs/assets/beta17/portada.jpg)](https://mysticc101.github.io/avoir-android/)
 
-**[Descargar la APK 2.0.2 beta](https://github.com/mysticc101/avoir-android/releases/download/v2.0.2/Avoir-2.0.2.apk)** · [Notas de versión](https://github.com/mysticc101/avoir-android/releases/tag/v2.0.2)
-
-Android 8 o posterior. Aquí publico la APK, la web y el código de la demostración. Mantengo el código de Android en privado.
+Estoy preparando la publicación en Google Play. Aquí comparto la web y el código de la demostración. El código de Android se mantiene privado.
 
 ## Tu día a día
 
@@ -46,7 +44,7 @@ Desarrollé Avoir en **Kotlin y Java** con vistas nativas y Jetpack Compose. Los
 - **Análisis personalizable.** Puedes [mover los gráficos](docs/assets/beta20/orden.png) y ver [cómo se distribuye el gasto por día](docs/assets/beta20/semana.png). El orden se guarda por perfil.
 - **Previsión de fin de mes.** Separo los pagos ya previstos del gasto habitual y limito el peso de las compras atípicas al proyectar los días restantes. [Comparar dos meses](docs/assets/beta20/ritmo.png) · [Ver el cálculo](docs/assets/beta20/perspectiva.png)
 
-Las capturas de Análisis y Planes son de la beta 2.0.2. Las demás y el vídeo corresponden a la 1.7.0. Todos los datos son de ejemplo.
+Las capturas, el vídeo y la demostración usan datos de ejemplo.
 
 ## Cómo probar la demostración
 
@@ -57,14 +55,5 @@ En la web reproduje los cálculos en JavaScript sin dependencias. Con Node.js 20
 - [Reparto y avisos](docs/proyecto/calculo.js) · [Pruebas](test/reparto.test.js) de las 81 combinaciones de porciones, los céntimos impares y los cambios de decisión.
 
 Para abrir la web localmente, ejecuta `python -m http.server 8000 --bind 127.0.0.1 --directory docs` con Python 3 y visita [la demostración local](http://127.0.0.1:8000/proyecto/).
-
-<details>
-<summary>Instalar o actualizar</summary>
-
-1. Si ya usas Avoir, guarda una copia desde tu perfil. Si Android no ofrece actualizar, conserva la instalación anterior y comprueba que sea la misma edición.
-2. Descarga la [APK firmada](https://github.com/mysticc101/avoir-android/releases/download/v2.0.2/Avoir-2.0.2.apk). Puedes comprobarla con su [SHA-256](https://github.com/mysticc101/avoir-android/releases/download/v2.0.2/SHA256.txt).
-3. Abre el archivo en Android. Si el sistema pide permiso para instalar, concédelo solo a esa fuente y retíralo al terminar.
-
-</details>
 
 [Privacidad](https://mysticc101.github.io/avoir-android/privacidad/) · [Eliminar cuenta](https://mysticc101.github.io/avoir-android/eliminar-cuenta/) · [Contacto](mailto:ce488710@gmail.com)
