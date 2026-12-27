@@ -1,12 +1,14 @@
 # Avoir para Android
 
+<img src="docs/assets/estreno.svg" alt="" width="34" height="34" align="middle"> **Próximamente en Google Play**
+
 Creé Avoir para organizar mis pagos, entender en qué gasto y saber cuánto puedo gastar hoy sin quedarme corto a fin de mes. Funciona sin conexión, sin anuncios y sin cuenta obligatoria.
 
-**[Probar Avoir en el navegador](https://mysticc101.github.io/avoir-android/)** · [Cómo construí la app](https://mysticc101.github.io/avoir-android/proyecto/) · [Vídeo de 16 segundos](https://mysticc101.github.io/avoir-android/assets/beta17/recorrido.mp4)
+**[Probar Avoir en el navegador](https://mysticc101.github.io/avoir-android/#demo)** · [Cómo construí la app](https://mysticc101.github.io/avoir-android/proyecto/) · [Vídeo de 16 segundos](https://mysticc101.github.io/avoir-android/assets/beta17/recorrido.mp4)
 
 [![Avoir. Cuentas, gastos y presupuesto diario en Android.](docs/assets/beta17/portada.jpg)](https://mysticc101.github.io/avoir-android/)
 
-Estoy preparando la publicación en Google Play. Aquí comparto la web y el código de la demostración. El código de Android se mantiene privado.
+Aquí comparto la web y el código de la demostración. El código de Android se mantiene privado.
 
 ## Tu día a día
 
