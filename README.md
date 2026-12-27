@@ -6,7 +6,7 @@ Creé Avoir para organizar mis pagos, entender en qué gasto y saber cuánto pue
 
 [![Avoir. Cuentas, gastos y presupuesto diario en Android.](docs/assets/beta17/portada.jpg)](https://mysticc101.github.io/avoir-android/)
 
-**[Descargar la APK 2.0.1 beta](https://github.com/mysticc101/avoir-android/releases/download/v2.0.1/Avoir-2.0.1.apk)** · [Notas de versión](https://github.com/mysticc101/avoir-android/releases/tag/v2.0.1) · [Uptodown](https://avoir.uptodown.com/android)
+**[Descargar la APK 2.0.2 beta](https://github.com/mysticc101/avoir-android/releases/download/v2.0.2/Avoir-2.0.2.apk)** · [Notas de versión](https://github.com/mysticc101/avoir-android/releases/tag/v2.0.2) · [Uptodown](https://avoir.uptodown.com/android)
 
 Android 8 o posterior. Aquí publico la APK, la web y el código de la demostración. Mantengo el código de Android en privado.
 
@@ -42,9 +42,11 @@ Desarrollé Avoir en **Kotlin y Java** con vistas nativas y Jetpack Compose. Los
 
 - **Avisos repetidos.** Probé dos situaciones distintas. Un aviso repetido debe contar una sola vez y cinco pagos distintos del mismo importe deben conservarse por separado.
 - **Boletas.** Integré CameraX y ML Kit para reconocer productos en el teléfono. [Reparte una compra](https://mysticc101.github.io/avoir-android/proyecto/#reparto) y comprueba cuánto sale de la cuenta, cuánto te corresponde y cuánto queda por recuperar.
+- **Pagos desde Planes.** Guardé el pago y el movimiento en una misma transacción de Room. Si el gasto coincide con uno que ya registraste, puedes cerrar el recordatorio sin volver a descontarlo. [Próximos pagos](docs/assets/beta20/pagos.png) · [Elegir cuenta](docs/assets/beta20/pagar.png)
+- **Análisis personalizable.** Puedes [mover los gráficos](docs/assets/beta20/orden.png) y ver [cómo se distribuye el gasto por día](docs/assets/beta20/semana.png). El orden se guarda por perfil.
 - **Previsión de fin de mes.** Separo los pagos ya previstos del gasto habitual y limito el peso de las compras atípicas al proyectar los días restantes. [Comparar dos meses](docs/assets/beta20/ritmo.png) · [Ver el cálculo](docs/assets/beta20/perspectiva.png)
 
-Las capturas de Análisis son de la beta 2.0.1. Las demás y el vídeo corresponden a la 1.7.0. Todos los datos son de ejemplo.
+Las capturas de Análisis y Planes son de la beta 2.0.2. Las demás y el vídeo corresponden a la 1.7.0. Todos los datos son de ejemplo.
 
 ## Cómo probar la demostración
 
@@ -60,7 +62,7 @@ Para abrir la web localmente, ejecuta `python -m http.server 8000 --bind 127.0.0
 <summary>Instalar o actualizar</summary>
 
 1. Si ya usas Avoir, guarda una copia desde tu perfil. Si Android no ofrece actualizar, conserva la instalación anterior y comprueba que sea la misma edición.
-2. Descarga la [APK firmada](https://github.com/mysticc101/avoir-android/releases/download/v2.0.1/Avoir-2.0.1.apk). Puedes comprobarla con su [SHA-256](https://github.com/mysticc101/avoir-android/releases/download/v2.0.1/SHA256.txt).
+2. Descarga la [APK firmada](https://github.com/mysticc101/avoir-android/releases/download/v2.0.2/Avoir-2.0.2.apk). Puedes comprobarla con su [SHA-256](https://github.com/mysticc101/avoir-android/releases/download/v2.0.2/SHA256.txt).
 3. Abre el archivo en Android. Si el sistema pide permiso para instalar, concédelo solo a esa fuente y retíralo al terminar.
 
 </details>

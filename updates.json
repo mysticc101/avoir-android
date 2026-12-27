@@ -1,5 +1,18 @@
 [
   {
+    "tag_name": "v2.0.2",
+    "draft": false,
+    "prerelease": true,
+    "body": "Elige la cuenta al pagar una suscripción o márcala pagada sin crear otro gasto. Reordena tus gráficos, compara los días de la semana y abre los próximos pagos desde sus avisos.",
+    "assets": [
+      {
+        "name": "Avoir-2.0.2.apk",
+        "size": 78345057,
+        "digest": "sha256:1aa8538595f00d1a939b34bd99845b9f0e5bd9b56e559c6992e0479558fa3d3d"
+      }
+    ]
+  },
+  {
     "tag_name": "v2.0.1",
     "draft": false,
     "prerelease": true,
