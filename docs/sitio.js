@@ -8,7 +8,7 @@ const stories = {
   banco: ['Evita gastos duplicados','Vincula el aviso del banco al gasto para contarlo una sola vez.','Bandeja de avisos bancarios','aviso','Revisar un aviso','Confirmar un aviso bancario'],
   reparto: ['Una foto de la boleta','Corrige los productos y reparte lo que pidió cada persona.','Boleta de una cena compartida','#boleta','Probar el reparto'],
   credito: ['El próximo pago','Consulta la deuda y las cuotas que vienen.','Deuda de Visa Azul y próximas cuotas','tarjetas','Ver las tarjetas','Mis cuentas y el cupo disponible'],
-  dia: ['Del mes al día','Revisa los pagos de una fecha o compara cuánto salió de cada cuenta.','Detalle de un día en Análisis','gasto','Comparar cuentas','Gasto por cuenta'],
+  dia: ['Del mes al día','Toca un día en la app para ver tus pagos. Compara lo que llevas gastado con el mes anterior.','Detalle de un día en Análisis','gasto','Ver gasto acumulado','Gasto por cuenta y evolución frente al mes anterior'],
   meta: ['Tu próxima meta','Te faltan S/ 5,100. Elige un aporte mensual.','Ahorro para un fondo de emergencia','presupuesto','Ver límite por categoría','Presupuesto por categoría']
 };
 // Las capturas son de Android. Los controles calculan ejemplos en la web.
@@ -145,7 +145,7 @@ buttons.forEach((button,i)=>button.onclick=()=>{
   showExample(name);
   $('#story-title').textContent=title;
   $('#story-copy').textContent=copy;
-  extra.href=caption?folder+ref+'.webp':ref;
+  extra.href=ref==='gasto'?'assets/beta20/ritmo.png':caption?folder+ref+'.webp':ref;
   extra.dataset.caption=caption||'';
   extra.replaceChildren(label,arrow);
   storyMotion?.cancel();

@@ -1,5 +1,18 @@
 [
   {
+    "tag_name": "v2.0.1",
+    "draft": false,
+    "prerelease": true,
+    "body": "Compara tu gasto con el mes anterior y consulta los pagos incluidos en tu saldo estimado. Renové la bienvenida y el editor de Inicio. Ahora puedes separar encargos, seguir préstamos y garantías, contrastar los importes de una boleta y revisar el cierre de mes en PDF, Excel y CSV. Amplié los idiomas de la interfaz.",
+    "assets": [
+      {
+        "name": "Avoir-2.0.1.apk",
+        "size": 78289296,
+        "digest": "sha256:261d6d5dd9819fac1296c18b80dee9817b00c491f814ff2adc09c41c5c853dd1"
+      }
+    ]
+  },
+  {
     "tag_name": "v1.7.0",
     "draft": false,
     "prerelease": true,
