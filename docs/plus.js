@@ -21,7 +21,7 @@ for (const control of document.querySelectorAll('.book-control')) {
 }
 
 const tour = document.querySelector('[data-tour]');
-if(tour) import('./laboratorio.js?v=212').then(({start})=>start(tour)).catch(()=>{
+if(tour) import('./laboratorio.js?v=213').then(({start})=>start(tour)).catch(()=>{
   tour.hidden=false;
   tour.textContent='No se pudo abrir la demo. ';
   const retry=document.createElement('button');

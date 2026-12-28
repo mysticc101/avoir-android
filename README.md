@@ -38,7 +38,7 @@ Diseñé un libro con nueve hojas visibles y catorce gráficos. Para verificar q
 
 ## Gratis y Avoir Plus
 
-La gestión diaria de cuentas, movimientos, cuotas y presupuestos seguirá siendo gratis. En la [demo de Plus](https://mysticc101.github.io/avoir-android/#plus) puedes corregir una boleta, registrar un aviso y seguir esos gastos en Inicio y en el diario de Excel. También puedes comparar pagos durante 90 días y probar los cinco estilos. La suscripción aún no está a la venta.
+La gestión diaria de cuentas, movimientos, cuotas y presupuestos seguirá siendo gratis. En la [demo de Plus](https://mysticc101.github.io/avoir-android/#plus) puedes corregir una boleta, registrar un aviso y seguir esos gastos en Inicio y en el diario de Excel. También puedes comparar pagos durante 90 días y ver cómo queda Inicio con los cinco estilos en claro y oscuro. La suscripción aún no está a la venta.
 
 | Función | Gratis | Plus |
 | --- | --- | --- |

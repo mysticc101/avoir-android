@@ -7,8 +7,8 @@ const plans=[
  ['Avisos','Avisos','Del aviso al movimiento','Elige la cuenta y categoría. Guarda el aviso y mira cómo cambia tu saldo.','15 avisos al mes y 3 reglas activas.','Avisos y reglas sin límite mensual.'],
  ['Boletas','Reparto','De la foto al gasto','Lee la boleta de ejemplo, corrige las cantidades y comprueba el total antes de guardar.','5 boletas al mes.','Lecturas sin límite mensual.'],
  ['Pagos','Cuenta','¿Al contado o en cuotas?','Elige una compra y recorre los próximos 90 días. Fíjate en el dinero que queda tras cada pago.','1 comparación al mes.','Compara todas las compras que quieras.'],
- ['Excel','Excel','Un solo archivo, siempre al día','Prueba a registrar un viaje. El resumen y el diario se actualizan con los movimientos de la demo.','Tu primer libro completo.','Actualización automática del mismo Excel.'],
- ['Estilos','Inicio','Tu inicio, a tu manera','Toca un icono para ver la pantalla real de Avoir con ese estilo. Toca la pantalla para ampliarla.','Jade y los modos claro y oscuro.','Cinco estilos con sus iconos y los once widgets.']
+ ['Excel','Excel','Un solo archivo, siempre al día','Añade un viaje y sigue esos S/ 12 en tus gastos, tu presupuesto y el diario.','Tu primer libro completo.','Actualización automática del mismo Excel.'],
+ ['Estilos','Inicio','Tu inicio, a tu manera','Prueba los colores de día y de noche. Toca la pantalla para verla en detalle.','Jade y los modos claro y oscuro.','Cinco estilos con sus iconos y los once widgets.']
 ];
 const styles=[['Jade','jade'],['Océano','oceano'],['Violeta','violeta'],['Cereza','cereza'],['Grafito','grafito']];
 const money=n=>(n<0?'−':'')+'S/ '+(Math.abs(n)/100).toLocaleString('en-US',{minimumFractionDigits:2});
@@ -19,7 +19,7 @@ const choices=(field,label,values,current)=>'<div class="lab-options" role="grou
 const primary=(action,label,disabled=false)=>'<button class="lab-primary" data-op="'+action+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
 const expenses=(value,category,note,account,id)=>({type:'Gasto',category,cents:value,note,account,id});
 const saved=id=>book.entries.find(e=>e.id===id);
-const fresh=()=>({account:0,category:0,scanned:false,units:[1,1,1],amount:1,parts:0,day:0,sheet:0,style:1});
+const fresh=()=>({account:0,category:0,scanned:false,units:[1,1,1],amount:1,parts:0,day:0,sheet:0,style:1,night:null});
 const labels=['Comida','Café'];
 const amounts=[45000,90000,120000];
 const counts=[3,6];
@@ -78,23 +78,41 @@ function payment(s) {
     choices('parts','Cuotas sin interés',counts.map(n=>n+' × '+money(price/n)),s.parts)+
     '<small>Sin intereses · Un pago cada 30 días</small>';
 }
+const sectors={Transporte:'#007361',Mercado:'#3f6fae',Comida:'#c35b35','Café':'#9660ae'};
 function workbook(s){
   const data=balances(book.entries),rows=[...book.entries].reverse().concat(initialEntries);
+  const taxi=Boolean(saved('taxi'));
+  const cell=(label,value,changed)=>'<div class="'+(changed&&taxi?'lab-delta':'')+'"><span>'+label+'</span><strong>'+money(value)+'</strong></div>';
+  const grid=(...cells)=>'<div class="lab-cells">'+cells.join('')+'</div>';
+  let at=0;
   const top=Object.entries(data.byCategory).sort((a,b)=>b[1]-a[1]);
-  const summary=metric('Ingresos',money(data.income))+metric('Gastos',money(data.expenses))+metric('Balance',money(data.income-data.expenses))+
-    '<div class="lab-hist">'+top.map(([name,value])=>'<div><span>'+name+'</span><i style="width:'+100*value/top[0][1]+'%"></i><span>'+sum(value)+'</span></div>').join('')+'</div>';
-  // El diario muestra categorías fijas. Las notas personales nunca pasan al HTML.
-  const journal='<div class="lab-lines" tabindex="0" aria-label="Movimientos del diario">'+rows.map(entry=>
-    metric(entry.id ? entry.note : entry.category||entry.type,(entry.type==='Gasto'?'−':'')+money(entry.cents))).join('')+'</div>';
-  return '<div class="lab-book"><div>'+icon('Excel')+' Mi Excel <small>'+rows.length+' mov.</small></div>'+
-    choices('sheet','Hoja del libro',['Resumen','Diario'],s.sheet)+(s.sheet?journal:summary)+'</div>'+
-    primary('taxi',saved('taxi')?'Deshacer viaje':'Añadir viaje · S/ 12.00');
+  const stops=top.map(([name,value])=>{
+    const start=at;
+    at+=100*value/data.expenses;
+    return sectors[name]+' '+start+'% '+at+'%';
+  });
+  const month=grid(cell('Ingresos',data.income),cell('Gastos',data.expenses,true),cell('Balance',data.income-data.expenses,true))+
+    '<h4>Gastos por categoría</h4><div class="lab-breakdown"><div class="lab-ring" aria-hidden="true" style="background:conic-gradient('+stops.join(',')+')"></div>'+
+    '<div>'+top.map(([name,value])=>'<div style="--sector:'+sectors[name]+'" class="'+(name==='Transporte'&&taxi?'lab-delta':'')+'">'+metric(name,money(value))+'</div>').join('')+'</div></div>';
+  const budget=grid(cell('Presupuesto',monthBudget),cell('Disponible',data.remaining,true),cell('Por día',data.daily,true))+
+    '<h4>Uso del presupuesto</h4><div class="lab-limit">'+metric('Gastado',money(data.expenses))+
+    '<progress value="'+Math.min(data.expenses,monthBudget)+'" max="'+monthBudget+'" aria-label="Presupuesto utilizado"></progress>'+
+    metric(data.remaining<0?'Por encima del límite':'Por utilizar',money(Math.abs(data.remaining)))+'</div>';
+  // Los nombres libres de la demo no se insertan en el HTML.
+  const journal='<h4>Diario · '+rows.length+' movimientos</h4><div class="lab-lines" tabindex="0" aria-label="Movimientos del diario">'+rows.map(entry=>
+    metric(entry.id ? entry.note : entry.category||entry.type,(entry.type==='Gasto'?'−':entry.type==='Transferencia'?'↔ ':'')+money(entry.cents))).join('')+'</div>';
+  return '<div class="lab-book"><div>'+icon('Excel')+' Mi Excel<button data-op="full-book" aria-label="Ampliar captura del libro completo"><img src="assets/beta17/libro.webp" alt="Ejemplo del panel de Excel de Avoir">'+icon('Abrir')+'</button></div>'+
+    '<div class="lab-sheet">'+choices('sheet','Hoja del libro',['Panel','Diario','Presupuesto'],s.sheet)+
+    [month,journal,budget][s.sheet]+'</div></div>'+primary('taxi',taxi?'Deshacer viaje':'Añadir viaje · S/ 12.00');
 }
+
+const skinPath=s=>'assets/plus/inicio-'+styles[s.style][1]+(s.night?'':'-claro')+'.png?v=213';
+const skinTitle=s=>'Inicio con '+styles[s.style][0]+' en modo '+(s.night?'oscuro':'claro');
 function appearance(s){
-  const [name,file]=styles[s.style];
-  return '<button class="lab-shot" data-op="expand" aria-label="Ampliar Inicio en '+name+'"><img src="assets/plus/inicio-'+file+'.png" alt="Inicio con '+name+'"></button>'+
-    '<div class="lab-palette"><b>'+name+'</b><div role="group" aria-label="Estilos de Avoir">'+
-    styles.map(([title,key],i)=>'<button data-op="style" aria-label="'+title+'" data-index="'+i+'" aria-pressed="'+(s.style===i)+'"><img src="assets/plus/'+key+'.svg" alt=""></button>').join('')+'</div></div>';
+  return '<button class="lab-shot" data-op="expand" aria-label="Ampliar '+skinTitle(s)+'"><img src="'+skinPath(s)+'" alt="'+skinTitle(s)+'"></button>'+
+    '<div class="lab-palette"><b>'+styles[s.style][0]+'</b><div role="group" aria-label="Estilos de Avoir">'+
+    styles.map(([title,key],i)=>'<button data-op="style" aria-label="'+title+'" data-index="'+i+'" aria-pressed="'+(s.style===i)+'"><img src="assets/plus/'+key+'.svg" alt=""></button>').join('')+'</div></div>'+
+    choices('night','Modo de la vista previa',['Claro','Oscuro'],s.night);
 }
 
 export function start(tour){
@@ -103,15 +121,63 @@ export function start(tour){
   const templates=[notice,receipt,payment,workbook,appearance];
   const announce=message=>find('[role=status]').textContent=message;
   let page=0, state=fresh();
+  let request=0;
+  async function swapStyle(op,i){
+    const frame=find('.lab-shot');
+    if(state[op]===i&&!frame.hasAttribute('aria-busy'))return;
+    const token=++request;
+    state[op]=i;
+    const image=new Image();
+    image.alt=skinTitle(state);
+    image.src=skinPath(state);
+    frame.setAttribute('aria-busy','true');
+    function sync(){
+      for(const choice of scene.querySelectorAll('[data-op=style],[data-op=night]'))
+        choice.setAttribute('aria-pressed',String(Number(choice.dataset.index)===state[choice.dataset.op]));
+    }
+    sync();
+    try { await image.decode(); }
+    catch {
+      if(token!==request)return;
+      state.style=Number(frame.dataset.style);
+      state.night=Number(frame.dataset.night);
+      sync();
+      frame.removeAttribute('aria-busy');
+      announce('No se pudo cargar ese estilo. Vuelve a intentarlo.');
+      return;
+    }
+    if(token!==request)return;
+    // Siempre queda una imagen opaca debajo. Una pulsación más reciente gana incluso con red lenta.
+    frame.dataset.style=state.style;
+    frame.dataset.night=state.night;
+    find('.lab-palette b').textContent=styles[state.style][0];
+    frame.setAttribute('aria-label','Ampliar '+image.alt);
+    frame.removeAttribute('aria-busy');
+    const previous=frame.lastElementChild;
+    previous.getAnimations().forEach(a=>a.finish());
+    frame.replaceChildren(previous,image);
+    previous.alt='';
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
+      await image.animate([{opacity:0},{opacity:1}],{duration:190,easing:'ease-out'}).finished;
+    previous.remove();
+  }
   function paint(){
+    request++;
     const showLink=book.entries.length>0&&[0,1,3].includes(page);
     find('.lab-links').hidden=!showLink;
     scene.dataset.mode=String(page);
     scene.innerHTML=templates[page](state);
+    if(page===4){
+      const frame=find('.lab-shot');
+      frame.dataset.style=state.style;
+      frame.dataset.night=state.night;
+    }
     if(page===2)find('.lab-graph input').setAttribute('aria-valuetext',find('output').textContent);
   }
   function select(index){
+    if(page===index&&scene.childElementCount)return;
     page=index;
+    if(page===4&&state.night==null)state.night=Number(document.documentElement.classList.contains('dark'));
     [...choices.children].forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i===page)));
     const [,,heading,tip,free,plus]=plans[page];
     info.innerHTML='<h3>'+heading+'</h3><p>'+tip+'</p><dl><dt>Gratis</dt><dd>'+free+'</dd><dt>Plus</dt><dd>'+plus+'</dd></dl>';
@@ -159,13 +225,14 @@ export function start(tour){
         if(saved('taxi')) book.remove('taxi');
         else book.record(expenses(1200,'Transporte','Taxi',0,'taxi'));
         break;
-      case 'expand':{
-        const photo=button.querySelector('img');
-        if(viewer?.showModal)openMedia(photo.src,photo.alt);
+      case 'style':case 'night':swapStyle(op,i);return;
+      case 'full-book':case 'expand':{
+        const photo=op==='expand'?button.lastElementChild:button.querySelector('img');
+        if(viewer?.showModal)openMedia(photo.src,photo.alt,op==='full-book'?'sheet':undefined);
         else location.href=photo.src;
         return;
       }
-      case 'account':case 'category':case 'style':case 'amount':case 'parts':case 'sheet':
+      case 'account':case 'category':case 'amount':case 'parts':case 'sheet':
         state[op]=i;break;
       default:return;
     }
@@ -177,7 +244,7 @@ export function start(tour){
   });
   book.subscribe(reason=>{
     if(!saved('alert'))state.previewRule=false;
-    if(reason==='reset') {state=fresh();announce('Demo reiniciada');}
+    if(reason==='reset') {state={...fresh(),night:state.night};announce('Demo reiniciada');}
     else announce('Saldo actualizado a '+money(balances(book.entries).total));
     paint();
   });
