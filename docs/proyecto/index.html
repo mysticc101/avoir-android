@@ -14,6 +14,8 @@
 <link rel="icon" href="../assets/marca.svg" type="image/svg+xml"><link rel="preload" href="../assets/beta17/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../sitio.css?v=203"><link rel="stylesheet" href="../demo.css?v=180">
 <link rel="stylesheet" href="../proyecto/proyecto.css?v=180">
+<link rel="stylesheet" href="../plus.css?v=1">
+<script type="module" src="../plus.js?v=1"></script>
 <script type="module" src="../interfaz.js?v=184"></script>
 <script type="module" src="../demo.js?v=184"></script>
 <script type="module" src="../proyecto/reparto.js?v=180"></script>
@@ -31,7 +33,7 @@
 <a class="skip" href="#contenido">Ir al contenido</a>
 <header><div class="bound bar">
 <a class="brand" href="../" aria-label="Avoir, inicio"><img src="../assets/marca.svg" alt="" width="38" height="38">Avoir</a>
-<nav aria-label="Principal"><a href="../">La app</a><a href="#pantallas">Pantallas</a><a href="#desarrollo" aria-current="page">El proyecto</a></nav>
+<nav aria-label="Principal"><a href="../">La app</a><a href="#pantallas">Pantallas</a><a href="#plus">Plus</a><a href="#desarrollo" aria-current="page">El proyecto</a></nav>
 <div class="tools"><button id="theme" aria-label="Activar modo oscuro" hidden><svg><use href="#moon"/></svg></button>
 <a class="demo-link" href="../#demo"><svg aria-hidden="true"><use href="#right"/></svg>Probar<span> Avoir</span></a></div>
 </div></header>
@@ -100,10 +102,32 @@
   </div>
   <div class="example" id="excel" hidden>
     <p class="insight">Verifiqué los totales con 10 500 movimientos de prueba. Al actualizar, tus hojas y notas se conservan.</p>
-    <div class="bound workbook"><button class="sheet" aria-label="Ampliar el panel de Excel"><img src="../assets/beta17/libro.webp" loading="lazy" alt="Excel de Avoir. Balance, presupuesto, patrimonio y gráficos de gastos de diciembre." width="2020" height="940"><span><svg><use href="#ext"/></svg></span></button>
-<div class="book-foot"><b>9 hojas · 14 gráficos</b><span>Vista con datos de ejemplo</span></div>
+    <div class="bound workbook"><div class="book-control" role="group" aria-label="Enfocar una zona del Excel" hidden>
+<button aria-pressed="true">Todo</button><button aria-pressed="false">Mes</button><button aria-pressed="false">Gastos</button><button aria-pressed="false">Año</button>
+</div>
+<button class="sheet" aria-label="Ampliar el panel de Excel"><img src="../assets/beta17/libro.webp" loading="lazy" alt="Excel de Avoir. Balance, presupuesto, patrimonio y gráficos de gastos de diciembre." width="2020" height="940"><span><svg><use href="#ext"/></svg></span></button>
+<div class="book-foot"><b>9 hojas · 14 gráficos</b><span aria-live="polite">Vista con datos de ejemplo</span></div>
 </div>
   </div>
+</section>
+<section id="plus" class="bound plan-tour" aria-labelledby="plans">
+  <h2 id="plans">¿Qué cuenta como una lectura?</h2>
+  <p class="lead">Diseñé el límite por boleta guardada. Si necesitas dos fotos o repites la lectura, sigue siendo una sola boleta.</p>
+  <div class="plan-stage plan-counter" data-counter hidden>
+    <div class="plan-scene">
+      <div class="plan-ticket"><b>Café Luna</b><span>Desayuno <strong>S/ 12</strong></span><span data-dessert hidden>Postre <strong>S/ 6</strong></span><span>Total <strong data-total>S/ 12</strong></span></div>
+      <div class="plan-buttons"><button data-second>Añadir foto</button><button data-save>Guardar ejemplo</button><button data-restart hidden>Repetir ejemplo</button></div>
+    </div>
+    <div class="plan-info">
+      <div aria-live="polite" aria-atomic="true">
+        <h3 data-left>5 de 5 disponibles</h3>
+        <div class="plan-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <p data-feedback>Prueba a añadir otra foto antes de guardar.</p>
+      </div>
+      <p>Gratis incluye cinco lecturas al mes. Plus elimina el límite mensual.</p>
+    </div>
+  </div>
+  <a class="plan-caption" href="../#plus">Explorar la vista previa de Avoir Plus →</a>
 </section>
 <section class="filmstrip bound" id="pantallas" aria-labelledby="real">
   <div class="feature-head"><h2 id="real">Así se ve en Android</h2>

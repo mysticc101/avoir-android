@@ -1,0 +1,79 @@
+/* El libro conserva el encuadre completo para escritorio y se puede recorrer por zonas. */
+.book-control:not([hidden]),.plan-choices {display:flex;align-items:center;justify-content:center;gap:4px}
+.book-control:not([hidden]){background:var(--panel);padding:4px;border-radius:32px;max-width:max-content;margin:0 auto 18px}
+.book-control button{min-height:44px;padding:0 clamp(12px,3vw,26px);border-radius:30px}
+.book-control [aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.sheet img{transform-origin:0 0;transition:transform .45s cubic-bezier(.24,.75,.25,1)}
+#excel .lead {margin-bottom:26px}
+.plan-tour{text-align:center;padding-block:clamp(55px,7vw,110px);scroll-margin-top:48px}
+.plan-tour .lead{margin:18px auto 32px;max-width:52ch;text-wrap:balance}
+.plan-choices{max-width:725px;margin:0 auto 24px;gap:clamp(4px,1.3vw,18px)}
+.plan-choices button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 17px;color:var(--muted);font-weight:560;border-radius:25px}
+.plan-choices button:hover,.plan-choices [aria-pressed=true]{color:var(--accent);background:var(--soft)}
+.plan-stage:not([hidden]){display:grid;grid-template-columns:1.1fr 1fr;text-align:left;gap:clamp(30px,6vw,94px);align-items:center;max-width:1020px;margin:auto}
+.plan-scene{color:#132d28;background:radial-gradient(ellipse at 15% 20%,#f0f7ec,transparent 63%),linear-gradient(147deg,#d8eee9,#addacb);min-height:354px;border-radius:32px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:22px}
+.dark .plan-scene{background:radial-gradient(ellipse at 60% 105%,#21433e,transparent 72%),#1d2425}
+.plan-scene [hidden]{display:none}
+.plan-scene>button,.plan-buttons button{background:#103932;color:white;min-height:46px;font-size:15px;font-weight:590;border-radius:32px;padding:8px 22px}
+.dark .plan-scene>button,.dark .plan-buttons button{color:#fbfcfc;background:#122523;box-shadow:0 0 0 1px #849f98}
+.plan-scene button:hover{transform:translateY(-2px)}
+.plan-slip,.plan-payment,.plan-ticket,.plan-skin{width:min(100%,324px);padding:24px;border-radius:21px;background:#fff;box-shadow:0 16px 34px -15px #0f3b354a;animation:plan-in .3s ease-out both}
+@keyframes plan-in{from{opacity:0;transform:translateY(6px)}}
+.plan-slip span,.plan-slip b,.plan-ticket span{display:flex;align-items:center;gap:8px;line-height:1.85}
+.plan-slip span{font-size:15px;color:#42635c}
+.plan-slip b{font-size:20px;margin:6px auto;font-weight:600}
+.plan-slip strong,.plan-ticket strong{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:640}
+.plan-info h3{font-size:clamp(28px,2.75vw,40px);max-width:16ch}
+.plan-info dl{margin:24px 0 0}
+.plan-info dt{font-weight:680}
+.plan-info dt+dd+dt{color:var(--accent);margin-top:15px}
+.plan-info dd,.plan-info p{margin:4px 0 0;font-size:17px;font-weight:450;color:var(--muted);text-wrap:pretty}
+.plan-caption{display:block;margin:24px auto 0;color:var(--muted);font-size:15px}
+a.plan-caption{color:var(--accent);font-weight:600;width:fit-content;padding:12px}
+.plan-ticket{border-radius:4px;max-width:270px}
+.plan-ticket b{display:block;text-align:center;margin-bottom:10px}
+.plan-ticket span:last-child{border-top:1px dashed #a8c1ba;margin-top:12px;padding-top:10px}
+.plan-buttons,.plan-colors{display:flex;align-items:center;justify-content:center;gap:8px}
+.plan-buttons button[data-second]{background:transparent;color:var(--ink);box-shadow:none;padding-inline:10px}
+.plan-dots{display:flex;gap:6px;margin:24px 0 16px}
+.plan-dots i{background:var(--jade);height:9px;border-radius:10px;flex:1}
+.saved .plan-dots i:last-child{background:var(--line)}
+.plan-counter .plan-info>p{margin-top:12px}
+.plan-payment{text-align:center}
+.plan-payment b{display:block;font-size:34px;margin:6px 0;color:#005c48}
+.plan-payment meter{display:block;accent-color:#005c48;margin-top:10px;width:100%;height:22px}
+.plan-skin{display:grid;grid-template-columns:1fr auto;align-items:center}
+.plan-skin b{font-size:28px;letter-spacing:-.07em}
+.plan-skin span{color:var(--color)}
+.plan-skin svg{grid-column:1/-1;width:100%;height:68px;stroke:var(--color);margin-top:18px}
+.plan-colors button{width:44px;height:44px;display:grid;place-items:center;border-radius:50%}
+.plan-colors button:after{content:"";background:var(--color);width:30px;height:30px;border:2px solid #fff;border-radius:50%}
+.plan-colors [aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+@media(max-width:1040px){header nav{gap:16px}}
+@media(max-width:780px){
+ .plan-stage:not([hidden]){grid-template-columns:1fr;gap:22px;max-width:480px}
+ .plan-choices{gap:2px;margin-bottom:12px}
+ .plan-choices button{flex:1;min-width:0;padding:9px 0;border-radius:15px;flex-direction:column;font-size:clamp(13px,3.8vw,16px);gap:4px}
+ .plan-tour .lead{margin-bottom:20px}
+ .plan-scene{min-height:282px;padding:16px;border-radius:24px;gap:14px}
+ .plan-info h3{text-align:center;max-width:100%;font-size:26px}
+ .plan-info dl{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:10px 14px;margin:18px 0 0}
+ .plan-info dt+dd+dt,.plan-info dd{margin:0}
+ .plan-info dd,.plan-info p{font-size:16px}
+ .plan-counter .plan-info{text-align:center}
+ .plan-slip,.plan-payment,.plan-ticket,.plan-skin{padding:16px}
+ .plan-slip b{font-size:17px}
+ .plan-buttons button,.plan-scene>button{font-size:14px;padding:8px 14px}
+ .plan-colors{gap:5px}
+ .book-foot{justify-content:center;justify-items:center;text-align:center}
+}
+@media(max-width:355px){.book-control button{padding:0 10px}.plan-buttons button{padding:6px 9px}.plan-scene{padding:13px}}
+
+.plans-link{display:inline-flex;align-items:center;min-height:40px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.book-control:not([hidden])+.sheet span{display:none}
+.book-control .book-open{padding:0;width:44px;min-width:44px;color:var(--accent)}
+@media(max-width:405px){.book-control button:not(.book-open){padding-inline:clamp(7px,2.3vw,12px);font-size:15px}}
+@media(max-width:350px){.book-control:not([hidden]){gap:0}}
+.dark .plan-slip,.dark .plan-payment{color:#f7fbf9;background:#202827;box-shadow:inset 0 0 0 1px #394644,0 12px 26px #10181652}
+.dark .plan-slip span{color:#bccac6}
+.dark .plan-payment b{color:#f7fbf9}

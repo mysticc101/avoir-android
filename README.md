@@ -2,7 +2,7 @@
 
 <img src="docs/assets/estreno.svg" alt="" width="34" height="34" align="middle"> **Próximamente en Google Play**
 
-Creé Avoir para organizar mis pagos, entender en qué gasto y saber cuánto puedo gastar hoy sin quedarme corto a fin de mes. Funciona sin conexión, sin anuncios y sin cuenta obligatoria.
+Creé Avoir para organizar mis pagos, entender en qué gasto y saber cuánto puedo gastar hoy sin quedarme corto a fin de mes. Puedes registrar movimientos sin conexión y sin crear una cuenta.
 
 **[Probar Avoir en el navegador](https://mysticc101.github.io/avoir-android/#demo)** · [Cómo construí la app](https://mysticc101.github.io/avoir-android/proyecto/) · [Vídeo de 16 segundos](https://mysticc101.github.io/avoir-android/assets/beta17/recorrido.mp4)
 
@@ -35,6 +35,31 @@ Si te dan dinero para comprar algo por encargo, puedes separar ese importe de tu
 Diseñé un libro con nueve hojas visibles y catorce gráficos. Para verificar que los números cuadraban, contrasté los totales con un cálculo independiente sobre **10 500 movimientos de prueba**. También comprobé que al actualizar el libro se conservaran una hoja y una anotación añadidas por el usuario.
 
 [![Ampliar el panel de Excel con presupuesto, gastos y patrimonio](docs/assets/beta17/libro.webp)](https://mysticc101.github.io/avoir-android/proyecto/#excel)
+
+## Gratis y Avoir Plus
+
+La gestión diaria de cuentas, movimientos, cuotas y presupuestos seguirá siendo gratis. Para explicar Plus preparé [cinco ejemplos interactivos](https://mysticc101.github.io/avoir-android/#plus). La suscripción aún no está a la venta.
+
+| Función | Gratis | Plus |
+| --- | --- | --- |
+| Excel | Primer libro completo | Actualizaciones automáticas en el mismo archivo |
+| Avisos bancarios | 15 al mes y 3 reglas activas | Sin límite de avisos ni reglas |
+| Boletas | 5 al mes | Sin límite mensual |
+| Comparar formas de pago | 1 comparación al mes | Sin límite mensual |
+| Apariencia | Jade, modo claro y oscuro | 5 estilos con sus iconos y los 11 widgets |
+
+[Explorar el Excel por secciones](https://mysticc101.github.io/avoir-android/#excel) · [Probar cómo cuento una boleta de dos fotos](https://mysticc101.github.io/avoir-android/proyecto/#plus)
+
+<details>
+<summary>Ver los ejemplos de Excel, avisos y pagos en Android</summary>
+
+<p align="center">
+  <img src="docs/assets/plus/excel.png" width="30%" alt="Excel ampliado por categorías de gasto">
+  <img src="docs/assets/plus/avisos.png" width="30%" alt="Un aviso de Café Luna clasificado en Alimentación">
+  <img src="docs/assets/plus/pagos.png" width="30%" alt="Saldo después de la primera cuota de una compra">
+</p>
+
+</details>
 
 ## Cómo construí la app
 

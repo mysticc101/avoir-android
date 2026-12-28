@@ -14,6 +14,8 @@
 <link rel="icon" href="assets/marca.svg" type="image/svg+xml"><link rel="preload" href="assets/beta17/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="sitio.css?v=204"><link rel="stylesheet" href="demo.css?v=180">
 <link rel="stylesheet" href="proyecto/proyecto.css?v=180">
+<link rel="stylesheet" href="plus.css?v=1">
+<script type="module" src="plus.js?v=1"></script>
 <script type="module" src="interfaz.js?v=184"></script>
 <script type="module" src="demo.js?v=184"></script>
 <script type="module" src="proyecto/reparto.js?v=180"></script>
@@ -31,7 +33,7 @@
 <a class="skip" href="#contenido">Ir al contenido</a>
 <header><div class="bound bar">
 <a class="brand" href="./" aria-label="Avoir, inicio"><img src="assets/marca.svg" alt="" width="38" height="38">Avoir</a>
-<nav aria-label="Principal"><a href="#recorrido">La app</a><a href="#excel">Mi Excel</a><a href="proyecto/">El proyecto <svg><use href="#ext"/></svg></a></nav>
+<nav aria-label="Principal"><a href="#recorrido">La app</a><a href="#excel">Mi Excel</a><a href="#plus">Plus</a><a href="proyecto/">El proyecto <svg><use href="#ext"/></svg></a></nav>
 <div class="tools"><button id="theme" aria-label="Activar modo oscuro" hidden><svg><use href="#moon"/></svg></button>
 <a class="demo-link" href="#demo"><svg aria-hidden="true"><use href="#right"/></svg>Probar<span> Avoir</span></a></div>
 </div></header>
@@ -44,7 +46,7 @@
 <p>Avoir reúne tus cuentas, gastos y cuotas en un solo lugar. Con tu presupuesto mensual, calcula cuánto te queda por día.</p>
 <ul class="facts">
 <li><svg viewBox="0 0 24 24"><path d="M3 17a9 9 0 0 1 18 0H3ZM7 9 5 5m12 4 2-4"/><circle cx="8" cy="13" r=".6"/><circle cx="16" cy="13" r=".6"/></svg>Android 8+</li>
-<li><svg viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1"/></svg>Demo gratis</li>
+<li><svg viewBox="0 0 24 24"><path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9-9-9Z"/><circle cx="8" cy="8" r="1"/></svg><a class="plans-link" href="#plus">Gratis y Plus</a></li>
 <li><svg viewBox="0 0 24 24"><path d="M4 6l8-3 8 3v6c0 4-3 7-8 9-5-2-8-5-8-9V6Zm5 6 2 2 4-4"/></svg>Cuenta opcional</li>
 </ul>
 <a class="watch" href="assets/beta17/recorrido.mp4"><svg><use href="#play"/></svg>Ver Avoir en acción <span>0:16</span></a>
@@ -70,10 +72,26 @@
 <a href="assets/beta17/movimiento.webp" id="extra">Ver otra compra en Android <svg><use href="#right"/></svg></a></div></div>
 </section>
 <section id="excel" class="show-up"><div class="bound"><h2>Tu mes en Excel</h2>
-<p class="lead">Compara gastos y presupuesto sin perder tus hojas ni tus apuntes.</p>
+<p class="lead">Tu primer Excel es gratis. Con Plus, actualiza el mismo archivo y conserva tus hojas y apuntes.</p>
+<div class="book-control" role="group" aria-label="Enfocar una zona del Excel" hidden>
+<button aria-pressed="true">Todo</button><button aria-pressed="false">Mes</button><button aria-pressed="false">Gastos</button><button aria-pressed="false">Año</button>
+</div>
 <button class="sheet" aria-label="Ampliar el panel de Excel"><img src="assets/beta17/libro.webp" loading="lazy" alt="Excel de Avoir. Balance, presupuesto, patrimonio y gráficos de gastos de diciembre." width="2020" height="940"><span><svg><use href="#ext"/></svg></span></button>
-<div class="book-foot"><b>9 hojas · 14 gráficos</b><span>Vista con datos de ejemplo</span></div>
+<div class="book-foot"><b>9 hojas · 14 gráficos</b><span aria-live="polite">Vista con datos de ejemplo</span></div>
 </div></section>
+<section id="plus" class="bound plan-tour" aria-labelledby="plans">
+  <h2 id="plans">¿Qué cambia con Plus?</h2>
+  <p class="lead">Registrar movimientos, organizar cuentas y crear presupuestos seguirá siendo gratis.</p>
+  <div data-tour hidden>
+    <div class="plan-choices" role="group" aria-label="Explorar funciones de Avoir"></div>
+    <div class="plan-stage">
+      <div class="plan-scene"></div>
+      <div class="plan-info" aria-live="polite" aria-atomic="true"></div>
+    </div>
+  </div>
+  <noscript>Plus incluirá actualizaciones de Excel, más estilos y avisos, lecturas y comparaciones sin límite mensual.</noscript>
+  <p class="plan-caption">Vista previa con datos de ejemplo. Plus todavía no está a la venta.</p>
+</section>
 <section class="bill-zone" id="boleta" aria-labelledby="dinner">
   <div class="bound"><h2 id="dinner">¿Cuánto te costó la cena?</h2>
   <p class="lead" id="hint">Pagaste por dos. Toca cada producto para repartir la boleta.</p></div>
