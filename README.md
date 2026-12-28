@@ -8,7 +8,7 @@ Creé Avoir para organizar mis pagos, entender en qué gasto y saber cuánto pue
 
 [![Avoir. Cuentas, gastos y presupuesto diario en Android.](docs/assets/beta17/portada.jpg)](https://mysticc101.github.io/avoir-android/)
 
-Aquí comparto la web y el código de la demostración. El código de Android se mantiene privado.
+Aquí comparto la demo web y una [muestra de Kotlin con pruebas automatizadas](kotlin/cuotas). El proyecto Android completo se mantiene privado.
 
 ## Tu día a día
 

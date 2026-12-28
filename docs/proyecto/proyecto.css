@@ -141,6 +141,9 @@ small{display:block;font-size:15px;font-weight:450;color:var(--muted)}
 .demos button:hover{background:var(--soft)}
 .demos button[aria-pressed=true]{background:var(--btn);color:var(--on)}
 .example .insight{line-height:1.5;color:var(--muted);margin:24px auto 32px;font-size:17px;max-width:calc(100% - 38px);width:66ch;text-wrap:balance;font-weight:445}
+.sample-link{display:inline-flex;align-items:center;gap:5px;min-height:44px;color:var(--accent);font-size:16px;font-weight:600}
+.sample-link svg{width:16px;height:16px;flex-shrink:0}
+.sample-link:hover,.sample-link:focus-visible{text-decoration:underline;text-underline-offset:3px}
 .example .bank-step,.credit-lab,.workbook{max-width:1080px;text-align:left;margin-block:3.4vw 5vw}
 .example .bank-step{padding-block:25px}
 .credit-lab{display:grid;grid-template-columns:minmax(215px,.82fr) minmax(410px,1.18fr);gap:9%;align-items:center}

@@ -1,0 +1,21 @@
+name: Cuotas en Kotlin
+on:
+  push:
+    paths: ['kotlin/cuotas/**', '.github/workflows/cuotas.yml']
+  pull_request:
+    paths: ['kotlin/cuotas/**', '.github/workflows/cuotas.yml']
+permissions:
+  contents: read
+jobs:
+  pruebas:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Comprobar importes y vencimientos
+        working-directory: kotlin/cuotas
+        run: |
+          kotlinc Cuotas.kt CuotasTest.kt -include-runtime -d "$RUNNER_TEMP/cuotas.jar"
+          java -jar "$RUNNER_TEMP/cuotas.jar"
