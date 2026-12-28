@@ -1,7 +1,7 @@
 import { $, $$, reduce, viewer, openMedia } from './interfaz.js?v=184';
 import { icon } from './simbolos.js';
 const stories = {
-  compra: ['Registra una compra','Elige la cuenta, la categoría y, si pagas a crédito, el número de cuotas.','Nuevo movimiento con el teclado y la opción de cuotas'],
+  compra: ['Registra una compra','Elige cuenta y categoría. Puedes adjuntar una foto y, si pagas a crédito, indicar las cuotas.','Nuevo movimiento con el teclado y la opción de cuotas'],
   historial: ['Encuentra un pago','Busca por nombre o filtra gastos, ingresos y transferencias.','Movimientos y filtros en Android'],
   inicio: ['Tu saldo a la vista','Elige qué cuentas sumar y mantén el crédito aparte.','Inicio con el presupuesto diario'],
   banco: ['Un pago, un gasto','Si ya anotaste la compra, vincula el aviso del banco para evitar duplicados.','Bandeja de avisos bancarios'],

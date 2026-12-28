@@ -45,6 +45,7 @@ La gestión diaria de cuentas, movimientos, cuotas y presupuestos seguirá siend
 | Excel | Demo interactiva de las nueve hojas | Creación y actualización del archivo con el plan de pago |
 | Avisos bancarios | 15 al mes y 3 reglas activas | Sin límite de avisos ni reglas |
 | Boletas | 5 al mes | Sin límite mensual |
+| Fotos de movimientos | Guardado local y acceso desde Garantía | Respaldo opcional con el plan de pago, aún sin activar |
 | Comparar formas de pago | 1 comparación al mes | Sin límite mensual |
 | Apariencia | Jade, modo claro y oscuro | 5 estilos con sus iconos y los 11 widgets |
 
@@ -66,7 +67,7 @@ La gestión diaria de cuentas, movimientos, cuotas y presupuestos seguirá siend
 Desarrollé Avoir en **Kotlin y Java** con vistas nativas y Jetpack Compose. Los movimientos se guardan en Room y la sincronización con Firebase es opcional.
 
 - **Avisos repetidos.** Probé dos situaciones distintas. Un aviso repetido debe contar una sola vez y cinco pagos distintos del mismo importe deben conservarse por separado.
-- **Boletas.** Integré CameraX y ML Kit para reconocer productos en el teléfono. [Reparte una compra](https://mysticc101.github.io/avoir-android/proyecto/#reparto) y comprueba cuánto sale de la cuenta, cuánto te corresponde y cuánto queda por recuperar.
+- **Boletas.** Integré CameraX y ML Kit para reconocer productos en el teléfono. Si guardas la foto, la comprimo y cifro en el dispositivo. [Reparte una compra](https://mysticc101.github.io/avoir-android/proyecto/#reparto) y comprueba cuánto sale de la cuenta, cuánto te corresponde y cuánto queda por recuperar.
 - **Metas de ahorro.** Puedo [simular el plazo](docs/assets/libro/meta.png), registrar un aporte o [transferir dinero entre cuentas](docs/assets/libro/aporte.png). Guardé la transferencia y el avance de la meta en una sola operación para evitar que se duplique el gasto.
 - **Pagos desde Planes.** Guardé el pago y el movimiento en una misma transacción de Room. Si el gasto coincide con uno que ya registraste, puedes cerrar el recordatorio sin volver a descontarlo. [Próximos pagos](docs/assets/libro/pagos.png) · [Elegir cuenta](docs/assets/beta20/pagar.png)
 - **Análisis personalizable.** Puedes [mover los gráficos](docs/assets/beta20/orden.png) y ver [cómo se distribuye el gasto por día](docs/assets/beta20/semana.png). El orden se guarda por perfil.
