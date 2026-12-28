@@ -77,7 +77,9 @@ Las capturas, el vídeo y la demostración usan datos de ejemplo.
 
 ## Cómo probar la demostración
 
-En la web reproduje los cálculos en JavaScript sin dependencias. Con Node.js 20 o posterior, ejecuta `node --test` desde la raíz del repositorio.
+**Kotlin.** [Cálculo de cuotas](kotlin/cuotas/Cuotas.kt) · [Pruebas de importes y vencimientos](kotlin/cuotas/CuotasTest.kt) · [Ejecutar en tu equipo](kotlin/cuotas#ejecutar-las-pruebas)
+
+**Web.** Reproduje los cálculos en JavaScript sin dependencias. Con Node.js 20 o posterior, ejecuta `node --test` desde la raíz del repositorio.
 
 - [Boletas, proyección y diario de la demo](docs/ensayo.js) · [Pruebas](test/ensayo.test.js)
 - [Saldos y presupuesto](docs/saldo.js) · [Pruebas](test/saldo.test.js)
