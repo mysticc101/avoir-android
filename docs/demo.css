@@ -174,8 +174,13 @@
 .device{scroll-margin-top:96px}
 .plan .parasol{height:65%;top:5%;background-position:94% 42.5%}
 .under{flex-wrap:wrap;row-gap:0}
-.under [data-try]{border:1px solid var(--line);box-shadow:var(--shade);background:var(--panel);padding:0 16px;border-radius:28px}
-.under:has([data-try]:not([hidden])) span{display:none}
 .side::before{width:24em}
 .side.left:has(.preview)::before{width:24em}
 @media(max-width:760px){.device{scroll-margin-top:84px}}
+.plastic{width:100%;aspect-ratio:1.59;border-radius:8% / 13%;padding:8%;display:flex;flex-direction:column;color:#fff;position:relative;overflow:hidden;box-shadow:0 18px 26px -13px #00443860,inset 0 0 0 1px #ffffff20;background:linear-gradient(126deg,#08695a 0%,#005045 62%,#003732)}
+.card-top{display:flex;align-items:center;justify-content:space-between;font-size:clamp(22px,2vw,30px);letter-spacing:-.055em;font-weight:680;line-height:1;margin-bottom:auto}
+.card-top svg{width:24px;height:24px}
+.plastic>span{color:#e0fff4;font-size:15px;font-weight:480}
+.plastic b{font-size:clamp(23px,2.28vw,34px);line-height:1.32;font-weight:580;letter-spacing:-.05em}
+.under [hidden]{display:none}
+.under{min-height:44px}

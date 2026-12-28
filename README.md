@@ -14,7 +14,7 @@ Aquí comparto la web y el código de la demostración. El código de Android se
 
 Si te dan dinero para comprar algo por encargo, puedes separar ese importe de tus ingresos personales. También puedes seguir préstamos, guardar garantías y comprobar las cifras del mes en PDF, Excel o CSV.
 
-[Registra un gasto de ejemplo](https://mysticc101.github.io/avoir-android/proyecto/#registro) y mira cómo cambia el presupuesto diario. Si transfieres dinero entre tus cuentas, cambia el saldo de cada una y se conserva el total.
+[Compara una compra y un retiro](https://mysticc101.github.io/avoir-android/proyecto/#registro) y mira cómo cambia el presupuesto diario. Si transfieres dinero entre tus cuentas, cambia el saldo de cada una y se conserva el total.
 
 | ¿Cuánto queda para hoy? | ¿En qué gasté? | ¿Cuánto salió de cada cuenta? |
 |:---:|:---:|:---:|
@@ -22,7 +22,7 @@ Si te dan dinero para comprar algo por encargo, puedes separar ese importe de tu
 
 ## Tarjetas, cuotas y avisos del banco
 
-**[Pruébalo con una compra de S/ 900](https://mysticc101.github.io/avoir-android/proyecto/#cuotas)**. En tres cuotas sin intereses pagarías S/ 300 al mes. En seis, S/ 150. Separé la deuda del dinero disponible para que el pago de la tarjeta desde otra cuenta no duplique el gasto.
+**[Prueba con S/ 1,000 en tres cuotas](https://mysticc101.github.io/avoir-android/proyecto/#cuotas)**. La primera queda en S/ 333.34 y las otras dos en S/ 333.33. Separé la deuda del dinero disponible para que el pago de la tarjeta desde otra cuenta no duplique el gasto.
 
 **[¿Ya registré ese pago?](https://mysticc101.github.io/avoir-android/proyecto/#aviso)** Con permiso del usuario, Avoir propone movimientos a partir de los avisos que Android entrega de las fuentes elegidas. Puedes revisar cada propuesta y vincularla con una compra anterior.
 
@@ -34,11 +34,11 @@ Si te dan dinero para comprar algo por encargo, puedes separar ese importe de tu
 
 Diseñé un libro con nueve hojas visibles y catorce gráficos. Para verificar que los números cuadraban, contrasté los totales con un cálculo independiente sobre **10 500 movimientos de prueba**. También comprobé que al actualizar el libro se conservaran una hoja y una anotación añadidas por el usuario.
 
-[![Ampliar el panel de Excel con presupuesto, gastos y patrimonio](docs/assets/beta17/libro.webp)](https://mysticc101.github.io/avoir-android/proyecto/#excel)
+[![Ampliar el panel de Excel con presupuesto, gastos y patrimonio](docs/assets/beta17/libro.webp)](https://mysticc101.github.io/avoir-android/#excel)
 
 ## Gratis y Avoir Plus
 
-La gestión diaria de cuentas, movimientos, cuotas y presupuestos seguirá siendo gratis. Para explicar Plus preparé [cinco ejemplos interactivos](https://mysticc101.github.io/avoir-android/#plus). La suscripción aún no está a la venta.
+La gestión diaria de cuentas, movimientos, cuotas y presupuestos seguirá siendo gratis. En la [demo de Plus](https://mysticc101.github.io/avoir-android/#plus) puedes corregir una boleta, registrar un aviso y seguir esos gastos en Inicio y en el diario de Excel. También puedes comparar pagos durante 90 días y probar los cinco estilos. La suscripción aún no está a la venta.
 
 | Función | Gratis | Plus |
 | --- | --- | --- |
@@ -48,7 +48,7 @@ La gestión diaria de cuentas, movimientos, cuotas y presupuestos seguirá siend
 | Comparar formas de pago | 1 comparación al mes | Sin límite mensual |
 | Apariencia | Jade, modo claro y oscuro | 5 estilos con sus iconos y los 11 widgets |
 
-[Explorar el Excel por secciones](https://mysticc101.github.io/avoir-android/#excel) · [Probar cómo cuento una boleta de dos fotos](https://mysticc101.github.io/avoir-android/proyecto/#plus)
+[Actualizar el ejemplo sin perder la nota](https://mysticc101.github.io/avoir-android/proyecto/#excel) · [Probar cómo cuento una boleta de dos fotos](https://mysticc101.github.io/avoir-android/proyecto/#plus)
 
 <details>
 <summary>Ver los ejemplos de Excel, avisos y pagos en Android</summary>
@@ -56,7 +56,7 @@ La gestión diaria de cuentas, movimientos, cuotas y presupuestos seguirá siend
 <p align="center">
   <img src="docs/assets/plus/excel.png" width="30%" alt="Excel ampliado por categorías de gasto">
   <img src="docs/assets/plus/avisos.png" width="30%" alt="Un aviso de Café Luna clasificado en Alimentación">
-  <img src="docs/assets/plus/pagos.png" width="30%" alt="Saldo después de la primera cuota de una compra">
+  <img src="docs/assets/plus/pagos.png" width="30%" alt="Saldo después de la segunda cuota de una compra">
 </p>
 
 </details>
@@ -77,6 +77,7 @@ Las capturas, el vídeo y la demostración usan datos de ejemplo.
 
 En la web reproduje los cálculos en JavaScript sin dependencias. Con Node.js 20 o posterior, ejecuta `node --test` desde la raíz del repositorio.
 
+- [Boletas, proyección y diario de la demo](docs/ensayo.js) · [Pruebas](test/ensayo.test.js)
 - [Saldos y presupuesto](docs/saldo.js) · [Pruebas](test/saldo.test.js)
 - [Cuotas y proyección de ahorro](docs/proyecciones.js) · [Pruebas](test/proyecciones.test.js)
 - [Reparto y avisos](docs/proyecto/calculo.js) · [Pruebas](test/reparto.test.js) de las 81 combinaciones de porciones, los céntimos impares y los cambios de decisión.

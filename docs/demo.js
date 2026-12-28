@@ -1,3 +1,4 @@
+import {exampleBook} from './ensayo.js';
 import { mesesDeAhorro } from './proyecciones.js';
 import { accounts, types, categories, initialEntries, balances, parseAmount, monthBudget } from './saldo.js';
 import { icon } from './simbolos.js';
@@ -16,10 +17,10 @@ const escapeText = value => {
 
 function start(root) {
   const find = selector => root.querySelector(selector);
-  const project = root.hasAttribute('data-project');
-  const firstPage = project ? 'Nuevo movimiento' : 'Inicio';
+  const firstPage = 'Inicio';
   const empty = () => ({type:'Gasto',raw:'14.50', account:0, category:'Café', note:'', replace:true});
-  let draft = empty(), additions = [], page = firstPage, filter = 'Todos', hidden = false;
+  const additions = exampleBook.entries;
+  let draft = empty(), page = firstPage, filter = 'Todos', hidden = false;
   let book = balances(), activeAccount = 0, selected = 'Mercado', contribution = 425;
   const show = cents => hidden ? '••••' : money(cents);
   root.innerHTML = `
@@ -28,7 +29,7 @@ function start(root) {
       <div class="device"><div class="app-shell"><div class="glass"></div></div></div>
       <div class="side left"></div><div class="side right"></div>
     </div>
-    <div class="under"><button data-try>${icon('Ingreso')} Probar un movimiento</button><span>Datos de ejemplo</span><button data-do="reset">${icon('Reiniciar')}Reiniciar</button></div>
+    <div class="under"><span>Datos de ejemplo</span><button data-do="reset">${icon('Reiniciar')}Reiniciar</button></div>
     <span class="sr" role="status"></span>`;
   const glass = find('.glass');
   const announce = msg => {find('[role=status]').textContent = msg};
@@ -195,7 +196,8 @@ function start(root) {
   }
   function render({focus,transition=false}={}) {
     root.dataset.page=page;
-    find('[data-try]').hidden=editing();
+    find('.under span').textContent=editing()||additions.length ? 'Datos de ejemplo' : 'Toca + para registrar un movimiento';
+    find('.under [data-do="reset"]').hidden=additions.length===0 || editing();
     const screen = {'Inicio':home,'Movimientos':history,'Análisis':analysis,'Planes':plans,'Nuevo movimiento':editor};
     glass.innerHTML = '<div class="view">'+screen[page]()+'</div>'+(editing()?'':nav());
     callouts();
@@ -225,8 +227,7 @@ function start(root) {
   }
   function record(keyboard) {
     if (find('.record').disabled) return;
-    additions.push({...draft,cents:parseAmount(draft.raw),note:draft.note.trim()});
-    book=balances(additions);
+    exampleBook.record({...draft,cents:parseAmount(draft.raw),note:draft.note.trim()});
     activeAccount=draft.account;
     if(draft.type==='Gasto') selected=draft.category;
     go('Inicio',keyboard);
@@ -274,19 +275,21 @@ function start(root) {
       case 'cycle': activeAccount=1-activeAccount;break;
       case 'privacy': hidden=!hidden;break;
       case 'undo':
-        additions.pop();book=balances(additions);announce('Último movimiento deshecho');
+        exampleBook.undo();announce('Último movimiento deshecho');
         return render({transition:true,focus:keyboard?'.recent':null});
       case 'reset':
-        book=balances(); additions=[]; activeAccount=0; hidden=false; previous='Inicio'; page=firstPage;
-        draft=empty();filter='Todos';selected='Mercado';contribution=425;announce('Demo reiniciada');break;
+        previous='Inicio'; exampleBook.reset();announce('Demo reiniciada');return;
     }
     render({focus});
   });
 
-  const trigger = find('[data-try]');
-  trigger?.addEventListener('click',event=>{
-    go('Nuevo movimiento',event.detail===0);
-    root.querySelector('.device').scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+  exampleBook.subscribe(reason=>{
+    book=balances(additions);
+    if (reason==='reset') {
+      activeAccount=0; hidden=false; page=firstPage; draft=empty(); filter='Todos';selected='Mercado';contribution=425;
+    }
+    // Una actualización de Plus nunca descarta el borrador del teclado.
+    if (!editing() || reason==='reset') render();
   });
   render({transition:true});
 }

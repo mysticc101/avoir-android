@@ -25,13 +25,6 @@
 .account:after,.breakdown:before{content:"";position:absolute;top:50%;width:clamp(28px,6vw,105px);border-top:1px dashed var(--jade);opacity:.62;z-index:-1}
 .account:after{left:100%}
 .breakdown:before{right:100%}
-.plastic{width:100%;aspect-ratio:1.59;border-radius:8% / 13%;padding:8%;display:flex;flex-direction:column;color:#fff;position:relative;overflow:hidden;box-shadow:0 18px 26px -13px #00443860,inset 0 0 0 1px #ffffff20;background:linear-gradient(126deg,#08695a 0%,#005045 62%,#003732)}
-.plastic:before,.plastic:after{content:"";position:absolute;inset:-70% -60% -120% 53%;border-radius:50%;border:1px solid #c3fff948;background:linear-gradient(115deg,#c7ffe32a,transparent 44%);transform:rotate(27deg)}
-.plastic:after{inset:-140% -85% -53% 59%}
-.card-top{font-size:clamp(22px,2vw,30px);letter-spacing:-.055em;font-weight:680;line-height:1;margin-bottom:auto}
-.card-top svg{width:24px;height:24px}
-.plastic>span{color:#e0fff4;font-size:15px;font-weight:480}
-.plastic b{font-size:clamp(23px,2.28vw,34px);line-height:1.32;font-weight:580;letter-spacing:-.05em}
 .breakdown{display:flex;align-items:center;flex-direction:column}
 .share-ring{display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative;width:min(100%,216px);aspect-ratio:1}
 .share-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);stroke-width:9px;stroke-linecap:butt;color:#b2dad0}
@@ -42,7 +35,6 @@
 .recover{margin-top:22px;gap:12px;flex-wrap:wrap;justify-content:center}
 .recover b{font-size:19px}
 .next-step{margin:38px auto 0;justify-content:center;gap:10px;min-height:44px;width:max-content;color:var(--accent);font-weight:600}
-.next-step svg{transform:rotate(90deg)}
 #aviso,#desarrollo{scroll-margin-top:84px}
 .bank-step,.work{max-width:1090px;padding-block:clamp(80px,8vw,122px)}
 .bank-step{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10%}
@@ -156,8 +148,6 @@ small{display:block;font-size:15px;font-weight:450;color:var(--muted)}
 .example .insight{line-height:1.5;color:var(--muted);margin:24px auto 32px;font-size:17px;max-width:calc(100% - 38px);width:66ch;text-wrap:balance;font-weight:445}
 .example .bank-step,.credit-lab,.workbook{max-width:1080px;text-align:left;margin-block:3.4vw 5vw}
 .example .bank-step{padding-block:25px}
-.explain .next-step{margin:22px 0 0}
-.next-step svg{transform:none}
 .credit-lab{display:grid;grid-template-columns:minmax(215px,.82fr) minmax(410px,1.18fr);gap:9%;align-items:center}
 .credit-lab .plastic{background:linear-gradient(125deg,#364879,#142650 72%,#14213c);box-shadow:0 22px 27px -14px #0320404a}
 .credit-lab .decisions{margin:0;background:var(--panel);padding:6px}
@@ -169,10 +159,6 @@ small{display:block;font-size:15px;font-weight:450;color:var(--muted)}
 .bars i{display:block;height:var(--bar);min-height:2px;width:78%;max-width:28px;background:var(--jade);border-radius:5px;transform-origin:bottom;animation:grow .46s calc(var(--order)*25ms) backwards}
 @keyframes grow{from{transform:scaleY(.02)}}
 .filmstrip{padding-block:64px;border-top:1px solid var(--line);scroll-margin-top:72px}
-.stills{display:flex;gap:clamp(18px,2.6vw,38px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-color:var(--jade) transparent;scrollbar-width:thin;padding:12px 2px 22px;margin:37px 0 25px}
-.stills button{flex:none;width:calc((100% - 3 * clamp(18px,2.6vw,38px)) / 4);min-width:220px;scroll-snap-align:start;cursor:zoom-in;font-weight:590}
-.stills button:hover{transform:translateY(-5px)}
-.stills img{width:100%;border-radius:12% / 6%;box-shadow:0 0 0 1px var(--line);margin-bottom:17px}
 .filmstrip .links{color:var(--muted);font-size:16px}
 .filmstrip .links a{color:var(--accent);font-weight:600}
 @media(max-width:850px){
@@ -186,11 +172,7 @@ small{display:block;font-size:15px;font-weight:450;color:var(--muted)}
  .demos button{flex:1;padding:9px 0;gap:6px;font-size:clamp(12px,3.55vw,15px);border-radius:19px;flex-direction:column}
  .example .insight{font-size:16px;margin:20px auto 23px}
  .example .bank-step{padding:0;gap:25px;text-align:center}
- .explain .next-step{margin:10px auto 0}
  .simulator{text-align:left}
- .filmstrip .feature-head{flex-direction:column;gap:20px;text-align:center}
- .stills button{width:68vw;max-width:285px}
- .stills{margin-top:17px}
  .bars{gap:3px;font-size:clamp(11px,2.9vw,14px)}
  .credit-lab .decisions button{font-size:clamp(13px,3.2vw,15px)}
  .payment{margin-top:24px}
@@ -204,3 +186,47 @@ small{display:block;font-size:15px;font-weight:450;color:var(--muted)}
 #desarrollo.workshop{padding-top:105px}
 .workshop #excel{background:none;padding:0}
 @media(max-width:760px){#desarrollo.workshop{padding-top:94px}.bars>div{grid-template-rows:90px auto}}
+/* Un ejemplo a la vez y tres vistas complementarias de Android. */
+.workshop .explain h2{font-size:clamp(32px,3.1vw,48px);line-height:1.08;letter-spacing:-.05em}
+.workshop .bank-step{gap:clamp(24px,6vw,86px);grid-template-columns:1fr minmax(390px,1fr);max-width:1000px}
+.workshop .balance-case .decisions{margin:0}
+.account-flow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-block:24px;border-bottom:1px solid var(--line)}
+.account-flow div{display:grid;color:var(--muted);gap:3px}
+.account-flow span[aria-hidden]{font-size:24px;color:var(--accent)}
+.account-flow b{font-size:clamp(18px,2vw,24px);color:var(--ink);font-weight:600;letter-spacing:-.04em}
+.account-flow div:last-child b{color:var(--accent)}
+.account-flow div:last-child{text-align:right}
+.balance-case .result{display:flex;justify-content:space-between;margin-top:18px}
+.balance-case .result>div:last-child{align-items:end}
+.balance-case .result b{font-size:clamp(20px,2vw,28px)}
+.schedule{color:var(--muted);font-variant-numeric:tabular-nums;text-align:center;margin-top:18px}
+.ledger-title,.ledger-rows>div:not([hidden]),.ledger label{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ledger-title{font-size:22px;font-weight:650}
+.ledger-title small{font-size:14px;font-weight:480;color:var(--muted)}
+.ledger-rows{margin-block:12px 16px;font-variant-numeric:tabular-nums}
+.ledger-rows>div{border-bottom:1px solid var(--line);padding:7px 0}
+.ledger-rows>div:last-child{color:var(--accent);border:0;font-weight:650}
+.ledger label{color:var(--muted);font-size:15px}
+.ledger input{color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;min-height:46px;flex:1;min-width:0;padding:6px 10px;font:inherit;font-size:16px}
+.ledger button{display:block;margin:18px auto 0;padding:0 22px;min-height:48px;background:var(--btn);color:var(--on);border-radius:30px;font-weight:610}
+.filmstrip h2{text-align:center}
+.stills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px;margin:42px auto 32px;gap:clamp(10px,5vw,60px)}
+.stills button{align-self:start;min-width:0;cursor:zoom-in;line-height:1.3;font-weight:560}
+.stills img{width:100%;border-radius:12% / 6%;box-shadow:0 0 0 1px var(--line);margin-bottom:16px}
+.stills button:hover{transform:translateY(-4px)}
+.filmstrip .links{justify-content:center;align-items:center}
+#desarrollo+#plus{border-top:1px solid var(--line)}
+@media(max-width:850px){
+ .workshop .bank-step{grid-template-columns:1fr;max-width:510px;text-align:center}
+ .workshop .explain p{font-size:16px;margin-top:12px}
+ .workshop .simulator{text-align:left;padding:18px}
+ .workshop .decisions button{white-space:normal;font-size:14px;padding:4px}
+ .workshop .explain h2{font-size:29px}
+ .workshop .bank-step{margin-block:32px 10px}
+ .stills{gap:12px;margin-top:28px}
+ .stills button{font-size:clamp(13px,3.6vw,16px)}
+}
+@media(max-width:360px){
+ .account-flow div,.balance-case .result>div{font-size:13px}
+ .account-flow b,.balance-case .result b{font-size:17px}
+}

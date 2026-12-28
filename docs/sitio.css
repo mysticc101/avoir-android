@@ -41,7 +41,7 @@ h2{letter-spacing:-.077em;font-weight:680;line-height:1.04;text-wrap:balance}
 .studio{display:grid;grid-template-columns:1fr 1.24fr 1fr;align-items:center;gap:5%;margin-top:64px}
 .chapters{display:grid}
 .chapters button{display:flex;text-align:left;align-items:center;gap:16px;padding:21px 2px;font-size:clamp(17px,1.5vw,22px);color:var(--muted);border-bottom:1px solid var(--line);letter-spacing:-.043em}
-.chapters span{font-size:13px;font-weight:560;letter-spacing:0}
+.chapters .short-name{display:none}
 .chapters button:hover,.chapters [aria-pressed=true]{color:var(--accent)}
 .chapters [aria-pressed=true]{border-color:currentColor;font-weight:680}
 .display{position:relative;isolation:isolate;--glow:#a0dfc4}
@@ -54,9 +54,6 @@ h2{letter-spacing:-.077em;font-weight:680;line-height:1.04;text-wrap:balance}
 .screen img{width:100%;height:100%;object-fit:cover;object-position:bottom}
 h3{font-size:clamp(30px,3vw,48px);line-height:1.08;letter-spacing:-.06em;font-weight:640;text-wrap:balance}
 .story p,.lead,.faq p{font-size:clamp(17px,1.36vw,20px);font-weight:430;line-height:1.57;color:var(--muted);margin:22px 0}
-.story a{color:var(--accent);gap:9px;font-weight:620;min-height:44px}
-.story a svg{transition:transform .3s}
-.story a:hover svg{transform:translateX(5px)}
 #excel{background:var(--soft);text-align:center}
 #excel .lead{max-width:635px;margin:22px auto 48px}
 .sheet{display:block;width:100%;background:#fff;position:relative;border:clamp(3px,.8vw,12px) solid var(--panel);border-radius:20px;overflow:hidden;box-shadow:var(--shade);cursor:zoom-in}
@@ -64,10 +61,7 @@ h3{font-size:clamp(30px,3vw,48px);line-height:1.08;letter-spacing:-.06em;font-we
 .book-foot{font-size:15px;color:var(--muted);margin-top:22px}
 .book-foot b{font-weight:600;color:var(--ink)}
 .end{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
-.end .lead{max-width:405px;margin:26px 0 30px}
-.end .demo-link{min-height:56px;padding:0 26px;font-size:17px}
 .other{font-size:14px;gap:22px;margin-top:22px;color:var(--muted)}
-.faq h3{font-size:27px;margin-bottom:20px}
 details{border-bottom:1px solid var(--line)}
 summary{list-style:none;cursor:pointer;font-weight:570;padding:21px 0;font-size:clamp(17px,1.33vw,21px);display:flex;align-items:center;justify-content:space-between;gap:9px}
 summary::-webkit-details-marker{display:none}
@@ -99,9 +93,9 @@ dialog.sheet-view img{max-width:none;width:min(1550px,max(95vw,1060px));max-heig
  header nav{display:none}
  .end{grid-template-columns:1fr;gap:58px}
  .studio{display:flex;flex-direction:column;gap:30px;margin-top:30px}
- .chapters{display:flex;width:calc(100% + 2 * var(--side));overflow-x:auto;scrollbar-width:none;padding:0 var(--side);gap:22px}
- .chapters button{flex:none;gap:0;border-width:2px}
- .chapters span{display:none}
+ .chapters{width:100%;max-width:490px;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+ .chapters button{flex-direction:column;justify-content:center;text-align:center;border:0;border-radius:17px}
+ .chapters span:not(.short-name){display:none}
  .screen{width:min(65vw,270px)}
  .story{text-align:center;max-width:440px}
  .story a{justify-content:center}
@@ -200,7 +194,7 @@ header .brand img{margin-right:10px}
 .chapters button{padding-block:16px;touch-action:manipulation;transition:none;scroll-margin-top:92px}
 .chapters button svg{flex:none;width:22px;height:22px;pointer-events:none}
 .display::before{pointer-events:none;transition-duration:.25s}
-.display .screen{display:block;position:relative;color:#fff;cursor:zoom-in}
+.display .screen{touch-action:pan-y pinch-zoom;display:block;position:relative;color:#fff;cursor:zoom-in}
 .screen[data-direction]{--dir:1;--slide:.26s cubic-bezier(.22,.8,.24,1)}
 .screen[data-direction=back]{--dir:-1}
 .screen #mobile{position:relative;z-index:1}
@@ -224,9 +218,28 @@ dialog button{z-index:1}
  .chapters button{gap:7px}
  .studio{gap:18px}
 }
-#prueba [role=group]{display:flex;max-width:345px;gap:3px;padding:4px;border-radius:28px;background:var(--soft);margin-bottom:14px}
-#prueba button{font-size:clamp(14px,1.05vw,16px);flex:1;min-height:44px;line-height:1.15;border-radius:23px;padding:5px 3px}
-#prueba button:hover{color:var(--accent)}
-#prueba button[aria-pressed=true]{background:var(--btn);color:var(--on)}
-#prueba output{display:block;font-size:clamp(20px,1.6vw,26px);letter-spacing:-.04em;font-weight:630;font-variant-numeric:tabular-nums;margin:10px 0 12px}
-@media(max-width:780px){#prueba [role=group]{margin-inline:auto}}
+
+@media(max-width:780px){
+ .chapters .short-name{display:block;font-size:clamp(13px,3.7vw,16px);line-height:1.25;letter-spacing:-.035em}
+ .chapters button{padding:10px 0;gap:5px;font-weight:540}
+ .chapters button[aria-pressed=true]{background:var(--soft);color:var(--accent);font-weight:680}
+ .chapters button svg{height:23px;width:23px}
+ .studio .display{max-width:100%}
+ .studio .screen{width:min(60vw,257px,26svh)}
+ .story h3{font-size:clamp(24px,6.4vw,30px)}
+ .story p{margin:8px 0 12px}
+ .studio{margin-top:22px}
+}
+
+#recorrido .feature-head{justify-content:center}
+#android.end{align-items:start;border-top:1px solid var(--line);grid-template-columns: .85fr 1.15fr;gap:6%}
+#android h2{text-align:left;font-size:clamp(36px,3.8vw,56px)}
+#android .faq details:first-child{border-top:0}
+#android .faq details:first-child summary{padding-top:6px}
+.story p{max-width:33ch;text-wrap:pretty}
+@media(max-width:780px){
+ #android.end{grid-template-columns:1fr;gap:26px}
+ #android h2{text-align:center;font-size:32px}
+ .story p{margin:8px auto 0}
+ .story{min-height:7em}
+}
