@@ -2,7 +2,7 @@
 
 <img src="docs/assets/estreno.svg" alt="" width="34" height="34" align="middle"> **Próximamente en Google Play**
 
-Creé Avoir para organizar mis pagos, entender en qué gasto y saber cuánto puedo gastar hoy sin quedarme corto a fin de mes. Puedes registrar movimientos sin conexión y sin crear una cuenta.
+Creé Avoir para organizar mis pagos, entender en qué gasto y saber cuánto puedo gastar hoy sin quedarme corto a fin de mes. Puedes registrar movimientos sin conexión y sin crear una cuenta. Para proteger el acceso puedes usar la seguridad de Android o un PIN de Avoir.
 
 **[Probar Avoir en el navegador](https://mysticc101.github.io/avoir-android/#demo)** · [Cómo construí la app](https://mysticc101.github.io/avoir-android/proyecto/) · [Vídeo de 16 segundos](https://mysticc101.github.io/avoir-android/assets/beta17/recorrido.mp4)
 
@@ -32,17 +32,17 @@ Si te dan dinero para comprar algo por encargo, puedes separar ese importe de tu
 
 ## El cierre del mes en Excel
 
-Diseñé un libro con nueve hojas visibles y catorce gráficos. Para verificar que los números cuadraban, contrasté los totales con un cálculo independiente sobre **10 500 movimientos de prueba**. También comprobé que al actualizar el libro se conservaran una hoja y una anotación añadidas por el usuario.
+Diseñé un libro con nueve hojas visibles y quince gráficos. Para verificar que los números cuadraban, contrasté los totales con un cálculo independiente sobre **10 500 movimientos de prueba**. También comprobé que al actualizar el libro se conservaran una hoja y una anotación añadidas por el usuario.
 
-[![Ampliar el panel de Excel con presupuesto, gastos y patrimonio](docs/assets/beta17/libro.webp)](https://mysticc101.github.io/avoir-android/#excel)
+[![Ampliar el panel de Excel con presupuesto, gastos y patrimonio](docs/assets/libro/inicio.webp)](https://mysticc101.github.io/avoir-android/#excel)
 
 ## Gratis y Avoir Plus
 
-La gestión diaria de cuentas, movimientos, cuotas y presupuestos seguirá siendo gratis. En la [demo de Plus](https://mysticc101.github.io/avoir-android/#plus) puedes corregir una boleta, registrar un aviso y seguir esos gastos en Inicio y en el diario de Excel. También puedes comparar pagos durante 90 días y ver cómo queda Inicio con los cinco estilos en claro y oscuro. La suscripción aún no está a la venta.
+La gestión diaria de cuentas, movimientos, cuotas y presupuestos seguirá siendo gratis. En la [demo de Plus](https://mysticc101.github.io/avoir-android/#plus) puedes corregir una boleta, registrar un aviso y seguir esos gastos en Inicio y en el diario de Excel. También puedes comparar pagos durante 90 días y ver cómo queda Inicio con los cinco estilos en claro y oscuro. La suscripción aún no está a la venta. La prueba de 10 días incluye la vista previa de Excel. El archivo se habilita al pagar.
 
 | Función | Gratis | Plus |
 | --- | --- | --- |
-| Excel | Primer libro completo | Actualizaciones automáticas en el mismo archivo |
+| Excel | Demo interactiva de las nueve hojas | Creación y actualización del archivo con el plan de pago |
 | Avisos bancarios | 15 al mes y 3 reglas activas | Sin límite de avisos ni reglas |
 | Boletas | 5 al mes | Sin límite mensual |
 | Comparar formas de pago | 1 comparación al mes | Sin límite mensual |
@@ -54,7 +54,7 @@ La gestión diaria de cuentas, movimientos, cuotas y presupuestos seguirá siend
 <summary>Ver los ejemplos de Excel, avisos y pagos en Android</summary>
 
 <p align="center">
-  <img src="docs/assets/plus/excel.png" width="30%" alt="Excel ampliado por categorías de gasto">
+  <img src="docs/assets/libro/excel.png" width="30%" alt="Excel ampliado por categorías de gasto">
   <img src="docs/assets/plus/avisos.png" width="30%" alt="Un aviso de Café Luna clasificado en Alimentación">
   <img src="docs/assets/plus/pagos.png" width="30%" alt="Saldo después de la segunda cuota de una compra">
 </p>
@@ -67,7 +67,8 @@ Desarrollé Avoir en **Kotlin y Java** con vistas nativas y Jetpack Compose. Los
 
 - **Avisos repetidos.** Probé dos situaciones distintas. Un aviso repetido debe contar una sola vez y cinco pagos distintos del mismo importe deben conservarse por separado.
 - **Boletas.** Integré CameraX y ML Kit para reconocer productos en el teléfono. [Reparte una compra](https://mysticc101.github.io/avoir-android/proyecto/#reparto) y comprueba cuánto sale de la cuenta, cuánto te corresponde y cuánto queda por recuperar.
-- **Pagos desde Planes.** Guardé el pago y el movimiento en una misma transacción de Room. Si el gasto coincide con uno que ya registraste, puedes cerrar el recordatorio sin volver a descontarlo. [Próximos pagos](docs/assets/beta20/pagos.png) · [Elegir cuenta](docs/assets/beta20/pagar.png)
+- **Metas de ahorro.** Puedo [simular el plazo](docs/assets/libro/meta.png), registrar un aporte o [transferir dinero entre cuentas](docs/assets/libro/aporte.png). Guardé la transferencia y el avance de la meta en una sola operación para evitar que se duplique el gasto.
+- **Pagos desde Planes.** Guardé el pago y el movimiento en una misma transacción de Room. Si el gasto coincide con uno que ya registraste, puedes cerrar el recordatorio sin volver a descontarlo. [Próximos pagos](docs/assets/libro/pagos.png) · [Elegir cuenta](docs/assets/beta20/pagar.png)
 - **Análisis personalizable.** Puedes [mover los gráficos](docs/assets/beta20/orden.png) y ver [cómo se distribuye el gasto por día](docs/assets/beta20/semana.png). El orden se guarda por perfil.
 - **Previsión de fin de mes.** Separo los pagos ya previstos del gasto habitual y limito el peso de las compras atípicas al proyectar los días restantes. [Comparar dos meses](docs/assets/beta20/ritmo.png) · [Ver el cálculo](docs/assets/beta20/perspectiva.png)
 

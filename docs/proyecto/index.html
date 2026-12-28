@@ -14,8 +14,8 @@
 <link rel="icon" href="../assets/marca.svg" type="image/svg+xml"><link rel="preload" href="../assets/beta17/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../sitio.css?v=213"><link rel="stylesheet" href="../demo.css?v=213">
 <link rel="stylesheet" href="../proyecto/proyecto.css?v=213">
-<link rel="stylesheet" href="../plus.css?v=213">
-<script type="module" src="../plus.js?v=213"></script>
+<link rel="stylesheet" href="../plus.css?v=214">
+<script type="module" src="../plus.js?v=214"></script>
 <script type="module" src="../interfaz.js?v=184"></script>
 <script type="module" src="../proyecto/reparto.js?v=180"></script>
 <script type="module" src="taller.js?v=213"></script>
@@ -119,7 +119,7 @@
     <div class="bank-step bound">
       <div class="explain">
         <h2>Actualizar sin perder tus notas</h2>
-        <p>Probé la actualización con 10 500 movimientos. Escribe una nota y añade un viaje para ver qué se conserva.</p>
+        <p>Probé el libro con 10 500 movimientos. Cambia la nota y añade un viaje para ver qué se conserva.</p>
       </div>
       <div class="simulator ledger">
         <div class="ledger-title">Mi Excel <small>Ejemplo</small></div>
@@ -133,6 +133,22 @@
         <button data-update>Actualizar con un viaje</button>
       </div>
     </div>
+    <details class="book-more bound">
+      <summary>Explorar las nueve hojas de ejemplo</summary>
+      <p class="lead">En la prueba de 10 días puedes recorrer el libro. Con Plus de pago puedes crear y actualizar el tuyo.</p>
+      <div class="book-browser" data-book>
+  <div class="book-nav" hidden>
+    <button type="button" aria-label="Hoja anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <label><select aria-label="Ir a una hoja"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
+    <button type="button" aria-label="Hoja siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <div class="book-frame">
+    <button class="sheet" type="button" aria-label="Ampliar Inicio"><img src="../assets/libro/inicio.webp" width="2300" height="804" loading="lazy" alt="Inicio de Mi Excel con gastos por categoría, balance anual y presupuesto acumulado"></button>
+    <span aria-hidden="true"><svg><use href="#ext"/></svg></span>
+  </div>
+  <div class="book-foot"><b>9 hojas · 15 gráficos</b><span aria-live="polite">Datos de ejemplo</span></div>
+</div>
+    </details>
   </div>
 </section>
 <section id="plus" class="bound plan-tour" aria-labelledby="plans">

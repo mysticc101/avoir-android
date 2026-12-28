@@ -13,8 +13,8 @@
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fafaf7">
 <link rel="icon" href="assets/marca.svg" type="image/svg+xml"><link rel="preload" href="assets/beta17/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="sitio.css?v=213"><link rel="stylesheet" href="demo.css?v=213">
-<link rel="stylesheet" href="plus.css?v=213">
-<script type="module" src="plus.js?v=213"></script>
+<link rel="stylesheet" href="plus.css?v=214">
+<script type="module" src="plus.js?v=214"></script>
 <script type="module" src="interfaz.js?v=184"></script>
 <script type="module" src="demo.js?v=213"></script>
 <script type="module" src="sitio.js?v=213"></script>
@@ -69,12 +69,19 @@
 </div></div>
 </section>
 <section id="excel" class="show-up"><div class="bound"><h2>Tu mes en Excel</h2>
-<p class="lead">Amplía el resumen del mes, los gastos por categoría o el balance anual.</p>
-<div class="book-control" role="group" aria-label="Enfocar una zona del Excel" hidden>
-<button aria-pressed="true">Todo</button><button aria-pressed="false">Mes</button><button aria-pressed="false">Gastos</button><button aria-pressed="false">Año</button>
+<p class="lead">Explora las nueve hojas gratis, también durante la prueba de 10 días. Crear y actualizar tu archivo requiere Plus de pago.</p>
+<div class="book-browser" data-book>
+  <div class="book-nav" hidden>
+    <button type="button" aria-label="Hoja anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+    <label><select aria-label="Ir a una hoja"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
+    <button type="button" aria-label="Hoja siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+  </div>
+  <div class="book-frame">
+    <button class="sheet" type="button" aria-label="Ampliar Inicio"><img src="assets/libro/inicio.webp" width="2300" height="804" loading="lazy" alt="Inicio de Mi Excel con gastos por categoría, balance anual y presupuesto acumulado"></button>
+    <span aria-hidden="true"><svg><use href="#ext"/></svg></span>
+  </div>
+  <div class="book-foot"><b>9 hojas · 15 gráficos</b><span aria-live="polite">Datos de ejemplo</span></div>
 </div>
-<button class="sheet" aria-label="Ampliar el panel de Excel"><img src="assets/beta17/libro.webp" loading="lazy" alt="Excel de Avoir. Balance, presupuesto, patrimonio y gráficos de gastos de diciembre." width="2020" height="940"><span><svg><use href="#ext"/></svg></span></button>
-<div class="book-foot"><b>9 hojas · 14 gráficos</b><span aria-live="polite">Vista con datos de ejemplo</span></div>
 </div></section>
 <section id="plus" class="bound plan-tour" aria-labelledby="plans">
   <h2 id="plans">¿Qué cambia con Plus?</h2>
@@ -98,6 +105,7 @@
 <h2 id="about">Antes de empezar</h2>
 <div class="faq">
 <details name="ayuda"><summary>¿Necesito una cuenta?</summary><p>Puedes usar Avoir sin registrarte. Si inicias sesión con Google, Avoir usa tu nombre, correo e identificador para verificar tu identidad y sincroniza tus datos para que puedas recuperarlos en otro teléfono.</p></details>
+<details name="ayuda"><summary>¿Puedo proteger Avoir con mi huella?</summary><p>Sí. En Ajustes → Seguridad puedes elegir la huella, el rostro compatible o el bloqueo del teléfono. El PIN de Avoir es opcional.</p></details>
 <details name="ayuda"><summary>¿Qué permisos necesita?</summary><p>Puedes registrar gastos a mano sin permisos especiales. La cámara y el acceso a notificaciones son opcionales.</p></details>
 <details name="ayuda"><summary>¿Cómo detecta los pagos?</summary><p>Eliges de qué aplicaciones se leen avisos. Si Android entrega un aviso compatible, puedes revisarlo antes de guardarlo. Avoir no entra en tu buzón de correo.</p></details>
 <details name="ayuda"><summary>¿Qué hago si ya tengo Avoir?</summary><p>Conserva tu instalación. Antes de cambiar de teléfono o desinstalar la app, guarda una copia desde tu perfil.</p></details>

@@ -7,7 +7,7 @@ const plans=[
  ['Avisos','Avisos','Del aviso al movimiento','Elige la cuenta y categoría. Guarda el aviso y mira cómo cambia tu saldo.','15 avisos al mes y 3 reglas activas.','Avisos y reglas sin límite mensual.'],
  ['Boletas','Reparto','De la foto al gasto','Lee la boleta de ejemplo, corrige las cantidades y comprueba el total antes de guardar.','5 boletas al mes.','Lecturas sin límite mensual.'],
  ['Pagos','Cuenta','¿Al contado o en cuotas?','Elige una compra y recorre los próximos 90 días. Fíjate en el dinero que queda tras cada pago.','1 comparación al mes.','Compara todas las compras que quieras.'],
- ['Excel','Excel','Un solo archivo, siempre al día','Añade un viaje y sigue esos S/ 12 en tus gastos, tu presupuesto y el diario.','Tu primer libro completo.','Actualización automática del mismo Excel.'],
+ ['Excel','Excel','Un solo archivo, siempre al día','Añade un viaje y sigue esos S/ 12 en tus gastos, tu presupuesto y el diario.','Explora las nueve hojas, también en la prueba.','Con el plan de pago, crea tu archivo y mantenlo al día.'],
  ['Estilos','Inicio','Tu inicio, a tu manera','Prueba los colores de día y de noche. Toca la pantalla para verla en detalle.','Jade y los modos claro y oscuro.','Cinco estilos con sus iconos y los once widgets.']
 ];
 const styles=[['Jade','jade'],['Océano','oceano'],['Violeta','violeta'],['Cereza','cereza'],['Grafito','grafito']];
@@ -101,8 +101,8 @@ function workbook(s){
   // Los nombres libres de la demo no se insertan en el HTML.
   const journal='<h4>Diario · '+rows.length+' movimientos</h4><div class="lab-lines" tabindex="0" aria-label="Movimientos del diario">'+rows.map(entry=>
     metric(entry.id ? entry.note : entry.category||entry.type,(entry.type==='Gasto'?'−':entry.type==='Transferencia'?'↔ ':'')+money(entry.cents))).join('')+'</div>';
-  return '<div class="lab-book"><div>'+icon('Excel')+' Mi Excel<button data-op="full-book" aria-label="Ampliar captura del libro completo"><img src="assets/beta17/libro.webp" alt="Ejemplo del panel de Excel de Avoir">'+icon('Abrir')+'</button></div>'+
-    '<div class="lab-sheet">'+choices('sheet','Hoja del libro',['Panel','Diario','Presupuesto'],s.sheet)+
+  return '<div class="lab-book"><div>'+icon('Excel')+' Mi Excel<button data-op="full-book" aria-label="Ampliar el panel de ejemplo"><img src="assets/libro/inicio.webp" alt="Ejemplo del panel de Excel de Avoir">'+icon('Abrir')+'</button></div>'+
+    '<div class="lab-sheet">'+choices('sheet','Vistas de la simulación',['Panel','Diario','Presupuesto'],s.sheet)+
     [month,journal,budget][s.sheet]+'</div></div>'+primary('taxi',taxi?'Deshacer viaje':'Añadir viaje · S/ 12.00');
 }
 
