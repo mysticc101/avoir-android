@@ -7,7 +7,7 @@ const plans=[
  ['Avisos','Avisos','Del aviso al movimiento','Elige la cuenta y categoría. Guarda el aviso y mira cómo cambia tu saldo.','15 avisos al mes y 3 reglas activas.','Avisos y reglas sin límite mensual.'],
  ['Boletas','Reparto','De la foto al gasto','Lee la boleta de ejemplo, corrige las cantidades y comprueba el total antes de guardar.','5 boletas al mes.','Lecturas sin límite mensual.'],
  ['Pagos','Cuenta','¿Al contado o en cuotas?','Elige una compra y recorre los próximos 90 días. Fíjate en el dinero que queda tras cada pago.','1 comparación al mes.','Compara todas las compras que quieras.'],
- ['Excel','Excel','Un solo archivo, siempre al día','Añade un viaje y sigue esos S/ 12 en tus gastos, tu presupuesto y el diario.','Explora las nueve hojas, también en la prueba.','Con el plan de pago, crea tu archivo y mantenlo al día.'],
+ ['Excel','Excel','Tu libro, a tu manera','Elige un color y añade un viaje. Sigue los S/ 12 en el panel, el diario y el presupuesto.','Explora las nueve hojas, también en la prueba.','Con Plus de pago, crea tu archivo y cambia su color cuando quieras.'],
  ['Estilos','Inicio','Tu inicio, a tu manera','Prueba los colores de día y de noche. Toca la pantalla para verla en detalle.','Jade y los modos claro y oscuro.','Cinco estilos con sus iconos y los once widgets.']
 ];
 const styles=[['Jade','jade'],['Océano','oceano'],['Violeta','violeta'],['Cereza','cereza'],['Grafito','grafito']];
@@ -19,7 +19,7 @@ const choices=(field,label,values,current)=>'<div class="lab-options" role="grou
 const primary=(action,label,disabled=false)=>'<button class="lab-primary" data-op="'+action+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
 const expenses=(value,category,note,account,id)=>({type:'Gasto',category,cents:value,note,account,id});
 const saved=id=>book.entries.find(e=>e.id===id);
-const fresh=()=>({account:0,category:0,scanned:false,units:[1,1,1],amount:1,parts:0,day:0,sheet:0,style:1,night:null});
+const fresh=()=>({account:0,category:0,scanned:false,units:[1,1,1],amount:1,parts:0,day:0,sheet:0,bookColor:0,style:1,night:null});
 const labels=['Comida','Café'];
 const amounts=[45000,90000,120000];
 const counts=[3,6];
@@ -78,10 +78,21 @@ function payment(s) {
     choices('parts','Cuotas sin interés',counts.map(n=>n+' × '+money(price/n)),s.parts)+
     '<small>Sin intereses · Un pago cada 30 días</small>';
 }
-const sectors={Transporte:'#007361',Mercado:'#3f6fae',Comida:'#c35b35','Café':'#9660ae'};
+// El libro tiene su propio color. Cambiar el aspecto del teléfono no lo sobrescribe.
+const workbookColors=[
+  ['#00715B','#113D38','#436EAC','#935BAC'],
+  ['#155CAB','#102D54','#725AAC','#AA4B78'],
+  ['#6B42B7','#352357','#3369A4','#B74972'],
+  ['#A62956','#51182F','#4268AC','#875BB0'],
+  ['#485569','#212C3D','#3872BA','#905DAA']
+];
 function workbook(s){
   const data=balances(book.entries),rows=[...book.entries].reverse().concat(initialEntries);
   const taxi=Boolean(saved('taxi'));
+  const [accent,header,market,coffee]=workbookColors[s.bookColor];
+  const sectors={Transporte:accent,Mercado:market,Comida:'#BD5835','Café':coffee};
+  const palette='<div class="book-colors" role="group" aria-label="Color del Excel">'+
+    styles.map(([name],i)=>'<button type="button" data-op="bookColor" data-index="'+i+'" aria-pressed="'+(i===s.bookColor)+'" aria-label="'+name+'" title="'+name+'" style="--dot:'+workbookColors[i][0]+'">'+(i===s.bookColor?icon('OK'):'')+'</button>').join('')+'</div>';
   const cell=(label,value,changed)=>'<div class="'+(changed&&taxi?'lab-delta':'')+'"><span>'+label+'</span><strong>'+money(value)+'</strong></div>';
   const grid=(...cells)=>'<div class="lab-cells">'+cells.join('')+'</div>';
   let at=0;
@@ -101,9 +112,9 @@ function workbook(s){
   // Los nombres libres de la demo no se insertan en el HTML.
   const journal='<h4>Diario · '+rows.length+' movimientos</h4><div class="lab-lines" tabindex="0" aria-label="Movimientos del diario">'+rows.map(entry=>
     metric(entry.id ? entry.note : entry.category||entry.type,(entry.type==='Gasto'?'−':entry.type==='Transferencia'?'↔ ':'')+money(entry.cents))).join('')+'</div>';
-  return '<div class="lab-book"><div>'+icon('Excel')+' Mi Excel<button data-op="full-book" aria-label="Ampliar el panel de ejemplo"><img src="assets/libro/inicio.webp" alt="Ejemplo del panel de Excel de Avoir">'+icon('Abrir')+'</button></div>'+
-    '<div class="lab-sheet">'+choices('sheet','Vistas de la simulación',['Panel','Diario','Presupuesto'],s.sheet)+
-    [month,journal,budget][s.sheet]+'</div></div>'+primary('taxi',taxi?'Deshacer viaje':'Añadir viaje · S/ 12.00');
+  return '<div class="lab-book"><div>'+icon('Excel')+' Mi Excel<button data-op="full-book" aria-label="Ampliar la captura de ejemplo en Jade"><img src="assets/libro/inicio.webp" alt="Ejemplo del panel de Excel de Avoir">'+icon('Abrir')+'</button></div>'+
+    '<div class="lab-sheet" style="--book-ink:'+accent+';--book-head:'+header+'">'+choices('sheet','Vistas de la simulación',['Panel','Diario','Presupuesto'],s.sheet)+
+    [month,journal,budget][s.sheet]+'</div>'+palette+'</div>'+primary('taxi',taxi?'Deshacer viaje':'Añadir viaje · S/ 12.00');
 }
 
 const skinPath=s=>'assets/plus/inicio-'+styles[s.style][1]+(s.night?'':'-claro')+'.png?v=213';
@@ -237,11 +248,13 @@ export function start(tour){
         else location.href=photo.src;
         return;
       }
-      case 'account':case 'category':case 'amount':case 'parts':case 'sheet':
+      case 'account':case 'category':case 'amount':case 'parts':case 'bookColor':case 'sheet':
         state[op]=i;break;
       default:return;
     }
     if(!['register','purchase','taxi','open-book'].includes(op))paint();
+    if(op==='bookColor' && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      scene.querySelector('.lab-sheet')?.animate?.([{opacity:.45},{opacity:1}],{duration:340,easing:'ease-out'});
     if(op==='sheet' && !matchMedia('(prefers-reduced-motion: reduce)').matches)
       scene.querySelector('.lab-book')?.animate?.([{transform:'translateY(8px)',opacity:.5},{transform:'none',opacity:1}],{duration:320,easing:'ease-out'});
     if(keyboard) {

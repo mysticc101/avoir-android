@@ -37,7 +37,7 @@ for (const section of document.querySelectorAll('[data-book]')) {
     button.type = 'button';
     button.innerHTML = '<svg viewBox="0 0 48 44" aria-hidden="true">'+sheetArt[file]+'</svg>';
     button.append(title);
-    button.onclick = () => { index.close(); if(i!==current) goTo(i); };
+    button.onclick = () => { index.close(); goTo(i); };
     grid.append(button);
     return button;
   });
@@ -52,51 +52,82 @@ for (const section of document.querySelectorAll('[data-book]')) {
       else button.removeAttribute('aria-current');
     });
   }
-  function goTo(n) {
-    const direction = n < current ? -1 : 1;
-    const turn = ++request;
-    const i = (n + pages.length) % pages.length;
-    select(i);
+  const cache = new Map([[0,shot.querySelector('img')]]);
+  let target = 0;
+  function imageFor(i,priority='low') {
+    const existing = cache.get(i);
+    if (existing && (!existing.complete || existing.naturalWidth)) return existing;
     const [file,title,copy] = pages[i];
     const photo = new Image();
     photo.alt = title + '. ' + copy;
-    photo.onload = () => {
+    photo.decoding = 'async';
+    photo.fetchPriority = priority;
+    photo.src = new URL(file+'.webp',base);
+    cache.set(i,photo);
+    photo.decode?.().catch(()=>{}); // Si falla, se puede reintentar al elegir la hoja.
+    return photo;
+  }
+  const wrap = n => (n + pages.length) % pages.length;
+  const saveData = navigator.connection?.saveData;
+  function warmWorkbook() {
+    imageFor(0).loading = 'eager';
+    imageFor(wrap(target+1));
+    imageFor(wrap(target-1));
+    if (!saveData) pages.forEach((_,i)=>imageFor(i));
+  }
+  // Mantengo la portada ligera y anticipo las dos direcciones al acercarse al libro.
+  const nearby = section.closest('.book-more') || section;
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries=>{
+      if (!entries.some(entry=>entry.isIntersecting)) return;
+      observer.disconnect();
+      warmWorkbook();
+    },{rootMargin:'1400px 0px'});
+    observer.observe(nearby);
+  }
+  for (const el of [nearby,...document.querySelectorAll('[href="#excel"], [data-panel="excel"]')]) {
+    for (const event of ['focusin','pointerenter','pointerdown']) {
+      el.addEventListener(event,warmWorkbook,{once:true,passive:true});
+    }
+  }
+  if (location.hash==='#excel') warmWorkbook();
+  function goTo(n) {
+    const direction = n < target ? -1 : 1;
+    const turn = ++request;
+    const i = target = wrap(n);
+    const [,title,copy] = pages[i];
+    const photo = imageFor(i,'high');
+    function present() {
       if (turn !== request) return;
-      const previous = shot.querySelector('img');
+      frame.removeAttribute('aria-busy');
+      caption.textContent = copy;
+      if (photo===shot.firstElementChild) return;
       const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches && photo.animate;
-      frame.getAnimations?.().forEach(a=>a.finish());
-      const fromHeight = frame.clientHeight;
-      const x = frame.scrollLeft, y = frame.scrollTop;
+      shot.firstElementChild.getAnimations?.().forEach(a=>a.cancel());
       shot.replaceChildren(photo);
-      frame.scrollTo(0,0);
-      if (motion && previous.naturalWidth) {
-        const height = frame.clientHeight;
-        const distance = direction * Math.min(94, frame.clientWidth * .17);
-        const timing = {duration:420,easing:'cubic-bezier(.21,.73,.22,1)'};
-        previous.alt = '';
-        previous.className = 'turning-page';
-        previous.setAttribute('aria-hidden','true');
-        shot.append(previous);
-        previous.animate([
-          {transform:'translate('+-x+'px,'+-y+'px)'},
-          {transform:'translate('+(-x-distance)+'px,'+-y+'px)',opacity:0}
-        ],timing).onfinish=()=>previous.remove();
-        photo.animate([{opacity:0,transform:'translateX('+distance+'px)'},{opacity:1,transform:'none'}],timing);
-        if(fromHeight!==height) frame.animate([{height:fromHeight+'px'},{height:height+'px'}],timing);
-      }
       shot.dataset.loaded = i;
       shot.setAttribute('aria-label','Ampliar '+title);
-      caption.textContent = copy;
-      frame.removeAttribute('aria-busy');
-    };
+      select(i);
+      frame.scrollTo(0,0);
+      if (motion) {
+        photo.animate([{opacity:.75,transform:'translateX('+(direction*18)+'px)'},{opacity:1,transform:'none'}],
+          {duration:180,easing:'cubic-bezier(.2,.75,.22,1)'});
+      }
+      if (saveData) {
+        imageFor(wrap(i+1));
+        imageFor(wrap(i-1));
+      }
+    }
+    if (photo.complete && photo.naturalWidth) return present();
+    frame.setAttribute('aria-busy','true');
+    photo.fetchPriority = 'high';
+    photo.onload = present;
     photo.onerror = () => {
       if (turn !== request) return;
-      select(Number(shot.dataset.loaded || 0));
+      target = current;
       caption.textContent = 'No se pudo cargar la hoja. Elígela otra vez.';
       frame.removeAttribute('aria-busy');
     };
-    frame.setAttribute('aria-busy','true');
-    photo.src = new URL(file+'.webp',base);
   }
   picker.onclick = () => {
     options.forEach((b,i)=>{ b.autofocus = i===current; });
@@ -116,15 +147,16 @@ for (const section of document.querySelectorAll('[data-book]')) {
     e.preventDefault();
     options[(key+pages.length)%pages.length].focus();
   });
-  prev.onclick = () => goTo(current-1);
-  next.onclick = () => goTo(current+1);
+  prev.onclick = () => goTo(target-1);
+  next.onclick = () => goTo(target+1);
+  shot.dataset.loaded = 0;
   select(0);
   nav.hidden = false;
   caption.textContent = pages[0][2];
 }
 
 const tour = document.querySelector('[data-tour]');
-if(tour) import('./laboratorio.js?v=217').then(({start})=>start(tour)).catch(()=>{
+if(tour) import('./laboratorio.js?v=219').then(({start})=>start(tour)).catch(()=>{
   tour.hidden=false;
   tour.textContent='No se pudo abrir la demo. ';
   const retry=document.createElement('button');

@@ -32,7 +32,7 @@ Si te dan dinero para comprar algo por encargo, puedes separar ese importe de tu
 
 ## El cierre del mes en Excel
 
-Diseñé un libro con nueve hojas visibles y quince gráficos. Para verificar que los números cuadraban, contrasté los totales con un cálculo independiente sobre **10 500 movimientos de prueba**. También comprobé que al actualizar el libro se conservaran una hoja y una anotación añadidas por el usuario.
+Diseñé un libro con nueve hojas visibles y quince gráficos. Puedes elegir entre cinco colores al crearlo y cambiar el estilo después en el mismo archivo. Para verificar que los números cuadraban, contrasté los totales con un cálculo independiente sobre **10 500 movimientos de prueba**. También comprobé que al actualizar el libro se conservaran una hoja y una anotación añadidas por el usuario.
 
 [![Ampliar el panel de Excel con presupuesto, gastos y patrimonio](docs/assets/libro/inicio.webp)](https://mysticc101.github.io/avoir-android/#excel)
 
