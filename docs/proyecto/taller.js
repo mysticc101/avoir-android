@@ -63,9 +63,43 @@ function plan(count) {
 sheets.forEach(button=>button.addEventListener('click',()=>plan(+button.dataset.quota)));
 plan(3);
 
-document.querySelectorAll('[data-photo]').forEach(button=>{
-  button.onclick=()=>openMedia(button.querySelector('img').src,button.dataset.photo);
-});
+const captions={
+  calendario:['Calendario de gastos de diciembre','Agrupé los gastos por día. El tono de cada fecha indica cuánto se gastó y al tocarla se abren sus movimientos.'],
+  ritmo:['Gasto acumulado por cuenta y periodo','Comparé el gasto acumulado hasta el día 27 con los mismos días del mes anterior. Así ambos periodos tienen la misma duración.'],
+  perspectiva:['Detalle del saldo estimado al 31 de diciembre','Del saldo actual resté los pagos previstos y una estimación de los gastos habituales que faltan.']
+};
+const screen=document.querySelector('.inspect');
+const caption=document.querySelector('.reading-caption');
+const views=document.querySelectorAll('[data-view]');
+let changing=0;
+for(const choice of views) {
+  choice.onclick=()=>{
+    const seq=++changing;
+    const key=choice.dataset.view;
+    const photo=new Image(1080,2160);
+    photo.alt=captions[key][0];
+    screen.setAttribute('aria-busy','true');
+    photo.onload=()=>{
+      if(seq!==changing)return;
+      views.forEach(b=>b.setAttribute('aria-pressed',String(b===choice)));
+      screen.querySelector('img').replaceWith(photo);
+      screen.setAttribute('aria-label','Ampliar '+photo.alt);
+      caption.textContent=captions[key][1];
+      screen.removeAttribute('aria-busy');
+      animate(photo,[{opacity:.55},{opacity:1}],220);
+    };
+    photo.onerror=()=>{
+      if(seq!==changing)return;
+      screen.removeAttribute('aria-busy');
+      caption.textContent='Vuelve a elegir la captura para cargarla.';
+    };
+    photo.src='../assets/beta20/'+key+'.png';
+  };
+}
+screen.onclick=()=>{
+  const image=screen.querySelector('img');
+  openMedia(image.src,image.alt);
+};
 
 function loadPanel(){
   const key = location.hash.slice(1);

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cómo construí Avoir · Alejandro C.E.</title>
+<title>Cómo construí Avoir · Alejandro Córdova Espinoza</title>
 <meta name="description" content="Cómo separé el saldo del gasto, concilié avisos bancarios y conservé las notas del usuario al actualizar Excel.">
 <link rel="canonical" href="https://mysticc101.github.io/avoir-android/proyecto/">
 <meta property="og:title" content="Cómo construí Avoir para Android">
@@ -12,13 +12,13 @@
 <meta property="og:image" content="https://mysticc101.github.io/avoir-android/assets/beta17/portada.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Avoir, finanzas personales para Android. Cuentas y presupuesto diario.">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fafaf7">
 <link rel="icon" href="../assets/marca.svg" type="image/svg+xml"><link rel="preload" href="../assets/beta17/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../sitio.css?v=213"><link rel="stylesheet" href="../demo.css?v=213">
-<link rel="stylesheet" href="../proyecto/proyecto.css?v=213">
-<link rel="stylesheet" href="../plus.css?v=214">
-<script type="module" src="../plus.js?v=214"></script>
+<link rel="stylesheet" href="../sitio.css?v=217"><link rel="stylesheet" href="../demo.css?v=213">
+<link rel="stylesheet" href="../proyecto/proyecto.css?v=217">
+<link rel="stylesheet" href="../plus.css?v=217">
+<script type="module" src="../plus.js?v=217"></script>
 <script type="module" src="../interfaz.js?v=184"></script>
-<script type="module" src="../proyecto/reparto.js?v=180"></script>
-<script type="module" src="taller.js?v=213"></script>
+<script type="module" src="../proyecto/reparto.js?v=217"></script>
+<script type="module" src="taller.js?v=217"></script>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -32,28 +32,62 @@
 <a class="skip" href="#contenido">Ir al contenido</a>
 <header><div class="bound bar">
 <a class="brand" href="../" aria-label="Avoir, inicio"><img src="../assets/marca.svg" alt="" width="38" height="38">Avoir</a>
-<nav aria-label="Principal" id="sections"><a href="#desarrollo">Ejemplos</a><a href="#plus">Boletas</a><a href="#pantallas">Análisis</a></nav>
+<nav aria-label="Principal" id="sections"><a href="#desarrollo">Decisiones</a><a href="#plus">Boletas</a><a href="#pantallas">Análisis</a></nav>
 <div class="tools"><button id="sections-toggle" aria-label="Secciones" aria-expanded="false" aria-controls="sections" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button><button id="theme" aria-label="Activar modo oscuro" hidden><svg><use href="#moon"/></svg></button>
 <a class="demo-link" href="../#demo"><svg aria-hidden="true"><use href="#right"/></svg>Probar<span> Avoir</span></a></div>
 </div></header>
 <main id="contenido">
 <section class="intro workshop" id="desarrollo" aria-labelledby="title">
   <div class="masthead">
+    <div class="byline">Alejandro Córdova Espinoza</div>
     <h1 id="title">Cómo construí Avoir</h1>
-    <p>Alejandro C.E. · Kotlin, Java, Room y Firebase</p>
+    <p>Desarrollé Avoir en Kotlin y Java. Guardé los movimientos en el teléfono con Room y dejé la sincronización con Firebase como opción.</p>
   </div>
-  <div class="demos" role="group" aria-label="Pruebas interactivas">
-    <button data-panel="registro" data-icon="Ingreso" aria-controls="registro" aria-pressed="true">Registro</button>
-    <button data-panel="cuotas" data-icon="Cuenta" aria-controls="cuotas" aria-pressed="false">Cuotas</button>
-    <button data-panel="reparto" data-icon="Reparto" aria-controls="reparto" aria-pressed="false">Reparto</button>
-    <button data-panel="aviso" data-icon="Avisos" aria-controls="aviso" aria-pressed="false">Avisos</button>
+  <div class="demos" role="group" aria-label="Casos interactivos con datos de ejemplo">
+    <button data-panel="aviso" data-icon="Avisos" aria-controls="aviso" aria-pressed="true">Avisos</button>
     <button data-panel="excel" data-icon="Excel" aria-controls="excel" aria-pressed="false">Excel</button>
+    <button data-panel="cuotas" data-icon="Cuenta" aria-controls="cuotas" aria-pressed="false">Cuotas</button>
+    <button data-panel="registro" data-icon="Transferencia" aria-controls="registro" aria-pressed="false">Saldo</button>
+    <button data-panel="reparto" data-icon="Reparto" aria-controls="reparto" aria-pressed="false">Reparto</button>
   </div>
-  <div class="example" id="registro">
+  <div class="example" id="aviso">
     <div class="bank-step bound">
       <div class="explain">
-        <h2>¿Qué cambia con S/ 120?</h2>
-        <p>Un retiro mueve dinero entre cuentas. Una compra también reduce tu presupuesto diario.</p>
+        <h2>Una cena, un solo gasto</h2>
+        <p>Dos pagos pueden costar lo mismo. Por eso, antes de sumar un aviso del banco, doy la opción de vincularlo a la cena que ya anoté.</p>
+        <details class="evidence">
+          <summary>Cómo lo probé</summary>
+          <p>Probé las 81 formas de repartir cuatro productos entre dos personas. En cada caso comprobé que vincular el aviso mantuviera el total, incluso al cambiar de decisión.</p>
+          <a href="https://github.com/mysticc101/avoir-android/blob/main/test/reparto.test.js">Ver la prueba de la demo <svg aria-hidden="true"><use href="#ext"/></svg></a>
+        </details>
+      </div>
+      <div class="merge" data-choice="link">
+        <div class="sources">
+          <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3v6q0 4 4 4t4-4V3M8 3v18m12 0V3q-5 2-5 10h5"/></svg>Cena anotada<b>S/ 74.00</b></div>
+          <div><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 9 9-6 9 6H3Zm2 3v5m5-5v5m4-5v5m5-5v5M3 20h18"/></svg>Aviso del banco<b>S/ 74.00</b></div>
+        </div>
+        <svg class="join" aria-hidden="true" viewBox="0 0 400 60" preserveAspectRatio="none">
+          <g class="one"><path d="M98 0 C98 45 200 15 200 59 M302 0 C302 45 200 15 200 59"/><circle cx="200" cy="52" r="4"/></g>
+          <g class="two"><path d="M98 0 V59 M302 0 V59"/><circle cx="98" cy="52" r="4"/><circle cx="302" cy="52" r="4"/></g>
+        </svg>
+        <div class="merge-total" aria-live="polite" aria-atomic="true"><span id="count">1 movimiento</span><b id="debited">S/ 74.00</b></div>
+        <div class="decisions" role="group" aria-label="Qué representa el aviso del banco">
+          <button type="button" aria-pressed="true" data-action="link" disabled>Es la misma cena</button>
+          <button type="button" aria-pressed="false" data-action="add" disabled>Es otro pago</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="example" id="registro" hidden>
+    <div class="bank-step bound">
+      <div class="explain">
+        <h2>Retirar dinero no es gastarlo</h2>
+        <p>Separé las transferencias de las compras. Al retirar S/ 120 cambia dónde está el dinero. Al gastarlos también baja el presupuesto diario.</p>
+        <details class="evidence">
+          <summary>Cómo lo probé</summary>
+          <p>Comprobé que una transferencia interna conserve el saldo total y que un gasto reduzca el presupuesto de la categoría.</p>
+          <a href="https://github.com/mysticc101/avoir-android/blob/main/test/saldo.test.js">Ver la prueba de la demo <svg aria-hidden="true"><use href="#ext"/></svg></a>
+        </details>
       </div>
       <div class="simulator balance-case">
         <div class="decisions" role="group" aria-label="Destino de los S/ 120">
@@ -73,35 +107,11 @@
     </div>
   </div>
   <div class="example" id="reparto" hidden>
-    <p class="insight" id="hint">Pagaste por dos. Toca los productos para separar tu gasto de lo que te deben.</p>
+    <p class="insight" id="hint">Separé lo que pagué de lo que me deben. Toca cada producto para cambiar mi parte.</p>
     <div data-bill></div>
   </div>
-  <div class="example" id="aviso" hidden>
-    <div class="bank-step bound">
-      <div class="explain">
-        <h2>¿Ya registraste el pago?</h2>
-        <p>Ya anotaste una cena de S/ 74. Si el aviso es por esa cena, vincúlalo para contar el pago una sola vez.</p>
-      </div>
-      <div class="simulator">
-  <div class="notice">
-   <div class="signal"><svg viewBox="0 0 24 24"><path d="m3 9 9-6 9 6H3Zm2 3v5m5-5v5m4-5v5m5-5v5M3 20h18"/></svg></div>
-   <div>Restaurante<small>Pago con tarjeta</small></div><b>S/ 74.00</b>
-  </div>
-  <div class="decisions" role="group" aria-label="Qué hacer con el aviso">
-    <button type="button" aria-pressed="true" data-action="link" disabled>Vincular a la cena</button>
-    <button type="button" aria-pressed="false" data-action="add" disabled>Es otro pago</button>
-  </div>
-  <div class="result" aria-live="polite" aria-atomic="true">
-   <span id="count">1 movimiento</span>
-   <div><span>Pagado</span><b id="debited">S/ 74.00</b></div>
-   <div><span>En tu presupuesto</span><b id="spent">S/ 36.00</b></div>
-  </div>
- </div>
-
-    </div>
-  </div>
   <div class="example" id="cuotas" hidden>
-    <p class="insight">Distribuí los céntimos sobrantes entre las primeras cuotas para que la suma sea exacta.</p>
+    <p class="insight">Hice el cálculo en céntimos y repartí el sobrante entre las primeras cuotas. Cambia el plazo y comprueba que la suma sigue siendo S/ 1,000.</p>
     <div class="credit-lab bound">
       <div class="plastic"><div class="card-top">Avoir <svg viewBox="0 0 24 24"><path d="M5 10q2 2 0 4m4-7q4 5 0 10m4-13q6 8 0 16m4-19q8 11 0 22"/></svg></div>
         <span>Compra sin intereses</span><b>S/ 1,000.00</b>
@@ -118,8 +128,12 @@
   <div class="example" id="excel" hidden>
     <div class="bank-step bound">
       <div class="explain">
-        <h2>Actualizar sin perder tus notas</h2>
-        <p>Probé el libro con 10 500 movimientos. Cambia la nota y añade un viaje para ver qué se conserva.</p>
+        <h2>Actualizar Excel sin borrar notas</h2>
+        <p>Separé los datos de Avoir de las notas personales. Edita la nota y añade un viaje para comprobar qué cambia.</p>
+        <details class="evidence">
+          <summary>Cómo lo probé</summary>
+          <p>Probé el libro con 10 500 movimientos. Aquí reproduje la actualización con tres filas de ejemplo. Puedes ver las nueve hojas debajo.</p>
+        </details>
       </div>
       <div class="simulator ledger">
         <div class="ledger-title">Mi Excel <small>Ejemplo</small></div>
@@ -135,13 +149,23 @@
     </div>
     <details class="book-more bound">
       <summary>Explorar las nueve hojas de ejemplo</summary>
-      <p class="lead">En la prueba de 10 días puedes recorrer el libro. Con Plus de pago puedes crear y actualizar el tuyo.</p>
+      <p class="lead">Estas vistas usan datos de ejemplo.</p>
       <div class="book-browser" data-book>
   <div class="book-nav" hidden>
     <button type="button" aria-label="Hoja anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-    <label><select aria-label="Ir a una hoja"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
+    <button type="button" class="book-picker" aria-haspopup="dialog" aria-controls="book-index">
+      <span>Inicio</span><small>1 / 9</small>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
     <button type="button" aria-label="Hoja siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
   </div>
+  <dialog class="book-index" id="book-index" aria-labelledby="book-index-title">
+    <div class="book-top">
+      <h3 id="book-index-title">Hojas del libro</h3>
+      <button type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="book-grid"></div>
+  </dialog>
   <div class="book-frame">
     <button class="sheet" type="button" aria-label="Ampliar Inicio"><img src="../assets/libro/inicio.webp" width="2300" height="804" loading="lazy" alt="Inicio de Mi Excel con gastos por categoría, balance anual y presupuesto acumulado"></button>
     <span aria-hidden="true"><svg><use href="#ext"/></svg></span>
@@ -152,37 +176,54 @@
   </div>
 </section>
 <section id="plus" class="bound plan-tour" aria-labelledby="plans">
-  <h2 id="plans">Dos fotos, una boleta</h2>
-  <p class="lead">Con CameraX y ML Kit leo la boleta en el teléfono. Al unir fotos, comparo las líneas repetidas. Si guardas el comprobante, la garantía abre la misma foto del gasto.</p>
-  <div class="plan-stage plan-counter" data-counter hidden>
+  <div class="plan-stage plan-counter" data-counter>
+    <div class="plan-info">
+      <h2 id="plans">Dos fotos, una boleta</h2>
+      <p>Integré CameraX y ML Kit para leer la boleta en el teléfono. Para unir dos fotos, comparé el final de la primera con el inicio de la segunda.</p>
+      <div class="ocr-status" aria-live="polite" aria-atomic="true">
+        <h3 data-left>Primera foto</h3>
+        <p data-feedback>Añade la segunda foto para ver qué pasa con la leche.</p>
+      </div>
+    </div>
     <div class="plan-scene">
-      <div class="plan-ticket"><b>Mercado Los Pinos</b>
-        <span>Pan integral <strong>S/ 5.50</strong></span><span>Leche fresca <strong>S/ 4.50</strong></span>
+      <div class="plan-ticket">
+        <b>Mercado Los Pinos</b>
+        <span>Pan integral <strong>S/ 5.50</strong></span>
+        <span>Leche fresca <strong>S/ 4.50</strong></span>
         <div data-overlap hidden><small>Segunda foto</small>
           <span><s>Leche fresca</s> <em>Ya incluida</em></span><span>Manzanas <strong>S/ 8.40</strong></span>
         </div>
         <span>Total <strong data-total>S/ 10.00</strong></span>
       </div>
-      <div class="plan-buttons"><button data-second>Añadir foto</button><button data-save>Guardar ejemplo</button><button data-restart hidden>Repetir ejemplo</button></div>
-    </div>
-    <div class="plan-info">
-      <div aria-live="polite" aria-atomic="true">
-        <h3 data-left>5 de 5 disponibles</h3>
-        <div class="plan-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <p data-feedback>Prueba a añadir otra foto antes de guardar.</p>
+      <div class="plan-buttons">
+        <button data-second><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>Añadir segunda foto</button>
+        <button data-save hidden>Guardar boleta</button>
+        <button data-restart hidden>Volver a probar</button>
       </div>
-      <p>Solo descuento una lectura al guardar la boleta.</p>
     </div>
   </div>
 </section>
 <section class="filmstrip bound" id="pantallas" aria-labelledby="real">
-  <h2 id="real">Del gasto a la previsión</h2>
-  <div class="stills" role="group" aria-label="Capturas de Android">
-    <button data-photo="Análisis diario"><img loading="lazy" src="../assets/beta20/calendario.png" width="1080" height="2160" alt=""><span>Calendario</span></button>
-    <button data-photo="Gasto acumulado y cuentas"><img loading="lazy" src="../assets/beta20/ritmo.png" width="1080" height="2160" alt=""><span>Gasto</span></button>
-    <button data-photo="Cálculo del saldo estimado"><img loading="lazy" src="../assets/beta20/perspectiva.png" width="1080" height="2160" alt=""><span>Previsión</span></button>
+  <div class="analysis-tour">
+    <div class="reading">
+      <h2 id="real">Cómo calculé el saldo a fin de mes</h2>
+      <p>Para estimar el gasto habitual, limité el peso de las compras atípicas. Así, un pago excepcional no se proyecta como un gasto diario.</p>
+      <div class="lens" role="group" aria-label="Capturas de Análisis en Android">
+        <button data-view="calendario" aria-pressed="false">Días</button>
+        <button data-view="ritmo" aria-pressed="false">Ritmo</button>
+        <button data-view="perspectiva" aria-pressed="true">Previsión</button>
+      </div>
+      <p class="reading-caption" aria-live="polite">Del saldo actual resté los pagos previstos y una estimación de los gastos habituales que faltan.</p>
+    </div>
+    <button class="inspect" type="button" aria-label="Ampliar previsión del saldo">
+      <img loading="lazy" src="../assets/beta20/perspectiva.png" width="1080" height="2160" alt="Detalle del saldo estimado al 31 de diciembre">
+      <span aria-hidden="true"><svg><use href="#ext"/></svg></span>
+    </button>
   </div>
-  <div class="links"><a href="https://github.com/mysticc101/avoir-android#cómo-probar-la-demostración">Código y pruebas de la demo <svg><use href="#ext"/></svg></a></div>
+  <div class="links">
+    <p>El código de Android es privado. Publiqué estos ejemplos en JavaScript con datos ficticios.</p>
+    <a href="https://github.com/mysticc101/avoir-android#cómo-probar-la-demostración">Código y pruebas de la demo <svg><use href="#ext"/></svg></a>
+  </div>
 </section>
 </main>
 <footer class="bound"><a href="../" class="brand"><img src="../assets/marca.svg" width="30" height="30" alt="">Avoir</a><nav aria-label="Enlaces de Avoir"><a href="../">Inicio</a><a href="../privacidad/">Privacidad</a><a href="../eliminar-cuenta/">Eliminar cuenta</a><a href="mailto:avoir.support@gmail.com">Contacto</a></nav></footer>

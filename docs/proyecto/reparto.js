@@ -65,7 +65,7 @@ function render() {
   if (!decisions.length) return;
   document.querySelector('#count').textContent = notice.count === 1 ? '1 movimiento' : '2 movimientos';
   document.querySelector('#debited').textContent = money(notice.debited);
-  document.querySelector('#spent').textContent = money(notice.spent);
+  document.querySelector('.merge').dataset.choice = action;
   decisions.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.action === action)));
 }
 

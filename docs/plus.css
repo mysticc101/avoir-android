@@ -1,17 +1,52 @@
-/* Una sola vista y un índice nativo que también funciona con el teclado. */
+/* El índice usa el mismo orden de lectura que el libro. */
 .plan-choices,.book-nav:not([hidden]){display:flex;align-items:center;justify-content:center;gap:4px}
 .book-browser{min-width:0;margin:0 auto;max-width:100%}
-.book-nav{margin:0 auto 18px;background:var(--panel);border-radius:28px;width:fit-content;padding:3px}
-.book-nav button,.book-nav label{height:46px;display:grid;place-items:center;position:relative}
-.book-nav button{width:46px;border-radius:50%;color:var(--accent)}
-.book-nav button:hover{background:var(--soft)}
-.book-nav svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
-.book-nav label svg{position:absolute;right:6px;width:15px}
-.book-nav select{border:none;background:transparent;color:inherit;font:inherit;font-size:16px;font-weight:600;height:100%;cursor:pointer;appearance:none;text-align:center;text-align-last:center;padding:0 25px 0 6px;max-width:calc(100vw - 146px)}
-.book-nav option{color:var(--ink);background:var(--panel)}
-.book-frame{position:relative;overflow:auto;scrollbar-width:thin;height:clamp(300px,32vw,480px);border-radius:16px;background:var(--panel);box-shadow:var(--shade);overscroll-behavior-x:contain}
+.book-nav{margin:0 auto 18px;background:var(--panel);border-radius:30px;width:fit-content;max-width:100%;padding:4px;box-shadow:0 2px 6px #1534270a,inset 0 0 0 1px var(--line)}
+.book-nav button{height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;border-radius:24px;color:var(--accent)}
+.book-nav .book-picker{gap:10px;color:var(--ink);font-weight:625;padding:0 10px;width:clamp(168px,49vw,200px)}
+.book-picker small{color:var(--muted);font-size:13px;font-weight:550;font-variant-numeric:tabular-nums;white-space:nowrap}
+.book-nav svg,.book-top svg{width:19px;height:19px;stroke-width:2;pointer-events:none}
+.book-picker svg{width:16px;height:16px;color:var(--accent)}
+.book-index{width:min(432px,calc(100% - 24px));padding:16px;overflow:auto;overscroll-behavior:contain;background:var(--panel);border-radius:28px;color:var(--ink);box-shadow:0 25px 90px #001a1833,inset 0 0 0 1px var(--line);max-height:calc(100dvh - 24px)}
+.book-index::backdrop{background:rgba(6,19,18,.34);backdrop-filter:blur(3px)}
+.book-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;margin-bottom:8px}
+.book-top h3{grid-column:2;font-size:20px;font-weight:660;text-align:center;letter-spacing:-.045em;line-height:1.2}
+.book-index button{position:relative;inset:auto;box-shadow:none;background:none;min-height:44px;color:inherit}
+.book-top button{background:var(--soft);color:var(--ink)}
+.book-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.book-grid button{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:15px;line-height:1.3;font-weight:560;letter-spacing:-.025em;width:100%;height:98px;border-radius:18px;gap:7px}
+.book-grid button svg{width:43px;height:40px;fill:none;stroke:none;transition:transform .2s}
+.book-grid [aria-current]{color:var(--accent);background:color-mix(in srgb,var(--jade) 11%,var(--panel));font-weight:680}
+.book-grid [aria-current]::after{content:"";position:absolute;top:9px;right:9px;width:16px;height:16px;border-radius:50%;background:var(--btn)}
+.book-grid [aria-current]::before{content:"";position:absolute;top:14px;right:13px;width:6px;height:3px;transform:rotate(-45deg);border:solid var(--on);border-width:0 0 2px 2px;z-index:1}
+.book-index :focus-visible,.book-nav :focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media(hover:hover){
+ .book-nav button:hover,.book-grid button:not([aria-current]):hover{background:var(--soft)}
+ .book-grid button:hover svg{transform:translateY(-3px)}
+}
+@media(max-width:520px){
+ .book-index{padding:12px 9px max(14px,env(safe-area-inset-bottom));margin:auto auto 10px}
+ .book-top{margin-inline:4px}
+ .book-grid button{height:clamp(77px,12dvh,96px);font-size:clamp(13px,3.8vw,15px)}
+ .book-grid button svg{width:38px;height:35px}
+ .book-nav .book-picker{gap:7px;font-size:15px;padding:0 4px}
+}
+@media(max-height:480px){
+ .book-grid button{height:72px;gap:4px}
+ .book-grid button svg{height:31px}
+ .book-index{padding-block:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .book-index[open]{animation:book-enter .24s cubic-bezier(.16,.82,.35,1)}
+ .book-index[open]::backdrop{animation:book-dim .18s ease-out}
+
+ @keyframes book-enter{from{opacity:0;transform:translateY(14px) scale(.98)}}
+ @keyframes book-dim{from{opacity:.35}}
+}
+.book-frame{position:relative;overflow:auto;scrollbar-width:thin;max-height:clamp(300px,32vw,480px);border-radius:16px;background:var(--panel);box-shadow:var(--shade);overscroll-behavior-x:contain}
 .book-frame .sheet{background:transparent;display:flex;align-items:center;min-width:100%;width:max-content;min-height:100%;border:none;border-radius:0;box-shadow:none}
 .book-frame .sheet img{width:clamp(1000px,88vw,1440px);max-width:none;height:auto;flex-shrink:0;margin:auto}
+.book-frame .sheet img.turning-page{position:absolute;inset:0 auto auto 0;pointer-events:none}
 .book-frame>span{display:grid;place-items:center;background:var(--panel);color:var(--accent);border-radius:50%;box-shadow:var(--shade);position:absolute;right:8px;top:8px;width:40px;height:40px;pointer-events:none}
 .book-frame>span svg{width:20px;height:20px}
 .book-frame:focus-within{outline:2px solid var(--accent);outline-offset:3px}
@@ -25,7 +60,7 @@
  .book-frame .sheet img{width:100cqw}
 }
 @media(max-width:680px){
- .book-frame{height:clamp(306px,46svh,384px)}
+ .book-frame{max-height:clamp(306px,46svh,384px)}
  .book-browser .book-foot{gap:5px;min-height:4.8em;align-content:start}
  .book-frame .sheet img{width:1080px}
 }
@@ -244,3 +279,15 @@ a.plan-caption{color:var(--accent);font-weight:600;width:fit-content;padding:12p
  header nav.open a:hover{background:var(--soft)}
 }
 @media(max-width:390px){header .demo-link span{display:none}}
+
+.lab-layout .lab-info dl{padding-top:18px;border-top:1px solid var(--line)}
+.lab-info dt:last-of-type{font-weight:720}
+.lab-palette button{transition:box-shadow .25s,transform .25s}
+.lab-palette button[aria-pressed=true]{transform:translateY(-3px)}
+@media(max-width:780px){
+ .lab-guide,.lab-info{display:contents}
+ .lab-info dl{order:-1;margin:0 auto;width:100%;text-align:left}
+ .lab-info h3,.lab-info p{text-align:center;margin-block:0}
+ .lab-info p{margin-top:-10px}
+ .lab-links{margin-top:0}
+}

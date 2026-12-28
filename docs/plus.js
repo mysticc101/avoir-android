@@ -10,50 +10,121 @@ const pages = [
   ['diario','Diario','Sigue los cargos y abonos en el debe y el haber.'],
   ['balance','Balance','Contrasta tus saldos con los del banco.']
 ];
+// Ilustraciones pequeñas para reconocer las hojas sin descargar nueve capturas.
+const sheetArt = {
+  inicio: '<rect x="4" y="6" width="40" height="32" rx="6" fill="#8fd9bd"/><path fill="#0d8165" d="M4 12a6 6 0 0 1 6-6h28a6 6 0 0 1 6 6v3H4z"/><circle cx="10" cy="11" r="1.5" fill="#fff"/><rect x="9" y="20" width="11" height="13" rx="2" fill="#fff"/><path d="M25 31v-4m6 4V21m6 10v-7" stroke="#11664f" stroke-width="3"/>',
+  analisis: '<circle cx="23" cy="23" r="13.5" stroke="#84b3ff" stroke-width="9"/><path d="M23 9.5a13.5 13.5 0 0 0-11.7 20.25" stroke="#3562b4" stroke-width="9" stroke-linecap="butt"/><path d="M25 3a19 19 0 0 1 19 19H32a7 7 0 0 0-7-7Z" fill="#386aca" stroke="#f5faff" stroke-width="1.5"/>',
+  patrimonio: '<path d="M5 16 21 5l16 11zM6 32h30v5H6z" fill="#ac681a"/><path d="M9 17h5v14H9zm9 0h5v14h-5zm9 0h5v14h-5z" fill="#e9b565"/><circle cx="35" cy="30" r="10" fill="#ffdc83" stroke="#fff5d8" stroke-width="1.6"/><path d="M39 26h-6v5h5v4h-7m4-11v13" stroke="#a56312" stroke-width="1.8"/>',
+  tarjetas: '<g transform="rotate(-12 19 18)"><rect x="4" y="7" width="34" height="23" rx="4" fill="#8460c6"/><path d="M4 13h34v4H4z" fill="#503294"/></g><rect x="10" y="15" width="35" height="24" rx="5" fill="#c2acfa" stroke="#f5edff" stroke-width="1.5"/><path d="M16 32h10" stroke="#5c40a6" stroke-width="2.5"/><rect x="16" y="21" width="8" height="6" rx="1.5" fill="white"/>',
+  cuotas: '<rect x="6" y="8" width="36" height="31" rx="6" fill="#ffc2b3"/><path d="M6 14q0-6 6-6h24q6 0 6 6v4H6z" fill="#d46147"/><path d="M15 5v7m18-7v7" stroke="#913c2e" stroke-width="3"/><path d="M13 24h3m6 0h3m-12 7h3" stroke="#b14432" stroke-width="3"/><circle cx="34" cy="31" r="8.5" fill="#c74c32"/><path d="m30 31 3 3 5-6" stroke="white" stroke-width="2"/>',
+  metas: '<circle cx="22" cy="24" r="17" fill="#f098b4"/><circle cx="22" cy="24" r="11" fill="#ffeff6"/><circle cx="22" cy="24" r="5.5" fill="#d64a7e"/><path d="M22 24 39 7" stroke="#872c54" stroke-width="2.8"/><path d="M33 13v-5l7-6v6h6l-7 6h-6z" fill="#b53367"/>',
+  movimientos: '<rect x="3" y="5" width="36" height="16" rx="8" fill="#78d8d4"/><rect x="9" y="24" width="36" height="16" rx="8" fill="#10877f"/><path d="M11 13h18m-4-4 4 4-4 4" stroke="#085d61" stroke-width="2.4"/><path d="M37 32H19m4-4-4 4 4 4" stroke="white" stroke-width="2.4"/>',
+  diario: '<rect x="9" y="4" width="31" height="36" rx="5" fill="#4d68ad"/><rect x="13" y="4" width="27" height="33" rx="4" fill="#a1bdf3"/><path d="M8 12h7m-7 9h7m-7 9h7" stroke="#354b94" stroke-width="3"/><path d="M21 13h12m-12 6h9" stroke="#fff" stroke-width="2.6"/><path d="M29 27h6v13l-3-3-3 3z" fill="#425aa0"/>',
+  balance: '<path d="M24 6v31m-9 1h18M5 13h38" stroke="#288162" stroke-width="3"/><path d="m4 26 7-13 7 13m12 0 7-13 7 13" stroke="#50b38c" stroke-width="2"/><path d="M2 25h18a9 9 0 0 1-18 0m26 0h18a9 9 0 0 1-18 0" fill="#57c193"/><circle cx="24" cy="13" r="4.8" fill="#0b6a51"/><circle cx="24" cy="13" r="2" fill="#b7f0d9"/>'
+};
 for (const section of document.querySelectorAll('[data-book]')) {
   const nav = section.querySelector('.book-nav');
-  const [prev,next] = nav.querySelectorAll('button');
-  const picker = nav.querySelector('select');
+  const [prev,picker,next] = nav.querySelectorAll('button');
+  const index = section.querySelector('.book-index');
+  const grid = index.querySelector('.book-grid');
   const shot = section.querySelector('.sheet');
   const frame = section.querySelector('.book-frame');
   const caption = section.querySelector('[aria-live]');
   const base = new URL('.', shot.querySelector('img').src);
-  let request = 0;
-  for (const [,title] of pages) picker.add(new Option(title+' · '+(picker.length+1)+' de '+pages.length));
-  function goTo(index) {
+  let request = 0, current = 0;
+  const options = pages.map(([file,title], i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.innerHTML = '<svg viewBox="0 0 48 44" aria-hidden="true">'+sheetArt[file]+'</svg>';
+    button.append(title);
+    button.onclick = () => { index.close(); if(i!==current) goTo(i); };
+    grid.append(button);
+    return button;
+  });
+  function select(i) {
+    current = i;
+    const title = pages[i][1];
+    picker.querySelector('span').textContent = title;
+    picker.querySelector('small').textContent = (i+1)+' / '+pages.length;
+    picker.setAttribute('aria-label',title+', '+(i+1)+' de '+pages.length+'. Elegir hoja');
+    options.forEach((button, n) => {
+      if(i===n) button.setAttribute('aria-current','page');
+      else button.removeAttribute('aria-current');
+    });
+  }
+  function goTo(n) {
+    const direction = n < current ? -1 : 1;
     const turn = ++request;
-    const current = (index + pages.length) % pages.length;
-    picker.selectedIndex = current;
-    const [file,title,copy] = pages[current];
+    const i = (n + pages.length) % pages.length;
+    select(i);
+    const [file,title,copy] = pages[i];
     const photo = new Image();
     photo.alt = title + '. ' + copy;
     photo.onload = () => {
       if (turn !== request) return;
+      const previous = shot.querySelector('img');
+      const motion = !matchMedia('(prefers-reduced-motion: reduce)').matches && photo.animate;
+      frame.getAnimations?.().forEach(a=>a.finish());
+      const fromHeight = frame.clientHeight;
+      const x = frame.scrollLeft, y = frame.scrollTop;
       shot.replaceChildren(photo);
-      shot.setAttribute('aria-label','Ampliar '+title);
       frame.scrollTo(0,0);
+      if (motion && previous.naturalWidth) {
+        const height = frame.clientHeight;
+        const distance = direction * Math.min(94, frame.clientWidth * .17);
+        const timing = {duration:420,easing:'cubic-bezier(.21,.73,.22,1)'};
+        previous.alt = '';
+        previous.className = 'turning-page';
+        previous.setAttribute('aria-hidden','true');
+        shot.append(previous);
+        previous.animate([
+          {transform:'translate('+-x+'px,'+-y+'px)'},
+          {transform:'translate('+(-x-distance)+'px,'+-y+'px)',opacity:0}
+        ],timing).onfinish=()=>previous.remove();
+        photo.animate([{opacity:0,transform:'translateX('+distance+'px)'},{opacity:1,transform:'none'}],timing);
+        if(fromHeight!==height) frame.animate([{height:fromHeight+'px'},{height:height+'px'}],timing);
+      }
+      shot.dataset.loaded = i;
+      shot.setAttribute('aria-label','Ampliar '+title);
       caption.textContent = copy;
       frame.removeAttribute('aria-busy');
     };
     photo.onerror = () => {
       if (turn !== request) return;
-      picker.selectedIndex = Number(shot.dataset.loaded || 0);
+      select(Number(shot.dataset.loaded || 0));
       caption.textContent = 'No se pudo cargar la hoja. Elígela otra vez.';
       frame.removeAttribute('aria-busy');
     };
-    photo.addEventListener('load',()=>{ if (turn === request) shot.dataset.loaded = current; });
     frame.setAttribute('aria-busy','true');
     photo.src = new URL(file+'.webp',base);
   }
-  picker.onchange = () => goTo(picker.selectedIndex);
-  prev.onclick = () => goTo(picker.selectedIndex - 1);
-  next.onclick = () => goTo(picker.selectedIndex + 1);
+  picker.onclick = () => {
+    options.forEach((b,i)=>{ b.autofocus = i===current; });
+    index.showModal();
+  };
+  index.querySelector('.book-top button').onclick = () => index.close();
+  index.addEventListener('click',e=>{
+    if(e.target!==index)return;
+    const rect=index.getBoundingClientRect();
+    if(e.clientX<rect.left || e.clientX>rect.right || e.clientY<rect.top || e.clientY>rect.bottom) index.close();
+  });
+  index.addEventListener('close',()=>picker.focus({preventScroll:true}));
+  grid.addEventListener('keydown',e=>{
+    const i=options.indexOf(e.target);
+    const key={ArrowRight:i+1, ArrowLeft:i-1, ArrowDown:i+3, ArrowUp:i-3, Home:0, End:pages.length-1}[e.key];
+    if(key===undefined || e.altKey || e.ctrlKey || e.metaKey)return;
+    e.preventDefault();
+    options[(key+pages.length)%pages.length].focus();
+  });
+  prev.onclick = () => goTo(current-1);
+  next.onclick = () => goTo(current+1);
+  select(0);
   nav.hidden = false;
   caption.textContent = pages[0][2];
 }
 
 const tour = document.querySelector('[data-tour]');
-if(tour) import('./laboratorio.js?v=214').then(({start})=>start(tour)).catch(()=>{
+if(tour) import('./laboratorio.js?v=217').then(({start})=>start(tour)).catch(()=>{
   tour.hidden=false;
   tour.textContent='No se pudo abrir la demo. ';
   const retry=document.createElement('button');
@@ -69,13 +140,17 @@ if (counter) {
     part('overlap').hidden = !second;
     part('total').textContent = second ? 'S/ 18.40' : 'S/ 10.00';
     part('second').hidden = second || saved;
-    part('save').hidden = saved;
+    part('save').hidden = !second || saved;
     part('restart').hidden = !saved;
-    part('left').textContent = (saved ? 4 : 5)+' de 5 disponibles';
+    part('left').textContent = saved ? 'Una sola lectura' : 'Una línea repetida';
     counter.classList.toggle('saved',saved);
     part('feedback').textContent = saved
-      ? (second ? 'Dos fotos, una sola lectura.' : 'Una foto, una lectura.')
-      : (second ? 'La leche aparece en las dos fotos. Solo se suman las manzanas.' : 'Prueba a añadir otra foto antes de guardar.');
+      ? 'Guardé los tres productos en un solo gasto de S/ 18.40. La garantía reutiliza el mismo comprobante.'
+      : 'La leche ya estaba en la primera foto. El total sube solo S/ 8.40 por las manzanas.';
+    if(!second) {
+      part('left').textContent = 'Primera foto';
+      part('feedback').textContent = 'Añade la segunda foto para ver qué pasa con la leche.';
+    }
   }
   part('second').onclick=()=>{ draw(true,false); part('save').focus({preventScroll:true}); };
   part('save').onclick=()=>{ draw(!part('overlap').hidden,true); part('restart').focus({preventScroll:true}); };

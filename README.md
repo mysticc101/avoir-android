@@ -18,7 +18,7 @@ Si te dan dinero para comprar algo por encargo, puedes separar ese importe de tu
 
 | ¿Cuánto queda para hoy? | ¿En qué gasté? | ¿Cuánto salió de cada cuenta? |
 |:---:|:---:|:---:|
-| [![Inicio y presupuesto diario](docs/assets/beta17/inicio.webp)](https://mysticc101.github.io/avoir-android/) | [![Nuevo movimiento](docs/assets/beta17/compra.webp)](https://mysticc101.github.io/avoir-android/proyecto/#registro) | [![Análisis por cuenta](docs/assets/beta17/gasto.webp)](https://mysticc101.github.io/avoir-android/#recorrido) |
+| [![Inicio y presupuesto diario](docs/assets/beta17/inicio.webp)](https://mysticc101.github.io/avoir-android/) | [![Nuevo movimiento](docs/assets/comprobantes/adjunta.webp)](https://mysticc101.github.io/avoir-android/proyecto/#registro) | [![Análisis por cuenta](docs/assets/beta17/gasto.webp)](https://mysticc101.github.io/avoir-android/#recorrido) |
 
 ## Tarjetas, cuotas y avisos del banco
 

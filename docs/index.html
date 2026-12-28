@@ -12,12 +12,12 @@
 <meta property="og:image" content="https://mysticc101.github.io/avoir-android/assets/beta17/portada.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Avoir, finanzas personales para Android. Cuentas y presupuesto diario.">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#fafaf7">
 <link rel="icon" href="assets/marca.svg" type="image/svg+xml"><link rel="preload" href="assets/beta17/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="sitio.css?v=213"><link rel="stylesheet" href="demo.css?v=213">
-<link rel="stylesheet" href="plus.css?v=214">
-<script type="module" src="plus.js?v=214"></script>
+<link rel="stylesheet" href="sitio.css?v=217"><link rel="stylesheet" href="demo.css?v=213">
+<link rel="stylesheet" href="plus.css?v=217">
+<script type="module" src="plus.js?v=217"></script>
 <script type="module" src="interfaz.js?v=184"></script>
 <script type="module" src="demo.js?v=213"></script>
-<script type="module" src="sitio.js?v=213"></script>
+<script type="module" src="sitio.js?v=217"></script>
 </head>
 <body>
 <svg aria-hidden="true" width="0" height="0" class="defs" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -52,8 +52,8 @@
 <div id="demo" data-demo role="region" aria-label="Probar Avoir con datos de ejemplo"><img class="demo-fallback" src="assets/beta17/inicio.webp" alt="Inicio de Avoir con el saldo y el presupuesto diario"></div>
 </section>
 <section id="recorrido" class="bound feature" aria-labelledby="stories">
-<div class="feature-head"><h2 id="stories">Avoir en Android</h2></div>
-<div class="studio">
+<div class="feature-head"><h2 id="stories">Tu día a día en Avoir</h2></div>
+<div class="studio" data-scene="compra">
 <div class="chapters" role="group" aria-label="Pantallas de Avoir">
 <button data-shot="compra" data-icon="Ingreso" aria-pressed="true" aria-label="Nuevo movimiento"><span>Nuevo movimiento</span><span class="short-name">Nuevo</span></button>
 <button data-shot="credito" data-icon="Cuenta" aria-pressed="false" aria-label="Tarjetas y cuotas"><span>Tarjetas y cuotas</span><span class="short-name">Tarjetas</span></button>
@@ -64,18 +64,38 @@
 <button data-shot="meta" data-icon="Planes" aria-pressed="false" aria-label="Metas de ahorro"><span>Metas de ahorro</span><span class="short-name">Metas</span></button>
 <button data-shot="reparto" data-icon="Reparto" aria-pressed="false" aria-label="Boletas y reparto"><span>Boletas y reparto</span><span class="short-name">Boletas</span></button>
 </div>
-<div class="display"><button class="screen" aria-label="Ampliar captura de Android"><img id="mobile" src="assets/beta17/compra.webp" alt="Nuevo movimiento en Android con el teclado, las categorías y el selector de cuotas" width="880" height="1858" loading="lazy"></button></div>
-<div class="story" aria-live="polite" aria-atomic="true"><h3 id="story-title">Registra una compra</h3><p id="story-copy">Elige cuenta y categoría. Puedes adjuntar una foto y, si pagas a crédito, indicar las cuotas.</p>
+<div class="showcase">
+  <div class="display">
+    <button class="screen" aria-label="Ampliar captura de Android"><img id="mobile" src="assets/comprobantes/adjunta.webp" alt="Gasto de S/ 31.27 con una foto adjunta" width="810" height="1755" loading="lazy"></button>
+  </div>
+  <div class="story">
+    <div aria-live="polite" aria-atomic="true"><h3 id="story-title">Guarda la boleta con tu compra</h3><p id="story-copy">Adjunta una foto al anotar el gasto. Podrás abrirla desde el mismo movimiento.</p></div>
+    <div class="proof-steps" role="group" aria-label="Ver el recorrido del comprobante">
+      <button type="button" data-proof="compra" aria-pressed="true">Gasto</button>
+      <button type="button" data-proof="detalle" aria-pressed="false">Foto</button>
+      <button type="button" data-proof="garantia" aria-pressed="false">Garantía</button>
+    </div>
+  </div>
 </div></div>
 </section>
 <section id="excel" class="show-up"><div class="bound"><h2>Tu mes en Excel</h2>
-<p class="lead">Explora las nueve hojas gratis, también durante la prueba de 10 días. Crear y actualizar tu archivo requiere Plus de pago.</p>
+<p class="lead">Recorre las nueve hojas de ejemplo. Para crear y actualizar tu propio archivo necesitas Plus de pago.</p>
 <div class="book-browser" data-book>
   <div class="book-nav" hidden>
     <button type="button" aria-label="Hoja anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
-    <label><select aria-label="Ir a una hoja"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
+    <button type="button" class="book-picker" aria-haspopup="dialog" aria-controls="book-index">
+      <span>Inicio</span><small>1 / 9</small>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
     <button type="button" aria-label="Hoja siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
   </div>
+  <dialog class="book-index" id="book-index" aria-labelledby="book-index-title">
+    <div class="book-top">
+      <h3 id="book-index-title">Hojas del libro</h3>
+      <button type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="book-grid"></div>
+  </dialog>
   <div class="book-frame">
     <button class="sheet" type="button" aria-label="Ampliar Inicio"><img src="assets/libro/inicio.webp" width="2300" height="804" loading="lazy" alt="Inicio de Mi Excel con gastos por categoría, balance anual y presupuesto acumulado"></button>
     <span aria-hidden="true"><svg><use href="#ext"/></svg></span>
@@ -85,7 +105,7 @@
 </div></section>
 <section id="plus" class="bound plan-tour" aria-labelledby="plans">
   <h2 id="plans">¿Qué cambia con Plus?</h2>
-  <p class="lead">Prueba las funciones con datos de ejemplo.</p>
+  <p class="lead">Compara los dos planes con datos de ejemplo.</p>
   <div data-tour hidden>
     <div class="plan-choices" role="group" aria-label="Explorar funciones de Avoir"></div>
     <div class="lab-layout">

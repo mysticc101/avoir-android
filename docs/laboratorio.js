@@ -157,8 +157,13 @@ export function start(tour){
     previous.getAnimations().forEach(a=>a.finish());
     frame.replaceChildren(previous,image);
     previous.alt='';
-    if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
-      await image.animate([{opacity:0},{opacity:1}],{duration:190,easing:'ease-out'}).finished;
+    if(!matchMedia('(prefers-reduced-motion: reduce)').matches && image.animate) {
+      const origin=op==='night' ? (i?'74% 94%':'26% 94%') : (12+19*i)+'% 90%';
+      await image.animate([
+        {clipPath:'circle(0% at '+origin+')'},
+        {clipPath:'circle(150% at '+origin+')'}
+      ],{duration:540,easing:'cubic-bezier(.4,0,.18,1)'}).finished;
+    }
     previous.remove();
   }
   function paint(){
@@ -237,6 +242,8 @@ export function start(tour){
       default:return;
     }
     if(!['register','purchase','taxi','open-book'].includes(op))paint();
+    if(op==='sheet' && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+      scene.querySelector('.lab-book')?.animate?.([{transform:'translateY(8px)',opacity:.5},{transform:'none',opacity:1}],{duration:320,easing:'ease-out'});
     if(keyboard) {
       const sameOp='[data-op="'+op+'"]'+(Number.isInteger(i)?'[data-index="'+i+'"]':'');
       (find(next||sameOp+':not(:disabled)')||find('.lab-preview button:not(:disabled)'))?.focus({preventScroll:true});
